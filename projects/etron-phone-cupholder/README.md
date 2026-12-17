@@ -49,3 +49,7 @@ windows) with a wing on the left that sits above the console.
 1. `fit_top_band.stl` (top 20 mm): PLA, check cups / phone / tray sizes.
 2. `etron_phone_cupholder.stl` in draft PLA: check bin fit and console clearance.
 3. Final in ABS (enclosure, brim; scale for shrink).
+
+## Bambu Studio preset
+`print/etron fit test 0.24 P2S.json`: process preset for the hollow PLA fit test
+(P2S, 0.4 mm nozzle). File → Import → Import Configs.
