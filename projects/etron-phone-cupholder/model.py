@@ -1,8 +1,8 @@
 """Audi e-tron (2023) cupholder insert + side phone/key pod.
 
 Remix of "2023 Audi E-Tron Cup Holder Tapered Version v2" (MakerWorld 585346).
-The base mesh is NOT in git (public repo, license unverified): put the 3MF at
-base/audi-e-tron-cup-holder-tapered-version-v2.3mf.
+https://makerworld.com/en/models/585346 - CC BY-NC (Attribution-NonCommercial).
+This remix is shared under the same terms; see base/ATTRIBUTION.md.
 
 Changes to the base:
   1. Sleeve in each cup bore: base bore is 88.9 mm, cup is 78 mm -> bore 80 mm.

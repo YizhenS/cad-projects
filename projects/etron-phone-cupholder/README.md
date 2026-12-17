@@ -1,8 +1,12 @@
 # Audi e-tron (2023) cupholder insert + phone/key pod
 
-Remix of "2023 Audi E-Tron Cup Holder Tapered Version v2"
-(MakerWorld model 585346). The base mesh is **not committed** (public repo, license
-not verified). Put it at `base/audi-e-tron-cup-holder-tapered-version-v2.3mf`.
+Remix of "2023 Audi E-Tron Cup Holder Tapered Version v2" (MakerWorld model 585346):
+https://makerworld.com/en/models/585346. The base mesh is in `base/`.
+
+## License
+The original model is licensed **CC BY-NC** (Attribution-NonCommercial), and this remix
+is shared under the same terms: credit the original, no commercial use (don't sell
+prints or files). See `base/ATTRIBUTION.md`.
 
 Build: `~/.claude/skills/parametric-3d-printing/.venv/bin/python model.py`
 → `build/etron-phone-cupholder/etron_phone_cupholder.stl`
