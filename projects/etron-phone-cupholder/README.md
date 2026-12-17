@@ -46,10 +46,16 @@ windows) with a wing on the left that sits above the console.
 - Free width incl. the bin > 150.
 
 ## Print plan
-1. `fit_top_band.stl` (top 20 mm): PLA, check cups / phone / tray sizes.
-2. `etron_phone_cupholder.stl` in draft PLA: check bin fit and console clearance.
+1. Fit-test shells from `fit_shell.py` (`exports/fit_lower.stl`, `fit_upper.stl`): ~169 g PLA,
+   no supports.
+2. Adjust `model.py`.
 3. Final in ABS (enclosure, brim; scale for shrink).
 
-## Bambu Studio preset
-`print/etron fit test 0.24 P2S.json`: process preset for the hollow PLA fit test
-(P2S, 0.4 mm nozzle). File → Import → Import Configs.
+`exports/` currently holds the v2 prototype for testing, not a final, fit-tested part.
+
+## Bambu Studio presets (P2S, 0.4 mm nozzle)
+File → Import → Import Configs.
+- `print/etron fit shells 0.24 P2S.json`: for the fit-test shells (no supports).
+- `print/etron fit test 0.24 P2S.json`: full part, hollow, with supports (523 g / 9 h).
+
+See `HANDOFF.md` for status and next steps.
