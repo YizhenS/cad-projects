@@ -4,3 +4,5 @@ Shared parametric functions used by more than one project. Changes here land on 
 
 - `mx_switch.py`: MX keyswitch plate cutout and clearance envelope.
 - `fit_tests/magnet_clicker.py`: desk clicker prototype, a magnet-breakaway button over an MX switch with three magnet gaps. Not print-tested yet.
+- `fit_tests/esp32_cradle.py`: loose cradle and vented lid for the Inland ESP32 USB-C board (25.6 x 55.8 mm, pins down). Not print-tested yet.
+- `fit_tests/ring_mount.py`: tray for the NeoRing-16 with open wire slots and room for the capacitor. Not print-tested yet.
