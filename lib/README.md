@@ -8,3 +8,4 @@ Shared parametric functions used by more than one project. Changes here land on 
 - `fit_tests/ring_mount.py`: tray for the NeoRing-16 with open wire slots and room for the capacitor. Not print-tested yet.
 - `screw_thread.py`: tube with an external printed thread, as a watertight mesh.
 - `fit_tests/lamp_coupons.py`: one small plate of fit coupons (thread, board outline, switch cutout, magnet pockets, LED ring). Not print-tested yet.
+- `plate_3mf.py`: writes several parts to one 3MF as separate, named objects for Bambu Studio.

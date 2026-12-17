@@ -10,7 +10,7 @@
 If the licensed Tripod.3mf is present, its locking ring and a slice of its hub
 are added to the plate. Those are written to build/ only: never commit them.
 
-Run: python lib/fit_tests/lamp_coupons.py   -> build/coupons/*.stl
+Run: python lib/fit_tests/lamp_coupons.py   -> build/coupons/coupon_plate.3mf and *.stl
 """
 import re
 import sys
@@ -26,10 +26,12 @@ sys.path[:0] = [str(ROOT / "lib"), str(ROOT / "lib" / "fit_tests")]
 import esp32_cradle as esp  # noqa: E402
 import mx_switch as mx  # noqa: E402
 import ring_mount  # noqa: E402
+from plate_3mf import write_plate  # noqa: E402
 from screw_thread import threaded_tube  # noqa: E402
 
 TRIPOD = ROOT / "projects" / "bedside-lamps" / "Tripod.3mf"
 OUT = ROOT / "build" / "coupons"
+SKIP = {"switch_card", "magnet_gauge"}    # exported, but left off the plate: no longer needed
 
 # ============================================================
 # PARAMETERS (mm)
@@ -183,12 +185,10 @@ if __name__ == "__main__":
         assert m.is_watertight, name
         assert abs(m.bounds[0, 2]) < 0.02, (name, m.bounds)
         m.export(OUT / f"{name}.stl")
-        placed.append((name, moved(m, x, y)))
+        if name not in SKIP:
+            placed.append((name, moved(m, x, y)))
         print(f"{name}: {m.extents.round(1)}  {m.volume / 1000:.1f} cm3")
     for i, (n1, a) in enumerate(placed):
         for n2, b in placed[i + 1:]:
             assert common(a, b) == 0, f"{n1} overlaps {n2} on the plate"
-    plate = trimesh.util.concatenate([m for _, m in placed])
-    plate.export(OUT / "coupon_plate.stl")
-    print("plate", plate.extents.round(1))
-    assert max(plate.extents[:2]) < 246, "does not fit the 256 mm bed"
+    write_plate(OUT / "coupon_plate.3mf", dict(placed))

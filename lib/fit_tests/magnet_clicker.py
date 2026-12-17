@@ -17,10 +17,12 @@ import sys
 from pathlib import Path
 
 import cadquery as cq
+import trimesh
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "lib"))
 import mx_switch as mx  # noqa: E402
+from plate_3mf import write_plate  # noqa: E402
 
 # ============================================================
 # PARAMETERS (mm)
@@ -212,6 +214,11 @@ if __name__ == "__main__":
     plate = cq.Compound.makeCompound(
         [p.translate(((i % 3) * pitch, (i // 3) * pitch, 0)).val() for i, p in enumerate(parts.values())])
     save(cq.Workplane(obj=plate), "plate_all", out)
+    placed = {}
+    for i, name in enumerate(parts):
+        placed[name] = trimesh.load(out / f"{name}.stl")
+        placed[name].apply_translation([(i % 3) * pitch, (i // 3) * pitch, 0])
+    write_plate(out / "clicker_plate.3mf", placed)
 
     # section through a magnet, for checking by eye
     half = cq.Workplane("XY").box(200, 100, 200).translate((0, 50, 0))
