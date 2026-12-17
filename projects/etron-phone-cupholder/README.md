@@ -27,15 +27,25 @@ part 180° in the bin, the pod moves to the right and the phone to the front.
 | Cup floors | z = 78.74 (−X), 74.93 (+X) |
 | Side handle windows | x = cup ± 20, from z = 88.84 |
 
-## Changes
+## v2 design (current)
+Only the original's tapered plug (below z = 70, hidden in the bin) is kept. Everything
+above is rebuilt as one soft, closed body (Japandi: R14 corners, rounded rims, no side
+windows) with a wing on the left that sits above the console.
+
 | | mm |
 |---|---|
-| New bore (sleeve) | Ø80 (cups 75–78) |
-| Phone slot | 88 (x) × 18 (y), floor z = 92, depth 79 |
-| Phone sizing | iPhone 17 Pro Max 163.4 × 78.0 × 8.75, iPhone 17 149.6 × 71.5 × 7.95 (Apple specs), + case |
-| Key well | 103 × 18 × 50 deep |
-| Pod overhang past the body | 22 (45° underside, z 70 → 92) |
-| Overall | 198.1 × 105.8 × 171.4 |
+| Overall | 198.1 × 143.8 × 171.4 |
+| Cup bores (enclosed) | Ø80, for 75–78 mm cups |
+| Wing | 56 wide, underside at z = 122 (bin 100 + charger plug 20 + 2), 45° gusset 15 |
+| Right side above the rim | +4 (wall next to the cups is 5.9) |
+| Phone slot (rear) | 86 × 18, 47 deep |
+| Small-items tray (front) | 103 × 49 × 35 deep (key fob ~76 × 37, keychain 22–29; AirPods Pro case 60.6 × 45.2 × 21.7) |
 
-## To verify in the car
-- The console to the left of the bin must sit below z = 70 (the pod's underside), and there must be ≥ 22 mm of free width there.
+## Car measurements (user)
+- Bin depth ≈ 100; charger plug in the left channel needs +20 above that.
+- Free width incl. the bin > 150.
+
+## Print plan
+1. `fit_top_band.stl` (top 20 mm): PLA, check cups / phone / tray sizes.
+2. `etron_phone_cupholder.stl` in draft PLA: check bin fit and console clearance.
+3. Final in ABS (enclosure, brim; scale for shrink).
