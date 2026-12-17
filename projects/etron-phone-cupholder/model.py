@@ -1,30 +1,32 @@
-"""Audi e-tron (2023) cupholder insert + side phone/key pod.
+"""Audi e-tron (2023) cupholder insert with a left phone + key/AirPods wing (v2).
 
 Remix of "2023 Audi E-Tron Cup Holder Tapered Version v2" (MakerWorld 585346).
 https://makerworld.com/en/models/585346 - CC BY-NC (Attribution-NonCommercial).
 This remix is shared under the same terms; see base/ATTRIBUTION.md.
 
-Changes to the base:
-  1. Sleeve in each cup bore: base bore is 88.9 mm, cup is 78 mm -> bore 80 mm.
-  2. Pod along one long side (+Y): phone slot (phone stands in portrait,
-     screen facing sideways) + divider + shallower key well.
+What is kept from the original: only the tapered plug below z = 70 that drops
+into the car's bin (proven fit). Everything above is rebuilt here as one soft,
+closed body (Japandi: big corner radii, rounded rims, no side windows):
+  - two enclosed cup bores, 80 mm (cups 75-78 mm)
+  - a wing on the left (+Y) that sits above the console, with
+      rear: phone slot (phone stands in portrait, screen faces sideways)
+      front: tray for the key fob + AirPods Pro case
 
-Frame (car): +X = forward (dash), +Y = left (driver side, LHD), Z up,
-Z=0 = bottom of the plug that drops into the car's bin. The part is
-symmetric in X, so turning it 180 deg in the bin moves the pod to the right
-and the phone to the front.
+Frame (car): +X forward (dash), +Y left (driver side, LHD), Z up,
+Z = 0 = bottom of the plug = floor of the car's bin.
 
-Print orientation: as modeled (plug down). The pod underside is a 45 deg
-chamfer, so no supports are needed.
+Print orientation: as modeled (plug down). The wing underside needs tree
+supports beyond the 45 deg gusset.
 
-Run:
-  ~/.claude/skills/parametric-3d-printing/.venv/bin/python \
-    ~/.claude/skills/parametric-3d-printing/run_cadquery_model.py model.py \
-    --preview --strict --bed 256x256x256
+Outputs (build/etron-phone-cupholder/):
+  etron_phone_cupholder.stl  full part
+  fit_top_band.stl           top band only: quick check of cups / phone / tray sizes
+
+Run:  ~/.claude/skills/parametric-3d-printing/.venv/bin/python model.py
 """
 import os
-import zipfile
 import re
+import zipfile
 
 import cadquery as cq
 import manifold3d as mf
@@ -33,69 +35,110 @@ import trimesh
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.join(HERE, "..", "..", "build", "etron-phone-cupholder")
+BASE_3MF = os.path.join(HERE, "base", "audi-e-tron-cup-holder-tapered-version-v2.3mf")
 
 # ============================================================
 # PARAMETERS (mm)
 # ============================================================
-# --- Base mesh, measured from the 3MF (ray casts) ---
-BASE_3MF = os.path.join(HERE, "base", "audi-e-tron-cup-holder-tapered-version-v2.3mf")
-base_len_x = 198.12          # outer length (fore-aft)
-base_half_y = 41.91          # outer half-width of the upper body (z >= 70)
-base_top_z = 171.45          # top rim
-base_full_width_z = 70.0     # below this the body tapers in to the plug
-cup_center_x = 49.53         # cups at x = +/-49.53
-base_bore_d = 88.90          # original bore
-cup_floor_z = {-1: 78.74, +1: 74.93}  # floor height of the -X / +X cup
-window_half_w = 20.0         # side handle windows: x = cup +/- 20
-window_bottom_z = 88.84
+# --- Car (user measurements) ---
+bin_depth = 100.0            # bin floor -> bin rim / left wall top
+charger_clear = 20.0         # extra height for the plug in the left channel
+wing_margin = 2.0
+total_width_max = 150.0      # free width incl. the cupholder bin
 
-# --- Cup ---
-cup_d = 78.0                 # user's cup
-bore_d = 80.0                # new bore (1 mm clearance per side)
-sleeve_overlap = 0.6         # sleeve OD goes this far into the old bore wall
-bore_lead_in = 1.5           # 45 deg chamfer at the top of the new bore
+# --- Original base (measured from the 3MF) ---
+L = 198.12                   # length (x)
+H = 41.91                    # half-width of the in-bin upper body (y)
+plug_keep_z = 70.0           # keep the original mesh below this
+cup_center_x = 49.53
+cup_floor_z = {-1: 78.74, +1: 74.93}   # floor heights of the -X / +X cup
 
-# --- Phone (Apple tech specs) ---
-# iPhone 17 Pro Max 163.4 x 78.0 x 8.75; iPhone 17 149.6 x 71.5 x 7.95.
-# Cases add ~2-3 mm per side on width, ~3-5 mm on thickness.
-phone_max_w_cased = 84.0     # Pro Max + thick case
-phone_max_t_cased = 14.0     # Pro Max + thick case
-phone_clear_w = 4.0          # total extra length of slot (loose)
-phone_clear_t = 4.0          # total extra thickness of slot (loose)
-phone_at_rear = True         # phone slot at -X end (rear) when pod is on the left
+# --- Overall shape ---
+top_z = 171.45               # same height as the original
+wing_w = 56.0                # wing width beyond the body (+Y)
+right_flare = 4.0            # above the rim the body grows this much on -Y
+corner_r = 14.0              # vertical corner radius above the rim
+corner_r_bin = 10.0          # vertical corner radius inside the bin
+top_fillet = 3.0             # soft top edge
+rim_r = 2.0                  # rounded rims on every opening
+gusset = 15.0                # 45 deg gusset under the wing, against the body
 
-# --- Pod ---
-pod_inner_wall = 1.6         # added to the base wall between body and slot
-pod_outer_wall = 2.4
-pod_end_wall = 2.4
-divider_t = 2.4
-pod_bottom_z = base_full_width_z   # pod underside starts here at the body
+# --- Cups ---
+bore_d = 80.0
+cup_floor_fillet = 3.0
+
+# --- Phone (Apple specs: 17 Pro Max 163.4 x 78.0 x 8.75; 17 149.6 x 71.5 x 7.95) ---
+phone_slot_len = 86.0        # x: Pro Max + case (~83) + clearance
+phone_slot_t = 18.0          # y: up to 14 mm cased + 4 clearance
+phone_slot_r = 5.0
+phone_at_rear = True
+
+# --- Small-items tray (key fob ~76 x 37, keychain stack 22-29;
+#     AirPods Pro case 60.6 x 45.2 x 21.7) ---
+tray_depth = 35.0
+tray_floor_r = 6.0
+
+# --- Walls ---
+wall = 3.0                   # outer / end walls of the wing
+cup_to_wing_wall = 5.5       # between a cup bore and the wing pockets
+divider_t = 3.0
 floor_t = 2.4
-key_well_depth = 50.0        # key well is shallower so the fob is easy to grab
-top_lead_in = 1.5            # 45 deg chamfer on the slot/well openings
-pod_corner_r = 3.0
+
+# --- Fit-test band ---
+band_h = 20.0
 
 eps = 0.01
 
 # --- Derived ---
-slot_t = phone_max_t_cased + phone_clear_t                  # 18
-slot_len = phone_max_w_cased + phone_clear_w                # 88
-slot_y0 = base_half_y + pod_inner_wall                      # inner face of slot
-slot_y1 = slot_y0 + slot_t
-pod_y1 = slot_y1 + pod_outer_wall                           # pod outer face
-pod_overhang = pod_y1 - base_half_y
-# 45 deg underside: the bottom rises 1:1 going outward from the body
-pod_outer_bottom_z = pod_bottom_z + pod_overhang
-slot_floor_z = pod_bottom_z + (slot_y1 - base_half_y) + floor_t
-key_floor_z = base_top_z - key_well_depth
-x0, x1 = -base_len_x / 2, base_len_x / 2
+wing_under_z = bin_depth + charger_clear + wing_margin        # 122
+y_min = -H - right_flare
+y_max = H + wing_w
+wy0 = bore_d / 2 + cup_to_wing_wall                            # wing pockets start
+wy1 = y_max - wall
+x0, x1 = -L / 2, L / 2
+pocket_r = corner_r - wall                                     # concentric with outer corners
+assert y_max - y_min <= total_width_max - 5, "too wide for the console"
+
+if phone_at_rear:
+    px0 = x0 + wall
+    px1 = px0 + phone_slot_len
+    tx0, tx1 = px1 + divider_t, x1 - wall
+else:
+    px1 = x1 - wall
+    px0 = px1 - phone_slot_len
+    tx0, tx1 = x0 + wall, px0 - divider_t
+pyc = (wy0 + wy1) / 2                                          # phone slot centered in the wing
+phone_floor_z = wing_under_z + floor_t
+tray_floor_z = top_z - tray_depth
 
 # ============================================================
 # HELPERS
 # ============================================================
 
+def rrect(xa, xb, ya, yb, za, zb, r):
+    """Rounded-rectangle prism (vertical edges filleted)."""
+    w = (cq.Workplane("XY").box(xb - xa, yb - ya, zb - za, centered=False)
+         .translate((xa, ya, za)))
+    return w.edges("|Z").fillet(r) if r > 0 else w
+
+
+def pocket(xa, xb, ya, yb, z_floor, r, r_floor):
+    p = rrect(xa, xb, ya, yb, z_floor, top_z + 5, r)
+    if r_floor > 0:
+        p = p.faces("<Z").edges().fillet(r_floor)
+    return p
+
+
+def cup_cutter(cx, z_floor):
+    r, f = bore_d / 2, cup_floor_fillet
+    prof = (cq.Workplane("XZ").moveTo(0, z_floor).lineTo(r - f, z_floor)
+            .threePointArc((r - f + f * np.sin(np.pi / 4), z_floor + f - f * np.cos(np.pi / 4)),
+                           (r, z_floor + f))
+            .lineTo(r, top_z + 5).lineTo(0, top_z + 5).close())
+    return prof.revolve(360, (0, 0, 0), (0, 1, 0)).translate((cx, 0, 0))
+
+
 def load_3mf(path):
-    """Read the (single-object) 3MF mesh with only the stdlib + numpy."""
     with zipfile.ZipFile(path) as z:
         xml = z.read("3D/3dmodel.model").decode()
     v = np.array(re.findall(r'<vertex x="([-\d.e]+)" y="([-\d.e]+)" z="([-\d.e]+)"', xml), float)
@@ -108,110 +151,72 @@ def to_manifold(tm):
                                tri_verts=np.asarray(tm.faces, np.uint32)))
 
 
-def cq_to_manifold(wp):
-    shape = wp.val() if isinstance(wp, cq.Workplane) else wp
-    verts, tris = shape.tessellate(0.01, 0.1)
-    v = np.array([(p.x, p.y, p.z) for p in verts], np.float32)
-    t = np.array(tris, np.uint32)
-    tm = trimesh.Trimesh(v, t, process=True)
-    tm.merge_vertices()
+def cq_to_manifold(wp, tmp_name="_cq_part.stl"):
+    """CadQuery's STL writer gives a closed mesh; merge its vertices and convert."""
+    shape = wp.val()
+    assert shape.isValid(), "CadQuery solid is invalid"
+    path = os.path.join(OUT_DIR, tmp_name)
+    cq.exporters.export(wp, path, tolerance=0.01, angularTolerance=0.1)
+    tm = trimesh.load(path)
+    tm.merge_vertices(digits_vertex=4)
+    assert tm.is_watertight, f"{tmp_name} not watertight"
     return to_manifold(tm)
 
 
-def box(xa, xb, ya, yb, za, zb):
-    return cq.Workplane("XY").box(xb - xa, yb - ya, zb - za, centered=False).translate((xa, ya, za))
+def manifold_to_trimesh(m):
+    mesh = m.to_mesh()
+    return trimesh.Trimesh(mesh.vert_properties[:, :3], mesh.tri_verts, process=True)
 
 
 # ============================================================
 # MODEL
 # ============================================================
-base = to_manifold(load_3mf(BASE_3MF))
+# 1. body inside the bin (same footprint as the original, softer corners)
+body = rrect(x0 + 0.2, x1 - 0.2, -H, H, plug_keep_z - 0.5, bin_depth + 0.5, corner_r_bin)  # 0.2 inset: no coplanar end faces
+# 2. column above the rim + wing, as one soft block
+column = rrect(x0, x1, y_min, H, bin_depth, wing_under_z + 1, corner_r)
+top_block = rrect(x0, x1, y_min, y_max, wing_under_z, top_z, corner_r)
+body = body.union(column).union(top_block)
+# 45 deg gusset under the wing (prints without supports, stiffens the wing)
+g = (cq.Workplane("YZ").workplane(offset=x0 + corner_r)
+     .polyline([(H - 1, wing_under_z - gusset), (H + gusset, wing_under_z), (H + gusset, wing_under_z + 2),
+                (H - 1, wing_under_z + 2)]).close()
+     .extrude(L - 2 * corner_r))
+body = body.union(g)
+# soft top edge, applied while the block is still clean
+body = body.faces(">Z").edges().fillet(top_fillet)
 
-# --- 1. cup sleeves: ring from each floor to the top, cut where windows are
-adds, cuts = [], []
+# 3. openings
 for s in (-1, +1):
-    cx = s * cup_center_x
-    zf = cup_floor_z[s]
-    h = base_top_z - zf
-    ring_od = base_bore_d + 2 * sleeve_overlap
-    ring = (cq.Workplane("XY").workplane(offset=zf - eps).center(cx, 0)
-            .circle(ring_od / 2).extrude(h))
-    # the ring is wider than the body is thick: clip it so it never pokes out
-    # of the -Y wall (the +Y side is covered by the pod)
-    ring = ring.intersect(box(cx - ring_od, cx + ring_od,
-                              -base_half_y + 0.3, base_half_y + 10, zf - 1, base_top_z + 1))
-    adds.append(ring)
-    # new bore with a 45 deg lead-in at the rim
-    bore = (cq.Workplane("XY").workplane(offset=zf).center(cx, 0)
-            .circle(bore_d / 2).extrude(h + 1))
-    lead = (cq.Workplane("XY").workplane(offset=base_top_z - bore_lead_in).center(cx, 0)
-            .circle(bore_d / 2).workplane(offset=bore_lead_in + eps)
-            .circle(bore_d / 2 + bore_lead_in + eps).loft())
-    cuts += [bore, lead]
-    # keep the handle window on the open (-Y) side only; the pod closes +Y
-    cuts.append(box(cx - window_half_w, cx + window_half_w,
-                    -base_half_y - 10, -bore_d / 2 + 5, window_bottom_z, base_top_z + 1))
+    body = body.cut(cup_cutter(s * cup_center_x, cup_floor_z[s]))
+body = body.cut(pocket(px0, px1, pyc - phone_slot_t / 2, pyc + phone_slot_t / 2,
+                       phone_floor_z, phone_slot_r, 2.0))
+body = body.cut(pocket(tx0, tx1, wy0, wy1, tray_floor_z, pocket_r, tray_floor_r))
 
-# --- 2. pod body: extruded YZ profile with a 45 deg underside
-pod_y0 = base_half_y - 3.5   # reaches into the body wall to fill the +Y windows
-profile = [
-    (pod_y0, pod_bottom_z),
-    (base_half_y, pod_bottom_z),
-    (pod_y1, pod_outer_bottom_z),
-    (pod_y1, base_top_z),
-    (pod_y0, base_top_z),
-]
-pod = (cq.Workplane("YZ").workplane(offset=x0).polyline(profile).close()
-       .extrude(base_len_x))
-pod = pod.edges("|Z and >Y").fillet(pod_corner_r)  # round the outer vertical corners
-adds.append(pod)
+# 4. round every rim (inner wires of the top face)
+top_face = body.faces(">Z").val()
+rim_edges = [e for w in top_face.innerWires() for e in w.Edges()]
+body = body.newObject(rim_edges).fillet(rim_r)
 
-# --- 3. pod cavities
-if phone_at_rear:
-    sx0 = x0 + pod_end_wall
-    sx1 = sx0 + slot_len
-    kx0, kx1 = sx1 + divider_t, x1 - pod_end_wall
-else:
-    sx1 = x1 - pod_end_wall
-    sx0 = sx1 - slot_len
-    kx0, kx1 = x0 + pod_end_wall, sx0 - divider_t
-assert kx1 - kx0 > 60, f"key well too short: {kx1 - kx0:.1f}"
-
-
-def well(xa, xb, z_floor):
-    body = box(xa, xb, slot_y0, slot_y1, z_floor, base_top_z + 1)
-    # 45 deg lead-in chamfer at the opening
-    lead = (cq.Workplane("XY").workplane(offset=base_top_z - top_lead_in)
-            .center((xa + xb) / 2, (slot_y0 + slot_y1) / 2)
-            .rect(xb - xa, slot_y1 - slot_y0)
-            .workplane(offset=top_lead_in + eps)
-            .rect(xb - xa + 2 * top_lead_in, slot_y1 - slot_y0 + 2 * top_lead_in)
-            .loft())
-    return body.union(lead)
-
-
-cuts.append(well(sx0, sx1, slot_floor_z))
-cuts.append(well(kx0, kx1, key_floor_z))
-
-# --- booleans in manifold (base is a mesh)
-result = base
-for a in adds:
-    result = result + cq_to_manifold(a)
-for c in cuts:
-    result = result - cq_to_manifold(c)
+# 5. join with the original plug (mesh)
+os.makedirs(OUT_DIR, exist_ok=True)
+plug = to_manifold(load_3mf(BASE_3MF)).trim_by_plane((0, 0, -1), -plug_keep_z)
+result = plug + cq_to_manifold(body)
 
 # ============================================================
 # EXPORT
 # ============================================================
 os.makedirs(OUT_DIR, exist_ok=True)
-m = result.to_mesh()
-out = trimesh.Trimesh(m.vert_properties[:, :3], m.tri_verts, process=True)
-stl_path = os.path.join(OUT_DIR, "etron_phone_cupholder.stl")
-out.export(stl_path)
+full = manifold_to_trimesh(result)
+full.export(os.path.join(OUT_DIR, "etron_phone_cupholder.stl"))
+band = manifold_to_trimesh(result.trim_by_plane((0, 0, 1), top_z - band_h))
+band.apply_translation((0, 0, -band.bounds[0][2]))
+band.export(os.path.join(OUT_DIR, "fit_top_band.stl"))
 
-ext = out.extents
-print(f"Exported {stl_path}")
-print(f"bbox {ext[0]:.1f} x {ext[1]:.1f} x {ext[2]:.1f} mm, watertight={out.is_watertight}")
-print(f"bore {bore_d} (cup {cup_d}), phone slot {slot_len:.0f} x {slot_t:.0f}, floor z={slot_floor_z:.1f}"
-      f" -> slot depth {base_top_z - slot_floor_z:.0f}; key well {kx1 - kx0:.0f} x {slot_t:.0f} x {key_well_depth:.0f}")
-print(f"pod overhang {pod_overhang:.1f} mm beyond body, underside z {pod_bottom_z}->{pod_outer_bottom_z:.1f}")
+e = full.extents
+print(f"full: {e[0]:.1f} x {e[1]:.1f} x {e[2]:.1f} mm, watertight={full.is_watertight}, "
+      f"vol {full.volume / 1000:.0f} cm3")
+print(f"band: {band.extents.round(1)}, watertight={band.is_watertight}")
+print(f"wing underside z={wing_under_z}, wing {wing_w} wide (total {y_max - y_min:.1f})")
+print(f"phone slot {px1 - px0:.0f} x {phone_slot_t:.0f}, depth {top_z - phone_floor_z:.0f}")
+print(f"tray {tx1 - tx0:.0f} x {wy1 - wy0:.1f} x {tray_depth:.0f} deep")
