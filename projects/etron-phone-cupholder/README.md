@@ -46,8 +46,8 @@ windows) with a wing on the left that sits above the console.
 - Free width incl. the bin > 150.
 
 ## Print plan
-1. Fit-test shells from `fit_shell.py` (`exports/fit_lower.stl`, `fit_upper.stl`): ~169 g PLA,
-   no supports.
+1. Fit-test shells from `fit_shell.py` (`exports/fit_lower.stl`, `fit_upper.stl`): 159 g PLA,
+   3 h 55 m sliced, no supports.
 2. Adjust `model.py`.
 3. Final in ABS (enclosure, brim; scale for shrink).
 
