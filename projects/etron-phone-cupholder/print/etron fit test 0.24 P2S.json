@@ -1,0 +1,21 @@
+{
+    "type": "process",
+    "name": "etron fit test 0.24 P2S",
+    "print_settings_id": "etron fit test 0.24 P2S",
+    "from": "User",
+    "inherits": "0.24mm Standard @BBL P2S",
+    "version": "2.3.0.0",
+    "wall_loops": "2",
+    "top_shell_layers": "3",
+    "top_shell_thickness": "0",
+    "bottom_shell_layers": "2",
+    "bottom_shell_thickness": "0",
+    "sparse_infill_pattern": "lightning",
+    "sparse_infill_density": "10%",
+    "enable_support": "1",
+    "support_type": "tree(auto)",
+    "support_threshold_angle": "40",
+    "support_on_build_plate_only": "1",
+    "brim_type": "outer_only",
+    "brim_width": "6"
+}
