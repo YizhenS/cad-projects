@@ -1,0 +1,37 @@
+# Audi e-tron (2023) cupholder insert + phone/key pod
+
+Remix of "2023 Audi E-Tron Cup Holder Tapered Version v2"
+(MakerWorld model 585346). The base mesh is **not committed** (public repo, license
+not verified). Put it at `base/audi-e-tron-cup-holder-tapered-version-v2.3mf`.
+
+Build: `~/.claude/skills/parametric-3d-printing/.venv/bin/python model.py`
+→ `build/etron-phone-cupholder/etron_phone_cupholder.stl`
+
+## Frame
++X forward (dash), +Y left (driver side, LHD), Z up, Z=0 = bottom of the plug.
+The pod is on +Y (left); the phone slot is at −X (rear, armrest end). If you turn the
+part 180° in the bin, the pod moves to the right and the phone to the front.
+
+## Base (measured from the 3MF)
+| | mm |
+|---|---|
+| Overall | 198.12 × 83.82 × 171.45 |
+| Upper body full width from | z = 70 |
+| Plug half-width at z = 60 | 34.3 |
+| Cup centers | x = ±49.53 |
+| Original bore | Ø88.90 |
+| Cup floors | z = 78.74 (−X), 74.93 (+X) |
+| Side handle windows | x = cup ± 20, from z = 88.84 |
+
+## Changes
+| | mm |
+|---|---|
+| New bore (sleeve) | Ø80 (cups 75–78) |
+| Phone slot | 88 (x) × 18 (y), floor z = 92, depth 79 |
+| Phone sizing | iPhone 17 Pro Max 163.4 × 78.0 × 8.75, iPhone 17 149.6 × 71.5 × 7.95 (Apple specs), + case |
+| Key well | 103 × 18 × 50 deep |
+| Pod overhang past the body | 22 (45° underside, z 70 → 92) |
+| Overall | 198.1 × 105.8 × 171.4 |
+
+## To verify in the car
+- The console to the left of the bin must sit below z = 70 (the pod's underside), and there must be ≥ 22 mm of free width there.
