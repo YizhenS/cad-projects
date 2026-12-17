@@ -1,23 +1,31 @@
-# Handoff: Audi e-tron cupholder (continue on the Mac)
+# Handoff: Audi e-tron cupholder
 
-Status on 2026-12-16: v2 is designed, **nothing has been printed or test-fitted yet**.
+Status on 2026-12-16: v2 is designed and the fit-test shells are sliced and ready to
+print in PLA. **Nothing has been test-fitted yet.** Paused until the user has test-fitted
+the print in the car and reports back.
 Branch: `project/etron-phone-cupholder`. Read `README.md` for all dimensions.
 
-## Next step: print the fit-test shells
-The full v2 model sliced at 523 g / 9 h with the hollow preset, which is too much for a
-fit test (large surface area, plus tall supports under the wing and inside the plug).
-`fit_shell.py` makes two thin shells instead: same outside dimensions, about 169 g of
-PLA by volume, designed to print without supports. **They have not been sliced yet.**
+## Done so far
+1. Imported the MakerWorld base (CC BY-NC) and measured it: Ø88.9 bores, tapered plug.
+2. v1: Ø80 sleeves plus a 22 mm side pod on the original body. Replaced, because the user
+   wanted a soft, closed shape and the pod sat too low for the bin wall and charger.
+3. v2 (`model.py`): keeps only the original plug below z = 70; new rounded body with
+   enclosed cups and a 56 mm left wing (phone slot + key/AirPods tray).
+4. Full v2 with the hollow preset sliced at 523 g / 9 h: too much for a fit test.
+5. `fit_shell.py`: two thin shells with the same outside dimensions, no supports.
 
-1. In Bambu Studio select the Bambu Lab P2S, 0.4 mm nozzle, and a PLA filament.
-2. File > Import > Import Configs: `print/etron fit shells 0.24 P2S.json`
-   (0.24 mm, 2 walls, no supports, outer + inner brim 5 mm).
-3. Import `exports/fit_lower.stl` and `exports/fit_upper.stl`. They are already in
-   print orientation (fit_upper is upside down, deck on the plate): do not auto-orient.
-   Both may fit on one 256 mm plate; otherwise use two.
-4. Slice and check: walls are 2 continuous lines, phone-slot floor bridges 18 mm
-   (about 47 mm up), time and weight are reasonable.
-5. Assemble: the tabs on fit_upper push into the top of fit_lower. Tape the joint.
+## The fit-test print
+- Files: `exports/fit_lower.stl`, `exports/fit_upper.stl` (upside down, deck on the plate;
+  do not auto-orient). Both fit on one P2S plate.
+- Preset: `print/etron fit shells 0.24 P2S.json` (0.24 mm, 2 walls, no supports, outer +
+  inner brim 5 mm). It imports and slices correctly in Bambu Studio on the Mac.
+- Sliced on the user's Mac: about 159 g, 3 h 55 m, 417 layers, textured PEI plate.
+  Layer 1 was checked from a screenshot: brims present and not overlapping.
+- Afterward: trim all brim, including inside the openings (it makes them up to 5 mm
+  smaller per side) and along the bottom edge of the lower part.
+- Assembly (test part only; the final is one piece): try the lower part in the bin alone,
+  then flip the upper part and push its 8 tabs into the lower part. Tape the joint.
+  Wing on the driver's side, phone slot toward the armrest, tray toward the dash.
 
 ## Check in the car
 - [ ] Plug seats fully in the bin without wobble
@@ -29,6 +37,24 @@ PLA by volume, designed to print without supports. **They have not been sliced y
 - [ ] 75–78 mm cups pass the Ø80 holes; cased phones fit the slot; key + AirPods fit the
       tray opening (tray and cups have no floor on the test part)
 - [ ] Shifter and armrest still usable
+
+## What to report back
+- Pass/fail for each item above, with any gap or overlap in mm, plus photos.
+- The same for how it feels: wing height, phone position (rear or front), overall size.
+
+| If this is off | Change in `model.py` |
+|---|---|
+| Wing hits the wall or charger, or sits too high | `bin_depth`, `charger_clear`, `wing_margin` |
+| Wing too wide or narrow | `wing_w` |
+| Brace hits the wall | `gusset` |
+| Right ledge hits the console | `right_flare` |
+| Cups too loose or tight | `bore_d` |
+| Phone too loose or tight | `phone_slot_t`, `phone_slot_len` |
+| Phone should be at the front | `phone_at_rear = False` |
+| Tray too shallow or deep | `tray_depth` |
+| Overall too tall | `top_z` |
+
+`bin_depth` also sets the height where the body widens and where the two shells join.
 
 ## Unconfirmed
 - Bin depth (~100 mm) and charger height (+20 mm) are the user's rough figures. The
