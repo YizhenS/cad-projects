@@ -1,9 +1,51 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-16: v2 is designed and the fit-test shells are sliced and ready to
-print in PLA. **Nothing has been test-fitted yet.** Paused until the user has test-fitted
-the print in the car and reports back.
-Branch: `project/etron-phone-cupholder`. Read `README.md` for all dimensions.
+Status on 2026-12-19: the v2 fit test was tried in the car. **The lower part fits perfectly;
+the upper part does not** (console trim notch, front left). Next: print the gauge and the coin
+test, measure, then redesign the top (v3) to fill the whole opening.
+Branch: `project/etron-phone-cupholder`. Read `README.md` for the v2 dimensions.
+
+## To do
+### 1. Print and measure (user)
+- [ ] Print `fit_gauge.stl` (from `fit_gauge.py`): 0.4 nozzle, 0.2 mm layers, no supports, as oriented.
+      The numbers are engraved on the face against the plate.
+- [ ] Plug it into the lower part (1-5 toward the dash, 5-8 driver's side) and measure the gap from
+      its edge to the nearest wall at 1-13; at 9 and 10, to the armrest. Photo from above.
+- [ ] Print `coin_test.stl` (from `coin_test.py`); pick the tightest quarter slot that still works
+      with one hand (1 = 1.9 mm ... 5 = 2.3 mm).
+- [ ] Measure the wallet with cards in it (length, height, thickness).
+- [ ] Measure how far the 12V charger sticks up with its cable plugged in, and which way the cable leaves.
+- [ ] Confirm: the phone pocket stays next to the wallet slot (assumed); the armrest lifts or slides;
+      the top height (171 mm, ~7 cm above the lower part's rim) is OK; phone at the armrest end is OK.
+
+### 2. Redesign the top, v3 (CAD)
+- [ ] New outline from the gauge measurements, with a small even gap all around and the notch cut in.
+- [ ] Move the front cup back a little: the trim comes very close to it at the top.
+- [ ] Room for the 12V plug under the top, and a cable channel + edge notch on the driver's side.
+- [ ] Wallet slot (~96 x 13 mm, wallet on its long edge, ~2 cm sticking out) beside the phone pocket.
+- [ ] Quarter holder along the armrest: one snug slot per coin, about 4 groups of 5 ($5), if it fits.
+- [ ] Check that key + AirPods still fit the tray after the notch.
+- [ ] Optional: felt or cork liners in the tray and cup bottoms.
+- [ ] Easier to print: avoid the flat ceiling at z = 70 and supports under the wing.
+
+### 3. Finish
+- [ ] Thin fit test of the v3 top in the car; adjust.
+- [ ] Final in ABS: shrink compensation, brim, closed chamber.
+- [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
+- [ ] Merge into `main` once the final fits.
+
+## Decisions (2026-12-19)
+- The top should fill the whole opening.
+- Covering the 12V socket is fine; its cable leaves on the driver's side.
+- No phone charging cable; a wallet holder instead.
+- A quarter holder instead of a card/pen slot; coins must not slide around.
+
+## What the LiDAR scan showed
+Scan aligned to the lower part: typically 3-4 mm off, up to ~9 mm, so use it for shape only.
+- The opening narrows toward the top; the tightest part is roughly z = 155-195.
+- The trim cuts diagonally across the front-left corner; the v2 top overlaps it by about 2 cm.
+- Extra room beyond v2: left near the front 1-1.5 cm, right 5-10 mm, toward the armrest 2-2.5 cm.
+- The scan and generated STLs are only in `build/etron-phone-cupholder/` (not in git).
 
 ## Done so far
 1. Imported the MakerWorld base (CC BY-NC) and measured it: Ø88.9 bores, tapered plug.
@@ -14,7 +56,7 @@ Branch: `project/etron-phone-cupholder`. Read `README.md` for all dimensions.
 4. Full v2 with the hollow preset sliced at 523 g / 9 h: too much for a fit test.
 5. `fit_shell.py`: two thin shells with the same outside dimensions, no supports.
 
-## The fit-test print
+## The v2 fit-test print (done, kept for reference)
 - Files: `exports/fit_lower.stl`, `exports/fit_upper.stl` (upside down, deck on the plate;
   do not auto-orient). Both fit on one P2S plate.
 - Preset: `print/etron fit shells 0.24 P2S.json` (0.24 mm, 2 walls, no supports, outer +
@@ -27,8 +69,9 @@ Branch: `project/etron-phone-cupholder`. Read `README.md` for all dimensions.
   then flip the upper part and push its 8 tabs into the lower part. Tape the joint.
   Wing on the driver's side, phone slot toward the armrest, tray toward the dash.
 
-## Check in the car
-- [ ] Plug seats fully in the bin without wobble
+## v2 check in the car (only the first two items were reported)
+- [x] Plug seats fully in the bin without wobble
+- [ ] FAILED: the top hits the trim notch, front left
 - [ ] Wing outline (z = 122) clears the left wall and the plugged-in charger. The wing
       underside is open on the test part: tape paper across it, or look for anything
       poking up past its edge
@@ -38,7 +81,7 @@ Branch: `project/etron-phone-cupholder`. Read `README.md` for all dimensions.
       tray opening (tray and cups have no floor on the test part)
 - [ ] Shifter and armrest still usable
 
-## What to report back
+## What to report back (v2)
 - Pass/fail for each item above, with any gap or overlap in mm, plus photos.
 - The same for how it feels: wing height, phone position (rear or front), overall size.
 
@@ -70,15 +113,10 @@ Branch: `project/etron-phone-cupholder`. Read `README.md` for all dimensions.
 - Key and AirPods Pro share one tray. No charging cable for now.
 - Fast, cheap fit test first; the final part will be ABS.
 
-## After the fit test
-1. Adjust the parameters in `model.py`, rerun it, then rerun `fit_shell.py` if needed.
-2. Make the final easier to print: v2 has a flat ceiling inside the plug at z ≈ 70
-   (~129 cm²) that needs supports, a wing that needs supports, and solid wing filler
-   around the phone slot.
-3. ABS: allow for shrinkage, use a brim and a closed chamber.
-
 ## Rebuild
 Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:
 
     python model.py       # full part + top band -> build/etron-phone-cupholder/
     python fit_shell.py   # fit_lower.stl, fit_upper.stl (also reruns model.py)
+    python fit_gauge.py   # numbered gauge (CadQuery only)
+    python coin_test.py   # quarter slot test (CadQuery only)
