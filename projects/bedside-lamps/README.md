@@ -2,6 +2,8 @@
 
 Modified JANBERRY DESIGN "Table Lamp - with Tripod" (MakerWorld) for 2 lamps.
 
+**Status (2026-12-26): paused.** Clicker plate printed, two problems, click not judged yet: see "Clicker reprint" below. Pick up at "Resume here" there.
+
 Fit requirements:
 - Top plate: MX-style switch, 14 mm square cutout, ~1.5 mm plate thickness at the clips
 - Ring mount under the shade: Adafruit NeoRing-16 RGBW (measure OD/ID/thickness)
@@ -26,7 +28,7 @@ Notion task 4 (Component dimensions) is the master list; settled values:
 | NeoRing-16 pocket | 46.0 (ring OD > 45 with an edge notch) | fit test 2 |
 | NeoRing-16 ID / thickness | 31.75 / 3.2 | published / calipers |
 | NeoRing-16 solder pads | on the back, 0.6 from the outer edge | user |
-| Magnet pocket | 4.3 | fit test 2 gauge |
+| Magnet pocket | 4.3, but magnets fall out: needs glue (4.2 is too tight) | fit test 2 gauge, clicker print |
 | Thread clearance | `THREAD_LOOSE = 0.20` | fit test 3 |
 
 Still to measure: ESP32 corner hole diameter and spacing (optional), switch heights and body width (the clicker print checks the switch too).
@@ -84,7 +86,23 @@ How to test: start with ring 2 (plate 3a). If it's stuck or too firm, print 3b a
 
 (Done: ring 2.) Choose the tightest ring that screws on all the way by fingers, comes off by hand, and doesn't wobble, then set `thread_ring()`'s default `loose` to it (this feeds `draft.py`'s adapter).
 
-## Clicker reprint (2026-12-26): waiting on print
+## Clicker reprint (2026-12-26): printed, not working yet
+
+**Results**
+
+| Piece | Reported | Status |
+|---|---|---|
+| Caps 1-3 into body 4 | Too tight ("switch (1-3) into body (4)", taken to mean the caps; not confirmed it wasn't the MX switch) | **Open.** Designed to drop in loosely (0.5 mm per side at the flange, 0.4 at the keys). Suggested, no answer yet: flange side down, line up the 3 notches with the ribs, clean off strings, scrape any first-layer lip, try without the MX switch |
+| Magnets in the 4.3 pockets | Keep falling out | 4.2 was too tight, so keep 4.3 and use a small drop of superglue. **Gluing not confirmed done** |
+| MX switch clip-in, lid, foot, click feel, noise, spring-back | Nothing reported | Not tested |
+
+**Resume here**
+
+1. Find out what is tight: caps or MX switch, all three caps or one, at the ribs or all the way round. If still tight after the checks above, raise `key_clear` (ribs) or `flange_clear` (all round), or fix the `mx_switch` cutout, and reprint only the affected pieces.
+2. Once a cap slides freely, glue the magnets. Lid: 3, flush, same side out. Let a loose magnet snap onto a lid magnet, mark the side facing away from the lid, and glue it into the cap marked side down, right to the bottom (it sits below the surface; that gap sets the click). Dry with cap and lid apart. All three caps need 12 magnets; the lid plus the 3-dot cap need 6.
+3. Judge the click: centre, edge (tilt or stick), one finger (does it slide), noise, springs back every time. Set `cap_choice` in `draft.py`.
+
+**Print and guide**
 
 Magnet pockets are now 4.3 mm (from the gauge). Rebuild: `python lib/fit_tests/magnet_clicker.py` writes `build/clicker/clicker_plate.3mf`: 6 objects, PLA 0.2 mm, no supports. The raised ID dots are on the cap buttons and on the outside walls of the body, lid and foot.
 
@@ -111,4 +129,4 @@ The draft 1 LED base in `draft.py` has its own seat (only `ring_id` is shared), 
 
 Still open from fit test 1: the coupon plate (`build/coupons/coupon_plate.3mf`) and the clicker plate (`build/clicker/clicker_plate.3mf`). The clicker plate has been rebuilt with 4.3 pockets (see above). Still to measure: see Measured dimensions above.
 
-Next: record results here, set the magnet pocket in `magnet_clicker.py` (this feeds `draft.py`), reprint the clicker, then print draft 1. Tasks and update log are in Notion (Personal Projects → 3D-printed bedside lamps).
+Next: record results here, set the magnet pocket in `magnet_clicker.py` (this feeds `draft.py`), reprint the clicker, then print draft 1. (Pockets set and clicker reprinted; now blocked on the clicker's "Resume here" list and fit test 4.) Tasks and update log are in Notion (Personal Projects → 3D-printed bedside lamps).
