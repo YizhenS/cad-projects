@@ -21,3 +21,4 @@ Parametric CAD for 3D-printed projects (Bambu P2S). Use the `parametric-3d-print
 | Project | Branch | Tracker |
 |---|---|---|
 | Bedside lamps (JANBERRY tripod lamp + ESP32 + NeoRing-16 + MX switch) | `project/bedside-lamps` | Notion: Personal Projects → 3D-printed bedside lamps → Lamp build tasks |
+| Apple Watch housing (Series 7 45 mm pocket music player) | `project/apple-watch-housing` | `projects/apple-watch-housing/README.md` |
