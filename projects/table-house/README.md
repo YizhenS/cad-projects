@@ -2,7 +2,7 @@
 
 Three house-shaped modules side by side: a porch for salt and pepper, a tissue-box tower, and a low house for trivets and coasters. Our own parametric model, in the style of the MakerWorld model 小房子收纳纸巾盒 by 小奕是个大侠. That file is under the Standard Digital File License: keep it local, never commit it.
 
-## Status (2026-12-26): shape draft, waiting on approval. Don't print yet
+## Status (2026-12-26): waiting on fit test 1 and the window plate. Don't print the full house yet
 
 Checked in CAD only. Rebuild (skill venv): `python projects/table-house/table_house.py`, then `decor.py`, then `render.py` for `build/table-house/draft.png`. STLs land in `build/table-house/` (`asm_*` and `item_*` are for viewing only).
 
@@ -34,6 +34,19 @@ Heights: blue 0-1.6, white/brown 1.6-3.0, black knob 3.0-4.6. `windows_door_plat
 
 Check: colours land on the right parts; blue doesn't show through the white frame (else thicken `THICK`); size looks right (`decor_scale`).
 
+## Fit test 1 (2026-12-26): mini house, waiting on print
+
+`python projects/table-house/fit_test.py` writes `build/table-house/fit_test_1_plate.3mf` (Bambu project, P2S, white PETG Matte, 0.2 mm, no supports): 4 pieces, test-sliced at 58.5 g, about 1 h 54 min. Same walls, clearances and print orientation as the real tower. Print it in the material planned for the house.
+
+| Dots | Piece | What to check | Parameter it changes |
+|---|---|---|---|
+| 1 | base, joint gap 0.15 | Pushes fully into piece 3 by hand, seam closed, little wobble | `lap_gap` |
+| 2 | base, joint gap 0.25 | Same; pick the tightest that closes without force | `lap_gap` |
+| 3 | top with window pockets | Printed round and side window drop in and sit flat; bottom edge step printed cleanly | `recess_gap`, `recess` |
+| 4 | roof | Drops on, sits flat, lifts off easily, doesn't slide | `liner_gap` |
+
+Dry fit only, no glue. The mini parts can't show warping or shrinkage over the real 130 mm width.
+
 ## Item sizes (user, 2026-12-26)
 
 | Item | Size | Parameter |
@@ -53,5 +66,5 @@ Check: colours land on the right parts; blue doesn't show through the white fram
 ## Next steps
 
 1. User approves the shape, windows and colours.
-2. Small fit test of the tower half-lap (`lap_gap` 0.15) and roof step (`liner_gap`), plus one window in its pocket (`recess_gap`), with raised ID dots, before the full print.
+2. Record fit test 1 results and set the clearances.
 3. Slice for real weight and time, then print.
