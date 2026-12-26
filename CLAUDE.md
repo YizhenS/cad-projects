@@ -39,3 +39,4 @@ When results come back, write them into the doc (what fit, what didn't, values c
 | Audi e-tron cupholder insert + phone/key pod | `projects/etron-phone-cupholder` | `README.md`, `HANDOFF.md` |
 | Travel towel hanger | `projects/travel-towel-hanger` | `README.md` |
 | Apple Watch housing (Series 7 45 mm pocket music player) | `projects/apple-watch-housing` | `README.md` |
+| Dining-table house (tissue box, trivets + coasters, salt & pepper) | `projects/table-house` | `README.md` |

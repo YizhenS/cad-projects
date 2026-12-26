@@ -1,0 +1,43 @@
+# Dining-table house
+
+Three house-shaped modules side by side: a porch for salt and pepper, a tissue-box tower, and a low house for trivets and coasters. Our own parametric model, in the style of the MakerWorld model 小房子收纳纸巾盒 by 小奕是个大侠. That file is under the Standard Digital File License: keep it local, never commit it.
+
+## Status (2026-12-26): shape draft, waiting on approval. Don't print yet
+
+Checked in CAD only. Rebuild (skill venv): `python projects/table-house/table_house.py`, then `render.py` for `build/table-house/draft.png`. STLs land in `build/table-house/` (`asm_*` and `item_*` are for viewing only).
+
+| Module | Holds | Outside size (mm) |
+|---|---|---|
+| `porch` (left) | 2 shakers, one behind the other | 68.8 x 132.8 x 34 |
+| `tower_lower` + `tower_upper` + `roof` | tissue box standing up, 228 x 124 side facing the front slot; loads from the top | 131.8 x 132.8 x 299 |
+| `trivet_house` (right) | coasters in front, trivets behind, spare pocket about 55 x 73 | 188.8 x 132.8 x 158 |
+
+Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
+
+- The tower is taller than the P2S (256), so it is two parts glued at z = 122 with a half-lap; that seam is also the colour change (user's idea).
+- The roof lifts off and is located by a step underneath; no magnets.
+- Modules touch on flat walls: glue them or leave them loose.
+- Print orientation: floor down; `tower_upper` joint edge down; `roof` on its front end. Designed for no supports; not sliced yet.
+
+## Item sizes (user, 2026-12-26)
+
+| Item | Size | Parameter |
+|---|---|---|
+| Tissue box | 124 x 121 x 228, opening on the 228 x 124 side | `box_w`, `box_d`, `box_h` |
+| Trivets | round, up to about 180, stack about 50 | `trivet_d`, `trivet_stack` |
+| Coasters | about 120 x 120, stack about 70 | `coaster`, `coaster_stack` |
+| Salt and pepper | base about 60 round; two assumed | `shaker_d` |
+
+## Open questions
+
+- Confirm two shakers, and that "the other side" means the left of the tower.
+- Tissue opening: size and position on the box, to match `slot_w` (18) and `slot_z` (45-205).
+- Measure the "about" sizes at their widest.
+- Is 389 mm wide OK on the table?
+
+## Next steps
+
+1. User approves the shape and colours.
+2. Add door, windows and red roof trim on the trivet house.
+3. Small fit test of the tower half-lap (`lap_gap` 0.15) and roof step (`liner_gap`), with raised ID dots, before the full print.
+4. Slice for real weight and time, then print.
