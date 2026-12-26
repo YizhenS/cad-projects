@@ -28,14 +28,14 @@ _TODO: fill in from calipers (Notion task 4)._
 - **Thread ring: very hard to screw on, now stuck and won't unscrew.** Cause not settled yet (printer or design). Design check: axial play against the locking ring's thread is only about 0.15-0.2 mm per flank (against the hub about 0.25), and the radial clearance is 0.35-0.45 mm. That is tight for PLA on PLA, especially with elephant foot on the first layers. Still to ask: which part it was screwed into, where it starts binding, how it was printed. Follow-up: fit test 3 below.
 - Other coupons (board frame, clicker gaps): no results recorded yet.
 
-## Status (2026-12-26): waiting on fit test 2
+## Status (2026-12-26): fit test 2 ring done; magnet gauge result pending
 
 Each piece has raised ID dots matching the table (the first print had engraved 1.2 mm dots and 2.8 mm numbers, which were unreadable; the gauge holes read top row 4.3-4.7, bottom row 4.8-5.2, left to right). A rebuild now gives raised 4 mm numbers. Rebuild: `python projects/bedside-lamps/fit_test_2.py` (skill venv) writes `build/bedside-lamps/fit_test_2_plate.3mf`: 2 objects, about 7 g, PLA 0.2 mm, no supports, no brim.
 
 | Dots | Piece | What to check | Parameter it changes |
 |---|---|---|---|
 | 1 | magnet gauge 4.3-5.2 (through-holes, size engraved) | Smallest hole the magnet presses into by thumb and stays in. Drops through = too loose. Push out with a pen from below. Also caliper the magnet's diameter and thickness if you can | `magnet_d`, `magnet_t`, `magnet_fit` in `magnet_clicker.py` (pocket = chosen size) |
-| 2 | ring tray 46 | Ring drops in, notch included, without forcing; inner post doesn't bind | `pocket_d`, `clear` in `ring_mount.py` |
+| 2 | ring tray 46 | **Result: fits perfectly. Keep `pocket_d = 46.0`.** Orientation: LEDs up (open end), back pads against the slotted floor. Solder the wires first, thread them down through the slots, then drop the ring in and turn it so no spoke covers a used pad | `pocket_d`, `clear` in `ring_mount.py` |
 
 ## Fit test 3 (2026-12-26): thread clearance, waiting on print
 
