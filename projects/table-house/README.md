@@ -60,7 +60,7 @@ Dry fit only, no glue. The mini parts can't show warping or shrinkage over the r
 
 None from the measurements (answered 2026-12-26; table space is not a limit). Waiting on fit test 1.
 
-Two-tone tower approved (2026-12-26). Proposed colours from the user's PLA, not confirmed yet, with test-slice results (final files wait for fit test 1):
+Two-tone tower approved (2026-12-26). Colours confirmed by the user (2026-12-26), with test-slice results (final files wait for fit test 1):
 
 | Part | Colour | Filament | Time |
 |---|---|---|---|
