@@ -1,0 +1,57 @@
+"""Tray for the Adafruit NeoRing-16 RGBW, LEDs facing out of the tray.
+
+The floor is open under the ring, so wires can leave from any solder pad, and
+the centre is open for the 1000 uF capacitor. Fix the ring with tape or glue.
+Z=0 is the bed; prints as modelled.
+
+Run: python lib/fit_tests/ring_mount.py   -> build/ring/ring_mount.stl
+"""
+import math
+from pathlib import Path
+
+import cadquery as cq
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# Published size: 44.5 OD, 31.75 ID, 3.25 thick (thickness measured 3.2)
+ring_od = 44.5
+ring_id = 31.75
+ring_t = 3.2
+clear = 0.4              # per side
+
+wall = 2.0
+floor_t = 2.0
+wall_h = 2.4             # above the floor; LEDs stand proud, so light is not shaded
+ledge = 1.6              # ring rests on this much at each edge
+n_spokes = 3
+spoke_w = 5.0
+
+ro, ri = ring_od / 2 + clear, ring_id / 2 - clear
+
+
+def annulus(a, b, z0, z1):
+    return cq.Workplane("XY").workplane(offset=z0).circle(a).circle(b).extrude(z1 - z0)
+
+
+def make():
+    m = annulus(ro + wall, ri - wall, 0, floor_t + wall_h)
+    m = m.cut(annulus(ro, ri, floor_t, floor_t + wall_h + 1))
+    slot = annulus(ring_od / 2 - ledge, ring_id / 2 + ledge, -1, floor_t + 1)
+    for i in range(n_spokes):
+        a = 360 / n_spokes * i
+        slot = slot.cut(cq.Workplane("XY").workplane(offset=-2).center(ring_od / 4, 0)
+                        .rect(ring_od / 2, spoke_w).extrude(floor_t + 4).rotate((0, 0, 0), (0, 0, 1), a))
+    return m.cut(slot)
+
+
+if __name__ == "__main__":
+    out = ROOT / "build" / "ring"
+    out.mkdir(parents=True, exist_ok=True)
+    m = make()
+    assert m.solids().size() == 1 and m.val().isValid()
+    ring = annulus(ring_od / 2, ring_id / 2, floor_t + 0.01, floor_t + ring_t)
+    hit = m.intersect(ring)
+    assert not hit.vals() or hit.val().Volume() < 1e-3, "ring collides with tray"
+    assert 2 * (ri - wall) > 20, "no room for the capacitor"
+    cq.exporters.export(m, str(out / "ring_mount.stl"), tolerance=0.01, angularTolerance=0.1)
+    print(f"fit check passed; {2 * (ro + wall):.1f} dia x {floor_t + wall_h:.1f}, centre hole {2 * (ri - wall):.1f}")
