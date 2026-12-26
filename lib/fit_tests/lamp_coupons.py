@@ -63,10 +63,16 @@ hub_cut_r = 36.5
 hub_cut_z = 71.8
 
 
-def thread_ring():
+RIDGE_W = 1.74            # thread ridge width at the root (screw_thread default)
+
+
+def thread_ring(loose=0.0):
+    """loose: extra clearance in mm. Crests come in by `loose` and each flank
+    moves back by `loose` (ridge narrower by 2 x loose)."""
     return threaded_tube(
         seat_z, tube_top, bore_r, base_r,
-        crest_r=lambda z: crest_hub if z < hub_top else crest_lock,
+        crest_r=lambda z: (crest_hub if z < hub_top else crest_lock) - loose,
+        ridge_w=RIDGE_W - 2 * loose,
         pitch=pitch, phase_z=phase_z, start_z=6.5,
         limit_r=lambda z: min(seat_r + seat_slope * (z - seat_z), base_r - 0.4 + (tube_top - z)))
 

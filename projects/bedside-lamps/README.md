@@ -25,7 +25,7 @@ _TODO: fill in from calipers (Notion task 4)._
 
 - **Magnet pockets: too small, magnets would not go in at all.** The pockets were 4.2 mm (assumed 4.0 mm magnet + 0.2), and the magnets were never measured. `magnet_fit` in `lib/fit_tests/magnet_clicker.py` still needs fixing.
 - **NeoRing-16 tray: too small.** The pocket was 45.3 mm (44.5 published OD + 0.4 per side), but the ring has a small notch/tab on its outer edge that takes it past 45 mm. The pocket is now set to a generous 46.0 mm (`pocket_d` in `lib/fit_tests/ring_mount.py`). Draft 1 only uses the ring's inner hole, so it is unaffected.
-- **Thread ring: very hard to screw on, now stuck and won't unscrew.** Cause not settled yet (printer or design). Design check: axial play against the locking ring's thread is only about 0.15-0.2 mm per flank (against the hub about 0.25), and the radial clearance is 0.35-0.45 mm. That is tight for PLA on PLA, especially with elephant foot on the first layers. Still to ask: which part it was screwed into, where it starts binding, how it was printed. Likely fix: a thread clearance test with 2-3 looser variants (`crest_hub`, `crest_lock`, `ridge_w` in `screw_thread.py`).
+- **Thread ring: very hard to screw on, now stuck and won't unscrew.** Cause not settled yet (printer or design). Design check: axial play against the locking ring's thread is only about 0.15-0.2 mm per flank (against the hub about 0.25), and the radial clearance is 0.35-0.45 mm. That is tight for PLA on PLA, especially with elephant foot on the first layers. Still to ask: which part it was screwed into, where it starts binding, how it was printed. Follow-up: fit test 3 below.
 - Other coupons (board frame, clicker gaps): no results recorded yet.
 
 ## Status (2026-12-26): waiting on fit test 2
@@ -36,6 +36,25 @@ Each piece has engraved ID dots matching the table. Rebuild: `python projects/be
 |---|---|---|---|
 | 1 | magnet gauge 4.3-5.2 (through-holes, size engraved) | Smallest hole the magnet presses into by thumb and stays in. Drops through = too loose. Push out with a pen from below. Also caliper the magnet's diameter and thickness if you can | `magnet_d`, `magnet_t`, `magnet_fit` in `magnet_clicker.py` (pocket = chosen size) |
 | 2 | ring tray 46 | Ring drops in, notch included, without forcing; inner post doesn't bind | `pocket_d`, `clear` in `ring_mount.py` |
+
+## Fit test 3 (2026-12-26): thread clearance, waiting on print
+
+Rebuild: `python projects/bedside-lamps/fit_test_3_thread.py` (needs the local licensed `Tripod.3mf`) writes `build/bedside-lamps/fit_test_3_plate.3mf`: 5 objects, about 43 g. PLA 0.2 mm, no supports, no brim. In Bambu Studio set Quality → Elephant foot compensation to 0.15 mm, and set the seam to Back (a seam blob on a thread binds). The LOCAL pieces come from the licensed tripod file: print them, never commit them.
+
+`loose` = extra clearance on every flank compared with fit test 1's ring (`thread_ring(loose)` in `lamp_coupons.py`). Measured play is shown for each ring as total axial wiggle (up + down).
+
+| Dots | Piece | Play vs hub | Play vs locking ring |
+|---|---|---|---|
+| (none) | fit test 1 ring, seized | 0.48 | 0.32 |
+| 1 | thread ring, loose 0.10 | 0.64 | 0.50 |
+| 2 | thread ring, loose 0.20 | 0.76 | 0.68 |
+| 3 | thread ring, loose 0.30 | 0.90 | 0.86 |
+| 4 | hub slice (LOCAL) | | |
+| 5 | locking ring (LOCAL) | | |
+
+How to test: start with ring 3 and work down to ring 1. Hold each ring dots up, lower its plain end into the hub slice (dots up), and screw it in clockwise until it seats; then put the locking ring on top (dots up) until it meets the hub. Never force it. For each ring, report hub and locking ring separately as smooth / firm / stuck / wobbly, and whether it comes back off by hand.
+
+Choose the tightest ring that screws on all the way by fingers, comes off by hand, and doesn't wobble, then set `thread_ring()`'s default `loose` to it (this feeds `draft.py`'s adapter).
 
 Still open from fit test 1: the coupon plate (`build/coupons/coupon_plate.3mf`) and the clicker plate (`build/clicker/clicker_plate.3mf`). The clicker needs the magnet fix first. Still to measure with calipers: the dimensions in Notion task 4.
 
