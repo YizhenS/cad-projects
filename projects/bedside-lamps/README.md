@@ -78,11 +78,11 @@ Assemble: switch into the body, 3 magnets into each cap and 3 into the lid (chec
 
 ## Fit test 4 (2026-12-26): raised LED ring seat, waiting on print
 
-The ring now rests on raised ledges at its inner and outer edges, `standoff = 3.5` mm above the floor (sized for 1.5 mm wire: wire + solder blob + room to bend) (`ring_mount.py`). The middle of the ring's back, where the pads are, stays open so soldered wires can bend over before going down through the floor slots. Rebuild: `python projects/bedside-lamps/fit_test_4_ring.py` writes `build/bedside-lamps/fit_test_4_plate.3mf`: 1 piece, about 7 g.
+The ring now sits `standoff = 3.5` mm above the floor (`ring_mount.py`), sized for 1.5 mm wire: wire + solder blob + room to bend. The solder pads are 0.6 mm from the ring's outer edge, so only the inner edge has a full ledge. The outer edge rests on 3 narrow posts (3 mm wide) over the spokes, leaving 112° free between posts. Turn the ring so the pads fall between posts. The floor is open from the inner ledge out to the wall (except the spokes), so wires drop straight down from the pads. Rebuild: `python projects/bedside-lamps/fit_test_4_ring.py` writes `build/bedside-lamps/fit_test_4_plate.3mf`: 1 piece, about 7 g.
 
 | Dots | Piece | What to check | Parameter it changes |
 |---|---|---|---|
-| 1 | ring tray, raised 3.5 | With wires soldered on, the ring sits flat without the wires pushing it up; still held by the wall | `standoff`, `wall_h` |
+| 1 | ring tray, raised 3.5 | With wires soldered on, the ring sits flat without the wires pushing it up; pads clear the posts; ring doesn't rock on the posts | `standoff`, `post_w`, `post_ledge`, `wall_h` |
 
 The draft 1 LED base in `draft.py` has its own seat (only `ring_id` is shared), so carry the standoff over once this passes.
 
