@@ -15,11 +15,15 @@ Y = 0), Z = thickness with Z = 0 at the outside of the back.
 Print: tray front face down; back plate, presser and trim ring as exported.
 """
 import os
+from pathlib import Path
 import sys
 import cadquery as cq
 
 sys.path.insert(0, os.path.expanduser("~/.claude/skills/parametric-3d-printing"))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "../.."))
 from mating import check_mating  # noqa: E402
+from lib.plate_3mf import write_plate  # noqa: E402
 
 # ============================================================
 # PARAMETERS
@@ -91,6 +95,9 @@ bottom_bar = 3.5       # mm - bar below the lanyard slot
 
 # Fit test: screen end of the tray only, front face + a band of wall
 fit_band = 2.5         # mm - wall kept below the front face
+# Fit test 2: side wall section with the presser, ring press-fit slices
+fit_ring_h = 4.0       # mm - ring hole slice and trim slice height
+fit_ring_fits = (0.0, 0.1, 0.2)  # mm - trim interference options to try
 
 # Edges
 edge_fillet = 2.0      # mm - back outer edge (top when printing the tray)
@@ -328,6 +335,65 @@ fit_y0 = pocket_cy - pocket_h / 2 - wall - 0.01
 fit = tray.intersect(box(-case_w, case_w, fit_y0, 1, z_lip - fit_band,
                          case_t + 1))
 cq.exporters.export(fit.rotate(*flip), f"{OUT}/fit_test_frame.stl", **kw)
+
+# ------------------------------------------------------------
+# Fit test 2, on one plate with fit test 1
+# ------------------------------------------------------------
+# a) left side wall from below the crown to above the button, full depth,
+#    with a strip of the front lip so it hooks over the watch's screen edge
+side_y0 = crown_y - crown_slot / 2 - 4
+side_y1 = button_yc + pr_flange_len / 2 + 4
+side = tray.intersect(box(x_outer - 2, -12, side_y0, side_y1, -1, case_t + 1))
+
+# b) slice of the ring hole (front side) and trim slices at 3 interferences;
+#    each trim slice has a tab inside the finger hole with a raised label:
+#    the interference in tenths of a mm (0 = 0.0, 1 = 0.1, 2 = 0.2)
+rb = ring_od / 2 + 2.5
+ring_slice = tray.intersect(box(-rb, rb, ring_cy - rb, ring_cy + rb,
+                                case_t - fit_ring_h, case_t + 1))
+tab_w, tab_d = 7.0, 6.5        # mm - label tab width, reach into the hole
+label_h, label_raise = 4.5, 0.6  # mm - digit height, emboss height
+trims = []
+for i, f in enumerate(fit_ring_fits):
+    t = (cq.Workplane("XY").circle((ring_od + f) / 2).circle(ring_id / 2)
+         .extrude(fit_ring_h).faces("<Z").edges().chamfer(0.4))
+    tab_y0 = ring_id / 2 - tab_d
+    tab = box(-tab_w / 2, tab_w / 2, tab_y0, ring_id / 2 + 1.0, 0, fit_ring_h)
+    tab = tab.edges("|Z and <Y").fillet(1.5)
+    t = t.union(tab.intersect(cq.Workplane("XY").circle(ring_id / 2 + 1.0)
+                              .extrude(fit_ring_h)))
+    digit = (cq.Workplane("XY").workplane(offset=fit_ring_h)
+             .center(0, tab_y0 + tab_d / 2 - 0.5)
+             .text(f"{round(f * 10)}", label_h, label_raise, kind="bold",
+                   halign="center", valign="center"))
+    t = t.union(digit)
+    trims.append((f"trim fit {f:.1f}", t))
+
+import tempfile, trimesh  # noqa: E401,E402
+
+
+def mesh(wp):
+    with tempfile.NamedTemporaryFile(suffix=".stl") as f:
+        cq.exporters.export(wp, f.name, **kw)
+        m = trimesh.load(f.name)
+    m.apply_translation(-m.bounds[0])          # min corner to the origin
+    return m
+
+
+plate_parts = [("fit 1 frame", fit.rotate(*flip)),
+               ("fit 2 side wall", side.rotate(*flip)),
+               ("fit 2 presser", presser.rotate((0, 0, 0), (0, 1, 0), 90)),
+               ("fit 2 ring slice", ring_slice.rotate(*flip))] + trims
+placed, x, y, row_h = {}, 0.0, 0.0, 0.0
+for name, wp in plate_parts:                 # simple shelf packing
+    m = mesh(wp)
+    w, d = m.extents[:2]
+    if x + w > 200:
+        x, y, row_h = 0.0, y + row_h + 6, 0.0
+    m.apply_translation((x, y, 0))
+    placed[name] = m
+    x, row_h = x + w + 6, max(row_h, d)
+write_plate(Path(OUT) / "fit_test_plate.3mf", placed)
 
 print(f"case {case_w:.1f} x {case_len:.1f} x {case_t:.2f} mm; "
       f"crown y {crown_y:.1f}; button {button_y0:.1f}..{button_y1:.1f}; "

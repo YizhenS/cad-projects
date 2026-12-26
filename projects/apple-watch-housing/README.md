@@ -22,10 +22,28 @@ set watchOS Settings > General > Orientation > Digital Crown: Left.
 | Case | 44 x 92 x 14.8 mm | `case.py` |
 | Pocket clearance | 0.3 mm per side | `case.py` |
 
-## Status
+## Status (2026-12-26): waiting on fit-test print
 
-- Fit test 1: `fit_test_frame.stl` (screen end, 4 mm) printed to check the
-  pocket, screen lip and crown notch. Result: pending.
+Run `python projects/apple-watch-housing/case.py` (skill venv) to rebuild
+everything into `build/apple-watch-housing/`. To print now:
+`fit_test_plate.3mf`, one plate, 7 objects, about 10 g. PLA, 0.2 mm layers,
+brim on "fit 2 side wall" only (14.8 mm tall).
+
+| Piece on the plate | What to check | Parameter to change |
+|---|---|---|
+| fit 1 frame (screen end, 4 mm) | Watch drops in without forcing, no rattle; screen lip covers the bezel but not the display; crown notch lines up | `clr`, `window_r`, `crown_off` |
+| fit 2 side wall + presser | Presser slides freely, nub lands on the side button, crown clears the slot | `side_zc`, `pr_clr`, `button_from/to` |
+| fit 2 ring slice + trims 0/1/2 | Which labelled trim presses in snug without cracking (0 = 0.0, 1 = 0.1, 2 = 0.2 mm interference) | `ring_fit` |
+
+Also measure: crown/button centre height above the case back (assumed 5.3 mm).
+
+## Next steps after the fit test
+
+1. Put the results in the table above and adjust the parameters.
+2. Print the real parts: tray + back plate (main colour), presser + trim
+   ring (accent). One Bambu plate with the accent parts assigned to the
+   second filament.
+3. Final pass: edge rounding, record final fit here.
 
 `watch_housing_v8.step` (downloaded gear-driven housing for a Series 8 41 mm,
 used for research only) stays local: license unknown, not committed.
