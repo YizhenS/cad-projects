@@ -10,7 +10,19 @@ Fit requirements:
 
 ## Measured dimensions
 
-_TODO: fill in from calipers (Notion task 4)._
+Notion task 4 (Component dimensions) is the master list; settled values:
+
+| Item | Value | Source |
+|---|---|---|
+| ESP32 board width | 25.6 | calipers |
+| ESP32 USB-C socket | sticks out 2 mm past the short edge, centred; top level with the other components | user, 2026-12-26 (modelled in `draft.py`) |
+| NeoRing-16 pocket | 46.0 (ring OD > 45 with an edge notch) | fit test 2 |
+| NeoRing-16 ID / thickness | 31.75 / 3.2 | published / calipers |
+| NeoRing-16 solder pads | on the back, 0.6 from the outer edge | user |
+| Magnet pocket | 4.3 | fit test 2 gauge |
+| Thread clearance | `THREAD_LOOSE = 0.20` | fit test 3 |
+
+Still to measure: ESP32 length (55.8 assumed) and total height (13 assumed), mounting holes, switch heights and body width, capacitor can, USB-C cable and plug.
 
 ## Draft 1 (not printed yet)
 
@@ -23,7 +35,7 @@ _TODO: fill in from calipers (Notion task 4)._
 
 ## Fit test 1 results (2026-12-26)
 
-- **Magnet pockets: too small, magnets would not go in at all.** The pockets were 4.2 mm (assumed 4.0 mm magnet + 0.2), and the magnets were never measured. `magnet_fit` in `lib/fit_tests/magnet_clicker.py` still needs fixing.
+- **Magnet pockets: too small, magnets would not go in at all.** The pockets were 4.2 mm (assumed 4.0 mm magnet + 0.2), and the magnets were never measured. Fixed: `magnet_fit = 0.3` (4.3 pocket) after fit test 2.
 - **NeoRing-16 tray: too small.** The pocket was 45.3 mm (44.5 published OD + 0.4 per side), but the ring has a small notch/tab on its outer edge that takes it past 45 mm. The pocket is now set to a generous 46.0 mm (`pocket_d` in `lib/fit_tests/ring_mount.py`). Draft 1 only uses the ring's inner hole, so it is unaffected.
 - **Thread ring: very hard to screw on, now stuck and won't unscrew.** Cause not settled yet (printer or design). Design check: axial play against the locking ring's thread is only about 0.15-0.2 mm per flank (against the hub about 0.25), and the radial clearance is 0.35-0.45 mm. That is tight for PLA on PLA, especially with elephant foot on the first layers. Still to ask: which part it was screwed into, where it starts binding, how it was printed. Follow-up: fit test 3 below.
 - Other coupons (board frame, clicker gaps): no results recorded yet.
@@ -90,6 +102,6 @@ The ring now sits `standoff = 3.5` mm above the floor (`ring_mount.py`), sized f
 
 The draft 1 LED base in `draft.py` has its own seat (only `ring_id` is shared), so carry the standoff over once this passes.
 
-Still open from fit test 1: the coupon plate (`build/coupons/coupon_plate.3mf`) and the clicker plate (`build/clicker/clicker_plate.3mf`). The clicker plate has been rebuilt with 4.3 pockets (see above). Still to measure with calipers: the dimensions in Notion task 4.
+Still open from fit test 1: the coupon plate (`build/coupons/coupon_plate.3mf`) and the clicker plate (`build/clicker/clicker_plate.3mf`). The clicker plate has been rebuilt with 4.3 pockets (see above). Still to measure: see Measured dimensions above.
 
 Next: record results here, set the magnet pocket in `magnet_clicker.py` (this feeds `draft.py`), reprint the clicker, then print draft 1. Tasks and update log are in Notion (Personal Projects → 3D-printed bedside lamps).
