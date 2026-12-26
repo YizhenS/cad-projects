@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # ============================================================
 board_l = 55.8           # measured
 board_w = 25.6           # measured
-board_h = 13.0           # measured, including headers
+board_h = 13.3           # measured 2026-12-26, pin tips to tallest part
 pcb_t = 1.6
 # USB-C socket (user measured 2026-12-26): its shell sticks out 2 mm past the
 # board's short edge, and its top is level with the other components

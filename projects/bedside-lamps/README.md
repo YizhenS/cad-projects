@@ -15,6 +15,7 @@ Notion task 4 (Component dimensions) is the master list; settled values:
 | Item | Value | Source |
 |---|---|---|
 | ESP32 board width | 25.6 | calipers |
+| ESP32 total height (pin tips to tallest part) | 13.3 | calipers, 2026-12-26 |
 | ESP32 USB-C socket | sticks out 2 mm past the short edge, centred; top level with the other components | user, 2026-12-26 (modelled in `draft.py`) |
 | NeoRing-16 pocket | 46.0 (ring OD > 45 with an edge notch) | fit test 2 |
 | NeoRing-16 ID / thickness | 31.75 / 3.2 | published / calipers |
@@ -22,7 +23,7 @@ Notion task 4 (Component dimensions) is the master list; settled values:
 | Magnet pocket | 4.3 | fit test 2 gauge |
 | Thread clearance | `THREAD_LOOSE = 0.20` | fit test 3 |
 
-Still to measure: ESP32 length (55.8 assumed) and total height (13 assumed), mounting holes, switch heights and body width, capacitor can, USB-C cable and plug.
+Still to measure: ESP32 length (55.8 assumed), mounting holes, switch heights and body width, capacitor can, USB-C cable and plug.
 
 ## Draft 1 (not printed yet)
 
