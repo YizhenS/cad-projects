@@ -59,3 +59,15 @@ def _union(m, extra):
     out = trimesh.boolean.union([m, *extra], engine="manifold")
     assert out.is_watertight and out.volume > m.volume
     return out
+
+
+def cq_dots_side(count, r, z, gap=DOT_GAP, d=DOT_D, start_deg=-90.0):
+    """Raised dots on a vertical cylindrical wall of radius r (centred on Z), at height z."""
+    out = None
+    for i in range(count):
+        a = start_deg + (i - (count - 1) / 2) * gap / r * 180 / np.pi
+        dot = (cq.Workplane("YZ").workplane(offset=r - 0.3).center(0, z)
+               .circle(d / 2).extrude(MARK_H + 0.3)
+               .rotate((0, 0, 0), (0, 0, 1), a))
+        out = dot if out is None else out.union(dot)
+    return out

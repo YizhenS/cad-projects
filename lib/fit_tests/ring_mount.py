@@ -1,7 +1,9 @@
 """Tray for the Adafruit NeoRing-16 RGBW, LEDs facing out of the tray.
 
 The floor is open under the ring, so wires can leave from any solder pad, and
-the centre is open for the 1000 uF capacitor. Fix the ring with tape or glue.
+the centre is open for the 1000 uF capacitor. Fix the ring with tape or glue. The ring rests on raised
+ledges at its edges, `standoff` above the floor, so wires soldered to the back
+pads can bend over before going down through the floor slots.
 Z=0 is the bed; prints as modelled.
 
 Run: python lib/fit_tests/ring_mount.py   -> build/ring/ring_mount.stl
@@ -26,6 +28,7 @@ wall = 2.0
 floor_t = 2.0
 wall_h = 2.4             # above the floor; LEDs stand proud, so light is not shaded
 ledge = 1.6              # ring rests on this much at each edge
+standoff = 2.5           # ledges raised this far above the floor: room for wires to bend off the back pads
 n_spokes = 3
 spoke_w = 5.0
 
@@ -36,9 +39,15 @@ def annulus(a, b, z0, z1):
     return cq.Workplane("XY").workplane(offset=z0).circle(a).circle(b).extrude(z1 - z0)
 
 
+seat_z = floor_t + standoff     # ring underside
+
+
 def make():
-    m = annulus(ro + wall, ri - wall, 0, floor_t + wall_h)
-    m = m.cut(annulus(ro, ri, floor_t, floor_t + wall_h + 1))
+    m = annulus(ro + wall, ri - wall, 0, seat_z + wall_h)
+    m = m.cut(annulus(ro, ri, floor_t, seat_z + wall_h + 1))
+    # raised ledges under the ring's edges; the pads in the middle stay free
+    m = m.union(annulus(ro, ring_od / 2 - ledge, floor_t - 0.01, seat_z))
+    m = m.union(annulus(ring_id / 2 + ledge, ri, floor_t - 0.01, seat_z))
     slot = annulus(ring_od / 2 - ledge, ring_id / 2 + ledge, -1, floor_t + 1)
     for i in range(n_spokes):
         a = 360 / n_spokes * i
@@ -52,9 +61,9 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     m = make()
     assert m.solids().size() == 1 and m.val().isValid()
-    ring = annulus(ring_od / 2, ring_id / 2, floor_t + 0.01, floor_t + ring_t)
+    ring = annulus(ring_od / 2, ring_id / 2, seat_z + 0.01, seat_z + ring_t)
     hit = m.intersect(ring)
     assert not hit.vals() or hit.val().Volume() < 1e-3, "ring collides with tray"
     assert 2 * (ri - wall) > 20, "no room for the capacitor"
     cq.exporters.export(m, str(out / "ring_mount.stl"), tolerance=0.01, angularTolerance=0.1)
-    print(f"fit check passed; {2 * (ro + wall):.1f} dia x {floor_t + wall_h:.1f}, centre hole {2 * (ri - wall):.1f}")
+    print(f"fit check passed; {2 * (ro + wall):.1f} dia x {seat_z + wall_h:.1f}, centre hole {2 * (ri - wall):.1f}")

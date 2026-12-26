@@ -28,13 +28,13 @@ _TODO: fill in from calipers (Notion task 4)._
 - **Thread ring: very hard to screw on, now stuck and won't unscrew.** Cause not settled yet (printer or design). Design check: axial play against the locking ring's thread is only about 0.15-0.2 mm per flank (against the hub about 0.25), and the radial clearance is 0.35-0.45 mm. That is tight for PLA on PLA, especially with elephant foot on the first layers. Still to ask: which part it was screwed into, where it starts binding, how it was printed. Follow-up: fit test 3 below.
 - Other coupons (board frame, clicker gaps): no results recorded yet.
 
-## Status (2026-12-26): fit test 2 ring done; magnet gauge result pending
+## Status (2026-12-26): fit test 2 done
 
 Each piece has raised ID dots matching the table (the first print had engraved 1.2 mm dots and 2.8 mm numbers, which were unreadable; the gauge holes read top row 4.3-4.7, bottom row 4.8-5.2, left to right). A rebuild now gives raised 4 mm numbers. Rebuild: `python projects/bedside-lamps/fit_test_2.py` (skill venv) writes `build/bedside-lamps/fit_test_2_plate.3mf`: 2 objects, about 7 g, PLA 0.2 mm, no supports, no brim.
 
 | Dots | Piece | What to check | Parameter it changes |
 |---|---|---|---|
-| 1 | magnet gauge 4.3-5.2 (through-holes, size engraved) | Smallest hole the magnet presses into by thumb and stays in. Drops through = too loose. Push out with a pen from below. Also caliper the magnet's diameter and thickness if you can | `magnet_d`, `magnet_t`, `magnet_fit` in `magnet_clicker.py` (pocket = chosen size) |
+| 1 | magnet gauge 4.3-5.2 (through-holes, size engraved) | **Result: magnet fits the 4.3 hole. Set `magnet_fit = 0.3` (4.3 pocket).** Smallest hole the magnet presses into by thumb and stays in. Drops through = too loose. Push out with a pen from below. Also caliper the magnet's diameter and thickness if you can | `magnet_d`, `magnet_t`, `magnet_fit` in `magnet_clicker.py` (pocket = chosen size) |
 | 2 | ring tray 46 | **Result: fits perfectly. Keep `pocket_d = 46.0`.** Orientation: LEDs up (open end), back pads against the slotted floor. Solder the wires first, thread them down through the slots, then drop the ring in and turn it so no spoke covers a used pad | `pocket_d`, `clear` in `ring_mount.py` |
 
 ## Fit test 3 (2026-12-26): thread clearance, waiting on print
@@ -61,6 +61,31 @@ How to test: start with ring 2 (plate 3a). If it's stuck or too firm, print 3b a
 
 Choose the tightest ring that screws on all the way by fingers, comes off by hand, and doesn't wobble, then set `thread_ring()`'s default `loose` to it (this feeds `draft.py`'s adapter).
 
-Still open from fit test 1: the coupon plate (`build/coupons/coupon_plate.3mf`) and the clicker plate (`build/clicker/clicker_plate.3mf`). The clicker needs the magnet fix first. Still to measure with calipers: the dimensions in Notion task 4.
+## Clicker reprint (2026-12-26): waiting on print
+
+Magnet pockets are now 4.3 mm (from the gauge). Rebuild: `python lib/fit_tests/magnet_clicker.py` writes `build/clicker/clicker_plate.3mf`: 6 objects, PLA 0.2 mm, no supports. The raised ID dots are on the cap buttons and on the outside walls of the body, lid and foot.
+
+| Dots | Piece | What to check | Parameter it changes |
+|---|---|---|---|
+| 1 | cap, gap 1.2 (firm) | Which cap's click you like best: firm vs light, and it springs back every time | `gaps`; `cap_choice` in `draft.py` (now 2.2) |
+| 2 | cap, gap 1.6 | same | same |
+| 3 | cap, gap 2.2 (light) | same | same |
+| 4 | body | MX switch clips in; cap slides freely, doesn't rotate (keys) | `mx_switch` cutout, `flange_clear`, `key_clear` |
+| 5 | lid | Magnets press in and stay; lid pushes onto the body and holds (crush ribs) | `magnet_fit`, `crush` |
+| 6 | foot | Pushes onto the body; wire notch big enough | `foot_clear`, `wire_w` |
+
+Assemble: switch into the body, 3 magnets into each cap and 3 into the lid (check polarity: lid and cap magnets must attract), cap into the body, lid on, foot under.
+
+## Fit test 4 (2026-12-26): raised LED ring seat, waiting on print
+
+The ring now rests on raised ledges at its inner and outer edges, `standoff = 2.5` mm above the floor (`ring_mount.py`). The middle of the ring's back, where the pads are, stays open so soldered wires can bend over before going down through the floor slots. Rebuild: `python projects/bedside-lamps/fit_test_4_ring.py` writes `build/bedside-lamps/fit_test_4_plate.3mf`: 1 piece, about 7 g.
+
+| Dots | Piece | What to check | Parameter it changes |
+|---|---|---|---|
+| 1 | ring tray, raised 2.5 | With wires soldered on, the ring sits flat without the wires pushing it up; still held by the wall | `standoff`, `wall_h` |
+
+The draft 1 LED base in `draft.py` has its own seat (only `ring_id` is shared), so carry the standoff over once this passes.
+
+Still open from fit test 1: the coupon plate (`build/coupons/coupon_plate.3mf`) and the clicker plate (`build/clicker/clicker_plate.3mf`). The clicker plate has been rebuilt with 4.3 pockets (see above). Still to measure with calipers: the dimensions in Notion task 4.
 
 Next: record results here, set the magnet pocket in `magnet_clicker.py` (this feeds `draft.py`), reprint the clicker, then print draft 1. Tasks and update log are in Notion (Personal Projects → 3D-printed bedside lamps).

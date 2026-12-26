@@ -5,6 +5,9 @@ apart, the cap drops `travel` onto a hard stop and closes the switch; the
 switch spring pushes it back until the magnets snap home.
 
 Z=0 is the top of the switch plate. Every part prints without supports:
+Fit-test plate ID dots (raised): caps 1-3 dots on the button, body 4, lid 5,
+foot 6 on their outside walls.
+
   body  as modelled (plate underside on the bed)
   cap   as modelled (flange on the bed)
   lid   flipped, outside face on the bed, magnet pockets up
@@ -21,6 +24,7 @@ import trimesh
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "lib"))
+import marks  # noqa: E402
 import mx_switch as mx  # noqa: E402
 from plate_3mf import write_plate  # noqa: E402
 
@@ -30,7 +34,7 @@ from plate_3mf import write_plate  # noqa: E402
 # Magnets: MEASURE, the kit listing gives diameters only
 magnet_d = 4.0
 magnet_t = 2.0
-magnet_fit = 0.2         # added to pocket diameter
+magnet_fit = 0.3         # added to pocket diameter: 4.3 pocket, from the fit test 2 gauge (4.2 was too tight)
 n_magnets = 3
 magnet_r = 19.5          # pitch radius, outside the button so presses stay inside it
 
@@ -125,11 +129,7 @@ def make_cap(gap, dots):
     c = c.cut(cq.Workplane("XY").workplane(offset=flange_t - magnet_t - gap)
               .pushPoints(polar(magnet_r, magnet_angles))
               .circle((magnet_d + magnet_fit) / 2).extrude(magnet_t + gap + 1))
-    top = flange_t + button_h
-    c = c.cut(cq.Workplane("XY").workplane(offset=top - 0.6)
-              .pushPoints([((i - (dots - 1) / 2) * 4, 0) for i in range(dots)])
-              .circle(1.0).extrude(1))
-    return c
+    return c.union(marks.cq_dots(dots, 0, 0, flange_t + button_h))
 
 
 def make_lid():
@@ -204,9 +204,18 @@ if __name__ == "__main__":
     caps = [make_cap(g, i) for i, g in enumerate(gaps, 1)]
     check(body, caps, lid, foot)
 
+    # ID dots for the fit-test plate only (draft.py reuses the plain parts):
+    # caps 1-3 carry their own, body 4, lid 5, foot 6, raised on the outside walls
+    body_z = (z_bed + socket_h + z_lid - skirt_h) / 2
+    tags = {"body": marks.cq_dots_side(4, body_ro, body_z),
+            "lid": marks.cq_dots_side(5, outer_r, z_lid - skirt_h / 2),
+            "foot": marks.cq_dots_side(6, outer_r, (foot_bottom + foot_top + socket_h) / 2)}
+    assert overlap(tags["body"], lid) < 1e-3 and overlap(tags["body"], foot) < 1e-3, "body dots hit lid or foot"
+    body, lid, foot = body.union(tags["body"]), lid.union(tags["lid"]), foot.union(tags["foot"])
+
     flat = lambda p: p.translate((0, 0, -p.val().BoundingBox().zmin))  # noqa: E731
-    parts = {"body": flat(body), "lid": flat(lid.rotate((0, 0, 0), (1, 0, 0), 180)), "foot": flat(foot)}
-    parts |= {f"cap_{i}_gap{g}": c for i, (g, c) in enumerate(zip(gaps, caps), 1)}
+    parts = {f"cap_{i}_gap{g}": c for i, (g, c) in enumerate(zip(gaps, caps), 1)}
+    parts |= {"body": flat(body), "lid": flat(lid.rotate((0, 0, 0), (1, 0, 0), 180)), "foot": flat(foot)}
     for name, p in parts.items():
         assert p.solids().size() == 1, f"{name} is in pieces"
         save(p, name, out)
@@ -214,10 +223,13 @@ if __name__ == "__main__":
     plate = cq.Compound.makeCompound(
         [p.translate(((i % 3) * pitch, (i // 3) * pitch, 0)).val() for i, p in enumerate(parts.values())])
     save(cq.Workplane(obj=plate), "plate_all", out)
+    label = {"cap_1_gap1.2": "1 dot - cap gap 1.2 (firm)", "cap_2_gap1.6": "2 dots - cap gap 1.6",
+             "cap_3_gap2.2": "3 dots - cap gap 2.2 (light)", "body": "4 dots - body",
+             "lid": "5 dots - lid", "foot": "6 dots - foot"}
     placed = {}
     for i, name in enumerate(parts):
-        placed[name] = trimesh.load(out / f"{name}.stl")
-        placed[name].apply_translation([(i % 3) * pitch, (i // 3) * pitch, 0])
+        placed[label[name]] = m = trimesh.load(out / f"{name}.stl")
+        m.apply_translation([(i % 3) * pitch, (i // 3) * pitch, 0])
     write_plate(out / "clicker_plate.3mf", placed)
 
     # section through a magnet, for checking by eye
