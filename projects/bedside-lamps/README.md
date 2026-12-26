@@ -17,6 +17,7 @@ Notion task 4 (Component dimensions) is the master list; settled values:
 | ESP32 board width | 25.6 | calipers |
 | ESP32 total height (pin tips to tallest part) | 13.3 | calipers, 2026-12-26 |
 | ESP32 board length (PCB, without the USB-C shell) | 54.5 | calipers, 2026-12-26 |
+| ESP32 mounting holes | 4, one at each corner, none in the middle. Diameter and spacing not measured; not needed while `draft.py` grips the board by its ends | user, 2026-12-26 |
 | ESP32 header pins | 38-pin board: 19 per side, rows 22.86 apart, each row 48.3 long (about 3.1 from each end) | user count, 2026-12-26 |
 | 1000 uF capacitor | 10 dia x 16.9 (36 with leads, bendable). Lies on its side in the hollow adapter under the LED ring, 13 mm off-centre; leads up through the LED base slots to the ring's power pads | calipers, 2026-12-26 (stand-in checked in `draft.py`) |
 | USB-C cable | 5.0 design value (Apple cables about 4-4.5) | design choice |
@@ -28,7 +29,7 @@ Notion task 4 (Component dimensions) is the master list; settled values:
 | Magnet pocket | 4.3 | fit test 2 gauge |
 | Thread clearance | `THREAD_LOOSE = 0.20` | fit test 3 |
 
-Still to measure: ESP32 mounting holes (yes/no), switch heights and body width (the clicker print checks the switch too).
+Still to measure: ESP32 corner hole diameter and spacing (optional), switch heights and body width (the clicker print checks the switch too).
 
 ## Draft 1 (not printed yet)
 
