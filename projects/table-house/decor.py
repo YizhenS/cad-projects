@@ -2,7 +2,9 @@
 
 Needs the licensed file at build/table-house/source/original_house.3mf (local
 only, never commit it or the pieces). Run after table_house.py. Writes
-decor_<colour>.stl (assembled, for the render) and decor_plate.3mf (to print).
+decor_<colour>.stl (assembled, for the render) and two plates to print:
+  windows_door_plate.3mf  panes, frames and knob merged into one-piece windows, AMS
+  red_plate.3mf           awnings and the low house's trim
 """
 import sys
 import xml.etree.ElementTree as ET
@@ -15,7 +17,7 @@ import trimesh
 import table_house as t
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
-from plate_3mf import write_plate  # noqa: E402
+from plate_3mf import write_color_plate, write_plate  # noqa: E402
 
 SRC = t.OUT / "source" / "original_house.3mf"
 N = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
@@ -24,6 +26,13 @@ PIECES = {"round_pane": (26, 13, 1), "round_frame": (38, 24, 1), "door_pane": (2
           "side_pane": (5, 3, 0), "side_frame": (38, 25, 0), "awning": (7, 5, 0), "knob": (3, 1, 1)}
 COLOUR = {"round_pane": "blue", "round_frame": "white", "door_pane": "blue", "door_frame": "brown",
           "side_pane": "blue", "side_frame": "white", "awning": "red", "knob": "black"}
+
+# thickness in whole 0.2 mm layers, so each colour starts on its own layer (originals are 1.5)
+THICK = {"round_pane": 1.6, "door_pane": 1.6, "side_pane": 1.6, "round_frame": 1.4, "door_frame": 1.4,
+         "side_frame": 1.4, "knob": 1.6}
+FILAMENT = {"blue": 1, "white": 2, "brown": 3, "black": 4}      # AMS slots
+MERGE = {"round window": ("round_pane", "round_frame"), "door": ("door_pane", "door_frame", "knob"),
+         "side window": ("side_pane", "side_frame")}
 
 
 def load(name):
@@ -35,7 +44,9 @@ def load(name):
     m = trimesh.Trimesh(v, q)
     m.apply_translation(-m.bounds.mean(axis=0))
     s = np.full(3, t.decor_scale)
-    s[thin] = 1.0
+    if name == "round_pane":
+        m = m.convex_hull                  # plain disc: closes the socket in its back, which is now on the bed
+    s[thin] = THICK.get(name, m.extents[thin]) / m.extents[thin]
     m.apply_scale(s)
     assert m.is_watertight, name
     return m
@@ -99,21 +110,41 @@ if __name__ == "__main__":
         for tag, ms in (("", [m for m, _ in g]), ("_up", [m for m, u in g if u]), ("_low", [m for m, u in g if not u])):
             if ms:
                 trimesh.util.concatenate(ms).export(t.OUT / f"decor_{c}{tag}.stl")
-    # flat on the bed, one row per colour
-    plate, y = {}, 0.0
-    for c in ("blue", "white", "brown", "black", "red"):
-        x = depth = 0.0
-        for n in PIECES:
-            if COLOUR[n] != c:
-                continue
-            for i in range(sum(1 for q, _ in placed if q == n)):
-                m = P[n].copy()
-                # fronts down for the round panes (their back has a socket), otherwise either way works
-                ax, ang = ((1, 0, 0), np.pi / 2) if PIECES[n][2] == 1 else ((0, 1, 0), -np.pi / 2)
-                m.apply_transform(trimesh.transformations.rotation_matrix(ang, ax))
-                m.apply_translation(np.array((x, y, 0)) - m.bounds[0])
-                plate[f"{c} - {n} {i + 1}"] = m
-                x += m.extents[0] + 5
-                depth = max(depth, m.extents[1])
-        y += depth + 5
-    write_plate(t.OUT / "decor_plate.3mf", plate)
+    # one-piece windows and door: back on the bed, colours stacked upwards
+    k, plate, x = t.decor_scale, {}, 0.0
+    counts = {"round window": len(t.ROUND), "door": 1, "side window": len(t.SIDE_LEFT) + 1}
+    for name, pieces in MERGE.items():
+        for i in range(counts[name]):
+            z, ps = 0.0, []
+            for n in pieces:
+                m, thin = P[n].copy(), PIECES[n][2]
+                if n == "knob":
+                    m.apply_translation((9.0 * k, 0, -6.15 * k))
+                # outside face up
+                m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, (1, 0, 0) if thin == 1 else (0, 1, 0)))
+                m.apply_translation((x, 0, z - m.bounds[0][2]))
+                assert abs(z / 0.2 - round(z / 0.2)) < 1e-6, "colour change is not on a layer"
+                z += THICK[n]
+                ps.append((f"{COLOUR[n]} - {n}", m, FILAMENT[COLOUR[n]]))
+            dx = x - min(m.bounds[0][0] for _, m, _ in ps)
+            for _, m, _ in ps:
+                m.apply_translation((dx, 0, 0))
+            x = max(m.bounds[1][0] for _, m, _ in ps) + 5
+            plate[f"{name} {i + 1}"] = ps
+    # wrap into two rows
+    names = list(plate)
+    for n in names[3:]:
+        dx = -min(m.bounds[0][0] for _, m, _ in plate[names[3]]) if n == names[3] else dx
+        for _, m, _ in plate[n]:
+            m.apply_translation((dx, 60, 0))
+    write_color_plate(t.OUT / "windows_door_plate.3mf", plate)
+    trimesh.util.concatenate([m for ps in plate.values() for _, m, _ in ps]).export(t.OUT / "windows_door_view.stl")
+
+    red = {"red - trim": trimesh.load(t.OUT / "trim.stl")}
+    for i in range(len(t.SIDE_LEFT) + 1):
+        m = P["awning"].copy()
+        m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, (0, 1, 0)))
+        m.apply_translation(np.array((60 + 20 * i, -50, 0)) - m.bounds[0])
+        red[f"red - awning {i + 1}"] = m
+    write_plate(t.OUT / "red_plate.3mf", red)
+    (t.OUT / "decor_plate.3mf").unlink(missing_ok=True)        # superseded

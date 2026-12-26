@@ -54,3 +54,55 @@ def verify(path, parts):
         assert m.is_watertight and abs(m.volume / parts[name].volume - 1) < 1e-3, name
         assert v.min() > -0.02 and v[:, 2].min() < 0.02, f"{name} is off the bed"
     print(f"{path.name}: {len(found)} separate objects verified: {', '.join(parts)}")
+
+
+def write_color_plate(path, objects, bed=(256, 256)):
+    """objects: {name: [(part name, mesh placed on the plate, filament number)]}.
+
+    Each object imports as one piece whose parts carry their own AMS filament,
+    using the part settings Bambu Studio itself writes (model_settings.config).
+    Not yet confirmed in Bambu Studio: part names should say the colour.
+    """
+    parts = [(o, n, m, f) for o, ps in objects.items() for n, m, f in ps]
+    lo = np.min([m.bounds[0] for _, _, m, _ in parts], axis=0)
+    hi = np.max([m.bounds[1] for _, _, m, _ in parts], axis=0)
+    assert all(hi[:2] - lo[:2] < np.array(bed) - 10), "does not fit the bed"
+    shift = np.r_[np.array(bed) / 2 - (lo + hi)[:2] / 2, 0]
+    objs, combos, items, conf, i = [], [], [], [], 0
+    for name, ps in objects.items():
+        assert abs(min(m.bounds[0][2] for _, m, _ in ps)) < 0.02, f"{name} is off the bed"
+        ids = []
+        meta = ""
+        for pn, m, fil in ps:
+            i += 1
+            ids.append(i)
+            assert m.is_watertight, pn
+            v = "".join(f'<vertex x="{x:.5f}" y="{y:.5f}" z="{z:.5f}"/>' for x, y, z in m.vertices + shift)
+            t = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in m.faces)
+            objs.append(f'<object id="{i}" name={quoteattr(pn)} type="model"><mesh><vertices>{v}</vertices>'
+                        f'<triangles>{t}</triangles></mesh></object>')
+            meta += (f'<part id="{i}" subtype="normal_part"><metadata key="name" value={quoteattr(pn)}/>'
+                     f'<metadata key="extruder" value="{fil}"/></part>')
+        i += 1
+        combos.append(f'<object id="{i}" name={quoteattr(name)} type="model"><components>'
+                      + "".join(f'<component objectid="{k}"/>' for k in ids) + "</components></object>")
+        items.append(f'<item objectid="{i}"/>')
+        conf.append(f'<object id="{i}"><metadata key="name" value={quoteattr(name)}/>'
+                    f'<metadata key="extruder" value="{ps[0][2]}"/>{meta}</object>')
+    model = (f'<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="{NS}" '
+             'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">'
+             '<metadata name="Application">BambuStudio-02.03.01.51</metadata>'
+             '<metadata name="BambuStudio:3mfVersion">1</metadata>'
+             f'<resources>{"".join(objs + combos)}</resources><build>{"".join(items)}</build></model>')
+    types = TYPES.replace("</Types>", '<Default Extension="config" ContentType="text/xml"/></Types>')
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", types)
+        z.writestr("_rels/.rels", RELS)
+        z.writestr("3D/3dmodel.model", model)
+        z.writestr("Metadata/model_settings.config",
+                   f'<?xml version="1.0" encoding="UTF-8"?><config>{"".join(conf)}</config>')
+    back = trimesh.load(path)                              # independent reader
+    want = sum(m.volume for _, _, m, _ in parts)
+    got = sum(back.geometry[back.graph[n][1]].volume for n in back.graph.nodes_geometry)
+    assert len(back.graph.nodes_geometry) == len(parts) and abs(got / want - 1) < 1e-3, "read-back differs"
+    print(f"{path.name}: {len(objects)} pieces, {len(parts)} coloured parts verified")

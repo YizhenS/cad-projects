@@ -49,3 +49,27 @@ W = Image.new("RGB", (3000, 900))
 for i, im in enumerate(ims):
     W.paste(im, (1000 * i, 0))
 W.save(OUT / "draft.png")
+
+# the two small-parts plates, seen from above
+def plate_shot(name):
+    s = pyrender.Scene(bg_color=(1, 1, 1, 1), ambient_light=(.35,) * 3)
+    g = trimesh.load(OUT / name)
+    for n in g.graph.nodes_geometry:
+        T, k = g.graph[n]
+        c = DECOR[k.split(" ")[0]]
+        s.add(pyrender.Mesh.from_trimesh(g.geometry[k].copy().apply_transform(T), smooth=False,
+              material=pyrender.MetallicRoughnessMaterial(baseColorFactor=(*[x ** 2.2 for x in c], 1),
+                                                          metallicFactor=0, roughnessFactor=.8)))
+    pose = look((128, -40, 420), (128, 128, 0))
+    s.add(pyrender.PerspectiveCamera(yfov=.42, znear=50, zfar=2000), pose=pose)
+    s.add(pyrender.DirectionalLight(intensity=2), pose=look((0, -100, 300), (128, 128, 0)))
+    r = pyrender.OffscreenRenderer(900, 800)
+    img, d = r.render(s); r.delete()
+    img = img.copy(); img[d == 0] = (225, 230, 236)
+    return Image.fromarray(img)
+
+
+W = Image.new("RGB", (1800, 800))
+for i, n in enumerate(("windows_door_plate.3mf", "red_plate.3mf")):
+    W.paste(plate_shot(n), (900 * i, 0))
+W.save(OUT / "small_parts.png")

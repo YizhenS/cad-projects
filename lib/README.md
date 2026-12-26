@@ -8,5 +8,5 @@ Shared parametric functions used by more than one project. Committed straight to
 - `fit_tests/ring_mount.py`: tray for the NeoRing-16 with open wire slots and room for the capacitor. Fit test 1: 45.3 pocket too small (ring has an outer notch). Fit test 2: 46.0 fits perfectly.
 - `screw_thread.py`: tube with an external printed thread, as a watertight mesh.
 - `fit_tests/lamp_coupons.py`: one small plate of fit coupons (thread, board outline, switch cutout, magnet pockets, LED ring). Not print-tested yet.
-- `plate_3mf.py`: writes several parts to one 3MF as separate, named objects for Bambu Studio.
+- `plate_3mf.py`: writes several parts to one 3MF as separate, named objects for Bambu Studio. `write_color_plate` makes pieces with one AMS filament per part (not confirmed in Bambu Studio yet).
 - `fit_tests/magnet_gauge.py`: strip of labelled through-holes (4.3-5.2 mm) to find the press-fit pocket for small disc magnets.

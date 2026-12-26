@@ -16,9 +16,23 @@ Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
 
 - The tower is taller than the P2S (256), so it is two parts glued at z = 122 with a half-lap; that seam is also the colour change (user's idea).
 - The roof lifts off and is located by a step underneath; no magnets.
-- Windows, door, knob and awnings are the original pieces (user's choice), enlarged 1.35x in the wall plane at their original thickness (`decor_scale`). Panes glue into 0.6 mm wall pockets (`recess_gap` 0.3 per side), frames glue on top, awnings and knob on the frames. `decor.py` reads them from `build/table-house/source/original_house.3mf` (licensed: local only, download again if `build/` is wiped) and writes `decor_plate.3mf`: 16 pieces, named by colour. `trim.stl` is the red strip for the low house.
+- Windows, door, knob and awnings are the original pieces (user's choice), enlarged 1.35x in the wall plane (`decor_scale`). Each pane + frame (+ knob) is merged into **one multicolour AMS piece** (user's choice over printing them into the walls), printed flat and glued into a 0.6 mm wall pocket (`recess_gap` 0.3 per side). Awnings and trim stay separate, in red.
+- `decor.py` reads the pieces from `build/table-house/source/original_house.3mf` (licensed: local only, download again if `build/` is wiped).
 - Modules touch on flat walls: glue them or leave them loose.
 - Print orientation: floor down; `tower_upper` joint edge down; `roof` on its front end. Designed for no supports; not sliced yet.
+
+## Small-parts plates (ready to try, don't depend on the open questions)
+
+PLA, 0.2 mm layers (first layer 0.2 too, so the colour changes land on layers), no supports. `render.py` also writes `small_parts.png`.
+
+| File in `build/table-house/` | Pieces | Filament |
+|---|---|---|
+| `windows_door_plate.3mf` | 2 round windows, 1 door, 3 side windows | slot 1 blue, 2 white, 3 brown, 4 black |
+| `red_plate.3mf` | trim, 3 awnings | red |
+
+Heights: blue 0-1.6, white/brown 1.6-3.0, black knob 3.0-4.6. The colour assignment follows Bambu Studio's own part settings but has **not been opened in Bambu Studio yet**. If it imports in one colour, expand each object in the Objects list and set the filament by the part's name.
+
+Check: colours land on the right parts; blue doesn't show through the white frame (else thicken `THICK`); size looks right (`decor_scale`).
 
 ## Item sizes (user, 2026-12-26)
 
