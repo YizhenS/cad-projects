@@ -214,7 +214,11 @@ def make_board():
     m = box(-w, w, pcb_y, y1, b, t).union(box(-w + 3, w - 3, y1 - 0.1, pcb_y + esp.board_h - esp.pin_drop, b + 3, t - 3))
     for s in (1, -1):
         m = m.union(box(s * 11.43 - 1.27, s * 11.43 + 1.27, pcb_y - esp.pin_drop, pcb_y + 0.1, b + 3.7, t - 3.7))
-    plug = box(-12.35 / 2, 12.35 / 2, plug_y - 3.25, plug_y + 3.25, b - 28, b - 0.3)
+    # USB-C socket shell sticks out past the board edge; the plug meets its face
+    face = b - esp.usb_overhang
+    m = m.union(box(-esp.usb_sock_w / 2, esp.usb_sock_w / 2, y1, y1 + esp.usb_sock_h,
+                    face, face + esp.usb_sock_l))
+    plug = box(-12.35 / 2, 12.35 / 2, plug_y - 3.25, plug_y + 3.25, face - 28, face - 0.3)
     return m, plug
 
 
