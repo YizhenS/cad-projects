@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -47,17 +48,19 @@ def run(args, cwd):
     assert p.returncode == 0, f"Bambu Studio failed ({p.returncode}): {msg}"
 
 
-def make_project(src, dst, colours, filament="Bambu PETG Matte @BBL P2S 0.4 nozzle",
+def make_project(src, dst, colours, filaments="Bambu PLA Basic @BBL P2S",
                  printer="Bambu Lab P2S 0.4 nozzle", process="0.20mm Standard @BBL P2S",
                  bed="Textured PEI Plate", **process_overrides):
-    """colours: hex per AMS slot, in order. Returns {time, grams, changes} from a test slice."""
+    """colours: hex per AMS slot, in order; filaments: one preset name, or one per slot. Returns {time, grams, changes} from a test slice."""
     dst = Path(dst).resolve()
+    names = [filaments] * len(colours) if isinstance(filaments, str) else list(filaments)
+    assert len(names) == len(colours)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         (tmp / "machine.json").write_text(json.dumps(preset("machine", printer)))
         (tmp / "process.json").write_text(json.dumps(
             preset("process", process) | {"curr_bed_type": bed} | process_overrides))
-        for i, c in enumerate(colours):
+        for i, (c, filament) in enumerate(zip(colours, names)):
             (tmp / f"f{i}.json").write_text(json.dumps(preset("filament", filament) | {"filament_colour": [c]}))
         run(["--load-settings", "machine.json;process.json", "--load-filaments",
              ";".join(f"f{i}.json" for i in range(len(colours))), "--outputdir", tmp, "--export-3mf", "project.3mf",
@@ -66,9 +69,14 @@ def make_project(src, dst, colours, filament="Bambu PETG Matte @BBL P2S 0.4 nozz
         run(["--slice", "0", "--outputdir", tmp, "--export-3mf", "sliced.3mf", "project.3mf"], tmp)
         with zipfile.ZipFile(tmp / "project.3mf") as z:
             conf = json.loads(z.read("Metadata/project_settings.config"))
-            parts = re.findall(r'<part .*?key="name" value="([^"]*)".*?key="extruder" value="(\d+)"',
-                               z.read("Metadata/model_settings.config").decode(), re.S)
-        assert conf["filament_colour"] == list(colours) and conf["printer_settings_id"] == printer
+            root = ET.fromstring(z.read("Metadata/model_settings.config"))
+
+        def meta(e, key):
+            return next((m.get("value") for m in e.findall("metadata") if m.get("key") == key), None)
+        # a part without its own filament uses its object's
+        parts = [(meta(q, "name"), meta(q, "extruder") or meta(o, "extruder")) for o in root.findall("object")
+                 for q in o.findall("part")]
+        assert conf["filament_colour"] == list(colours) and conf["filament_settings_id"] == names and conf["printer_settings_id"] == printer
         assert {int(e) for _, e in parts} == set(range(1, len(colours) + 1)), f"colours lost: {parts}"
         g = (tmp / "plate_1.gcode").read_text()
         tools = [int(t) for t in re.findall(r"^T(\d+)$", g, re.M) if int(t) < len(colours)]

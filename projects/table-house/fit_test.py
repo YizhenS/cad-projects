@@ -78,5 +78,5 @@ os.remove(t.OUT / "_tmp.stl")
 trimesh.util.concatenate([m for ps in plate.values() for _, m, _ in ps]).export(t.OUT / "fit_test_1_view.stl")
 raw = t.OUT / "fit_test_1_parts.3mf"
 write_color_plate(raw, plate)
-make_project(raw, t.OUT / "fit_test_1_plate.3mf", ["#FFFFFF"], initial_layer_print_height="0.2")
+make_project(raw, t.OUT / "fit_test_1_plate.3mf", ["#FFFFFF"], "Bambu PLA Matte @BBL P2S", initial_layer_print_height="0.2")
 raw.unlink()

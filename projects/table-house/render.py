@@ -6,9 +6,9 @@ import numpy as np, pyrender, trimesh
 from PIL import Image
 
 OUT = Path(__file__).resolve().parents[2] / "build" / "table-house"
-COL = {"tower_lower": (.55, .70, .62), "tower_upper": (.95, .94, .90), "roof": (.72, .18, .18),
-       "trivet_house": (.95, .94, .90), "porch": (.55, .70, .62), "trim": (.72, .18, .18)}
-DECOR = {"blue": (.25, .48, .75), "white": (.97, .97, .97), "brown": (.50, .33, .18), "black": (.1, .1, .1),
+COL = {"tower_lower": (.25, .55, .33), "tower_upper": (.96, .96, .95), "roof": (.72, .18, .18),
+       "trivet_house": (.96, .96, .95), "porch": (.54, .38, .26), "trim": (.72, .18, .18)}
+DECOR = {"blue": (.25, .48, .75), "white": (.97, .97, .97), "brown": (.54, .38, .26),
          "red": (.72, .18, .18)}
 ITEM = {"tissue_box": (.45, .6, .85), "trivets": (.62, .43, .25), "coasters": (.85, .68, .35),
         "shaker_1": (.8, .8, .82), "shaker_2": (.3, .3, .32)}

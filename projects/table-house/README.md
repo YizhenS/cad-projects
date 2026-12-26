@@ -23,20 +23,20 @@ Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
 
 ## Small-parts plates (ready to try, don't depend on the open questions)
 
-0.2 mm layers (first layer 0.2 too, so the colour changes land on layers), no supports. The user prints these in PETG Matte; use one material for all colours.
+0.2 mm layers (first layer 0.2 too, so the colour changes land on layers), no supports. The user has **PLA**: green, red, blue (set up as PLA Basic), matte white, matte wood brown (PLA Matte). Earlier files were set up for PETG by mistake.
 
 | File in `build/table-house/` | Pieces | Filament |
 |---|---|---|
-| `windows_door_plate.3mf` | 2 round windows, 1 door, 3 side windows | slot 1 blue, 2 white, 3 brown, 4 black |
+| `windows_door_plate.3mf` | 2 round windows, 1 door, 3 side windows | slot 1 blue, 2 matte white, 3 matte wood brown, 4 red (knob; no black on hand) |
 | `red_plate.3mf` | trim, 3 awnings | red |
 
-Heights: blue 0-1.6, white/brown 1.6-3.0, black knob 3.0-4.6. `windows_door_plate.3mf` is a full Bambu Studio project (P2S 0.4, 4x PETG Matte, textured plate) made by `lib/bambu_project.py`, which test-slices it: 9 filament changes, about 58 min, 23.9 g. The first version was a plain 3MF and opened in one colour for the user, because it carried no filaments. The fixed version opens in 4 colours on the user's computer (confirmed 2026-12-26). Not printed yet.
+Heights: blue 0-1.6, white/brown 1.6-3.0, red knob 3.0-4.6. `windows_door_plate.3mf` is a full Bambu Studio project (P2S 0.4, PLA, textured plate) made by `lib/bambu_project.py`, which test-slices it: 9 filament changes, about 52 min, 23.2 g. The first version was a plain 3MF and opened in one colour for the user, because it carried no filaments. The fixed version opens in 4 colours on the user's computer (confirmed 2026-12-26). Not printed yet.
 
 Check: colours land on the right parts; blue doesn't show through the white frame (else thicken `THICK`); size looks right (`decor_scale`).
 
 ## Fit test 1 (2026-12-26): mini house, waiting on print
 
-`python projects/table-house/fit_test.py` writes `build/table-house/fit_test_1_plate.3mf` (Bambu project, P2S, white PETG Matte, 0.2 mm, no supports): 4 pieces, test-sliced at 58.5 g, about 1 h 54 min. Same walls, clearances and print orientation as the real tower. Print it in the material planned for the house.
+`python projects/table-house/fit_test.py` writes `build/table-house/fit_test_1_plate.3mf` (Bambu project, P2S, matte white PLA, 0.2 mm, no supports): 4 pieces, test-sliced at 59.9 g, about 1 h 31 min. Same walls, clearances and print orientation as the real tower. Print it in the material planned for the house.
 
 | Dots | Piece | What to check | Parameter it changes |
 |---|---|---|---|
@@ -60,7 +60,15 @@ Dry fit only, no glue. The mini parts can't show warping or shrinkage over the r
 
 None from the measurements (answered 2026-12-26; table space is not a limit). Waiting on fit test 1.
 
-Colours: two-tone tower approved (2026-12-26). The user picks the exact colours later from the filament on hand; the render colours are placeholders.
+Two-tone tower approved (2026-12-26). Proposed colours from the user's PLA, not confirmed yet, with test-slice results (final files wait for fit test 1):
+
+| Part | Colour | Filament | Time |
+|---|---|---|---|
+| `tower_lower` | green | 194 g | 3 h 40 min |
+| `tower_upper` | matte white | 169 g | 3 h 07 min |
+| `trivet_house` | matte white | 293 g | 5 h 15 min |
+| `porch` | matte wood brown | 55 g | 1 h 26 min |
+| `roof` | red | 84 g | 1 h 58 min |
 
 ## Next steps
 

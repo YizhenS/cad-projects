@@ -18,7 +18,7 @@ import table_house as t
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
 from bambu_project import make_project  # noqa: E402
-from plate_3mf import write_color_plate, write_plate  # noqa: E402
+from plate_3mf import write_color_plate  # noqa: E402
 
 SRC = t.OUT / "source" / "original_house.3mf"
 N = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
@@ -26,13 +26,15 @@ N = "{http://schemas.microsoft.com/3dmanufacturing/core/2015/02}"
 PIECES = {"round_pane": (26, 13, 1), "round_frame": (38, 24, 1), "door_pane": (28, 15, 1), "door_frame": (29, 17, 1),
           "side_pane": (5, 3, 0), "side_frame": (38, 25, 0), "awning": (7, 5, 0), "knob": (3, 1, 1)}
 COLOUR = {"round_pane": "blue", "round_frame": "white", "door_pane": "blue", "door_frame": "brown",
-          "side_pane": "blue", "side_frame": "white", "awning": "red", "knob": "black"}
+          "side_pane": "blue", "side_frame": "white", "awning": "red", "knob": "red"}
 
 # thickness in whole 0.2 mm layers, so each colour starts on its own layer (originals are 1.5)
 THICK = {"round_pane": 1.6, "door_pane": 1.6, "side_pane": 1.6, "round_frame": 1.4, "door_frame": 1.4,
          "side_frame": 1.4, "knob": 1.6}
-FILAMENT = {"blue": 1, "white": 2, "brown": 3, "black": 4}      # AMS slots
-HEX = {"blue": "#2F6FB5", "white": "#FFFFFF", "brown": "#6F5034", "black": "#161616"}
+FILAMENT = {"blue": 1, "white": 2, "brown": 3, "red": 4}      # AMS slots
+HEX = {"blue": "#2F6FB5", "white": "#FFFFFF", "brown": "#8A6242", "red": "#C12E1F"}
+BASIC, MATTE = "Bambu PLA Basic @BBL P2S", "Bambu PLA Matte @BBL P2S"
+PRESET = {"blue": BASIC, "white": MATTE, "brown": MATTE, "red": BASIC}       # the user's PLA
 MERGE = {"round window": ("round_pane", "round_frame"), "door": ("door_pane", "door_frame", "knob"),
          "side window": ("side_pane", "side_frame")}
 
@@ -141,7 +143,8 @@ if __name__ == "__main__":
             m.apply_translation((dx, 60, 0))
     raw = t.OUT / "windows_door_parts.3mf"
     write_color_plate(raw, plate)
-    make_project(raw, t.OUT / "windows_door_plate.3mf", [HEX[c] for c in FILAMENT], initial_layer_print_height="0.2")
+    make_project(raw, t.OUT / "windows_door_plate.3mf", [HEX[c] for c in FILAMENT],
+                 [PRESET[c] for c in FILAMENT], initial_layer_print_height="0.2")
     raw.unlink()
     trimesh.util.concatenate([m for ps in plate.values() for _, m, _ in ps]).export(t.OUT / "windows_door_view.stl")
 
@@ -151,5 +154,7 @@ if __name__ == "__main__":
         m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, (0, 1, 0)))
         m.apply_translation(np.array((60 + 20 * i, -50, 0)) - m.bounds[0])
         red[f"red - awning {i + 1}"] = m
-    write_plate(t.OUT / "red_plate.3mf", red)
+    write_color_plate(raw, {n: [(n, m, 1)] for n, m in red.items()})
+    make_project(raw, t.OUT / "red_plate.3mf", [HEX["red"]], BASIC, initial_layer_print_height="0.2")
+    raw.unlink()
     (t.OUT / "decor_plate.3mf").unlink(missing_ok=True)        # superseded
