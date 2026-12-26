@@ -23,14 +23,14 @@ Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
 
 ## Small-parts plates (ready to try, don't depend on the open questions)
 
-PLA, 0.2 mm layers (first layer 0.2 too, so the colour changes land on layers), no supports. `render.py` also writes `small_parts.png`.
+0.2 mm layers (first layer 0.2 too, so the colour changes land on layers), no supports. The user prints these in PETG Matte; use one material for all colours.
 
 | File in `build/table-house/` | Pieces | Filament |
 |---|---|---|
 | `windows_door_plate.3mf` | 2 round windows, 1 door, 3 side windows | slot 1 blue, 2 white, 3 brown, 4 black |
 | `red_plate.3mf` | trim, 3 awnings | red |
 
-Heights: blue 0-1.6, white/brown 1.6-3.0, black knob 3.0-4.6. The colour assignment follows Bambu Studio's own part settings but has **not been opened in Bambu Studio yet**. If it imports in one colour, expand each object in the Objects list and set the filament by the part's name.
+Heights: blue 0-1.6, white/brown 1.6-3.0, black knob 3.0-4.6. `windows_door_plate.3mf` is a full Bambu Studio project (P2S 0.4, 4x PETG Matte, textured plate) made by `lib/bambu_project.py`, which test-slices it: 9 filament changes, about 58 min, 23.9 g. The first version was a plain 3MF and opened in one colour for the user, because it carried no filaments. Fixed version not yet confirmed on the user's computer.
 
 Check: colours land on the right parts; blue doesn't show through the white frame (else thicken `THICK`); size looks right (`decor_scale`).
 

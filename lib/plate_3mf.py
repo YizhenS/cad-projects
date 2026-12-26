@@ -61,7 +61,8 @@ def write_color_plate(path, objects, bed=(256, 256)):
 
     Each object imports as one piece whose parts carry their own AMS filament,
     using the part settings Bambu Studio itself writes (model_settings.config).
-    Not yet confirmed in Bambu Studio: part names should say the colour.
+    Alone it opens in one colour unless the filaments are already set up: pass
+    the file through bambu_project.make_project() to build the filaments in.
     """
     parts = [(o, n, m, f) for o, ps in objects.items() for n, m, f in ps]
     lo = np.min([m.bounds[0] for _, _, m, _ in parts], axis=0)
@@ -89,10 +90,7 @@ def write_color_plate(path, objects, bed=(256, 256)):
         items.append(f'<item objectid="{i}"/>')
         conf.append(f'<object id="{i}"><metadata key="name" value={quoteattr(name)}/>'
                     f'<metadata key="extruder" value="{ps[0][2]}"/>{meta}</object>')
-    model = (f'<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="{NS}" '
-             'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021">'
-             '<metadata name="Application">BambuStudio-02.03.01.51</metadata>'
-             '<metadata name="BambuStudio:3mfVersion">1</metadata>'
+    model = (f'<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" xmlns="{NS}">'
              f'<resources>{"".join(objs + combos)}</resources><build>{"".join(items)}</build></model>')
     types = TYPES.replace("</Types>", '<Default Extension="config" ContentType="text/xml"/></Types>')
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:

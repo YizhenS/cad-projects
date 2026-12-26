@@ -17,6 +17,7 @@ import trimesh
 import table_house as t
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "lib"))
+from bambu_project import make_project  # noqa: E402
 from plate_3mf import write_color_plate, write_plate  # noqa: E402
 
 SRC = t.OUT / "source" / "original_house.3mf"
@@ -31,6 +32,7 @@ COLOUR = {"round_pane": "blue", "round_frame": "white", "door_pane": "blue", "do
 THICK = {"round_pane": 1.6, "door_pane": 1.6, "side_pane": 1.6, "round_frame": 1.4, "door_frame": 1.4,
          "side_frame": 1.4, "knob": 1.6}
 FILAMENT = {"blue": 1, "white": 2, "brown": 3, "black": 4}      # AMS slots
+HEX = {"blue": "#2F6FB5", "white": "#FFFFFF", "brown": "#6F5034", "black": "#161616"}
 MERGE = {"round window": ("round_pane", "round_frame"), "door": ("door_pane", "door_frame", "knob"),
          "side window": ("side_pane", "side_frame")}
 
@@ -137,7 +139,10 @@ if __name__ == "__main__":
         dx = -min(m.bounds[0][0] for _, m, _ in plate[names[3]]) if n == names[3] else dx
         for _, m, _ in plate[n]:
             m.apply_translation((dx, 60, 0))
-    write_color_plate(t.OUT / "windows_door_plate.3mf", plate)
+    raw = t.OUT / "windows_door_parts.3mf"
+    write_color_plate(raw, plate)
+    make_project(raw, t.OUT / "windows_door_plate.3mf", [HEX[c] for c in FILAMENT], initial_layer_print_height="0.2")
+    raw.unlink()
     trimesh.util.concatenate([m for ps in plate.values() for _, m, _ in ps]).export(t.OUT / "windows_door_view.stl")
 
     red = {"red - trim": trimesh.load(t.OUT / "trim.stl")}
