@@ -30,7 +30,7 @@ _TODO: fill in from calipers (Notion task 4)._
 
 ## Status (2026-12-26): waiting on fit test 2
 
-Each piece has engraved ID dots matching the table. Rebuild: `python projects/bedside-lamps/fit_test_2.py` (skill venv) writes `build/bedside-lamps/fit_test_2_plate.3mf`: 2 objects, about 7 g, PLA 0.2 mm, no supports, no brim.
+Each piece has raised ID dots matching the table (the first print had engraved 1.2 mm dots and 2.8 mm numbers, which were unreadable; the gauge holes read top row 4.3-4.7, bottom row 4.8-5.2, left to right). A rebuild now gives raised 4 mm numbers. Rebuild: `python projects/bedside-lamps/fit_test_2.py` (skill venv) writes `build/bedside-lamps/fit_test_2_plate.3mf`: 2 objects, about 7 g, PLA 0.2 mm, no supports, no brim.
 
 | Dots | Piece | What to check | Parameter it changes |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Each piece has engraved ID dots matching the table. Rebuild: `python projects/be
 
 Rebuild: `python projects/bedside-lamps/fit_test_3_thread.py` (needs the local licensed `Tripod.3mf`) writes `build/bedside-lamps/fit_test_3_plate.3mf`: 5 objects, about 43 g. PLA 0.2 mm, no supports, no brim. In Bambu Studio set Quality → Elephant foot compensation to 0.15 mm, and set the seam to Back (a seam blob on a thread binds). The LOCAL pieces come from the licensed tripod file: print them, never commit them.
 
-`loose` = extra clearance on every flank compared with fit test 1's ring (`thread_ring(loose)` in `lamp_coupons.py`). Measured play is shown for each ring as total axial wiggle (up + down).
+`loose` = extra clearance on every flank compared with fit test 1's ring (`thread_ring(loose)` in `lamp_coupons.py`). Dots are raised, 2 mm across, on the top face (hub slice: outside wall, because its top face takes the locking ring). Measured play is shown for each ring as total axial wiggle (up + down).
 
 | Dots | Piece | Play vs hub | Play vs locking ring |
 |---|---|---|---|
@@ -49,7 +49,7 @@ Rebuild: `python projects/bedside-lamps/fit_test_3_thread.py` (needs the local l
 | 1 | thread ring, loose 0.10 | 0.64 | 0.50 |
 | 2 | thread ring, loose 0.20 | 0.76 | 0.68 |
 | 3 | thread ring, loose 0.30 | 0.90 | 0.86 |
-| 4 | hub slice (LOCAL) | | |
+| 4 | hub slice (LOCAL), dots on the outside wall | | |
 | 5 | locking ring (LOCAL) | | |
 
 How to test: start with ring 3 and work down to ring 1. Hold each ring dots up, lower its plain end into the hub slice (dots up), and screw it in clockwise until it seats; then put the locking ring on top (dots up) until it meets the hub. Never force it. For each ring, report hub and locking ring separately as smooth / firm / stuck / wobbly, and whether it comes back off by hand.

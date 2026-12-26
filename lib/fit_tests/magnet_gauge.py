@@ -3,29 +3,32 @@
 Small holes print undersized on FDM, so the right pocket is found by test,
 not by the magnet's nominal size. Through-holes: press a magnet in from the
 top; if it drops straight through, that size is too loose. Push it back out
-with a pen from below. Each hole has its diameter engraved beside it.
+with a pen from below. Each hole has its diameter raised below it
+(engraved 2.8 mm numbers were unreadable in fit test 2).
 Prints as modelled (Z=0 on the bed).
 
 Run: python lib/fit_tests/magnet_gauge.py   -> build/magnet_gauge/magnet_gauge.stl
 """
 from pathlib import Path
 
+import sys
+
 import cadquery as cq
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "lib"))
+import marks  # noqa: E402
 
 # ============================================================
 # PARAMETERS (mm)
 # ============================================================
 bores = (4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.0, 5.1, 5.2)
 per_row = 5
-pitch_x = 9.0            # hole to hole
-row_pitch = 11.0
+pitch_x = 10.0           # hole to hole
+row_pitch = 13.0
 thick = 3.0              # deeper than a 2 mm magnet, so it can sit flush or below
 margin = 3.0
-label_h = 2.8            # engraved text height
-label_depth = 0.4
-label_dy = 4.6           # label centre below the hole centre
+label_dy = 5.4           # label centre below the hole centre
 corner_r = 2.0
 
 
@@ -38,13 +41,9 @@ def make(bores=bores):
     for i, d in enumerate(bores):
         r, c = divmod(i, per_row)
         x = (c - (per_row - 1) / 2) * pitch_x
-        y = ((rows - 1) / 2 - r) * row_pitch + (label_dy - 1.2) / 2
+        y = ((rows - 1) / 2 - r) * row_pitch + (label_dy - 1.6) / 2
         g = g.cut(cq.Workplane("XY").center(x, y).circle(d / 2).extrude(thick))
-        txt = (cq.Workplane("XY").workplane(offset=thick - label_depth)
-               .center(x, y - label_dy)
-               .text(f"{d:.1f}", label_h, label_depth + 0.1, kind="bold",
-                     halign="center", valign="center"))
-        g = g.cut(txt)
+        g = g.union(marks.cq_text(f"{d:.1f}", x, y - label_dy, thick))
     return g
 
 

@@ -6,11 +6,11 @@ Each ring here is looser than that one:
   1 dot   loose 0.10
   2 dots  loose 0.20
   3 dots  loose 0.30
-  4 dots  hub slice     (from the licensed Tripod.3mf: build/ only, never commit)
+  4 dots  hub slice, on the outside wall (its top face takes the locking ring)  (from the licensed Tripod.3mf: build/ only, never commit)
   5 dots  locking ring  (same)
 
 `loose` pulls the crests in and narrows the ridge, so every flank gets that
-much more room. The script measures the real play against both parts.
+much more room. Dots are raised (lib/marks.py), on the top face unless noted. The script measures the real play against both parts.
 
 Run: python projects/bedside-lamps/fit_test_3_thread.py -> build/bedside-lamps/fit_test_3_plate.3mf
 """
@@ -24,25 +24,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "lib"), str(ROOT / "lib" / "fit_tests")]
 import lamp_coupons as lc  # noqa: E402
 from plate_3mf import write_plate  # noqa: E402
+import marks  # noqa: E402
 
 OUT = ROOT / "build" / "bedside-lamps"
 LOOSE = (0.10, 0.20, 0.30)
-dot_d, dot_depth, dot_gap = 1.2, 0.6, 2.4
-
-
-def engrave_dots(m, count, r, z_top):
-    """Dots in a short arc at radius r on the flat top face at z_top."""
-    cut = []
-    for i in range(count):
-        a = (i - (count - 1) / 2) * dot_gap / r - np.pi / 2
-        c = trimesh.creation.cylinder(dot_d / 2, 2 * dot_depth, sections=32)
-        c.apply_translation([r * np.cos(a), r * np.sin(a), z_top])
-        cut.append(c)
-    out = trimesh.boolean.difference([m, trimesh.util.concatenate(cut)], engine="manifold")
-    assert out.is_watertight and out.volume < m.volume
-    return out
-
-
 def play(ring, other, step=0.02):
     """Axial shift up and down before the ring touches `other` (no rotation)."""
     res = []
@@ -76,10 +61,10 @@ if __name__ == "__main__":
         if i == 0:
             continue
         assert min(eng) > 20, "thread no longer engages"
-        m = engrave_dots(lc.moved(ring, z=-lc.seat_z), i, top_r, lc.tube_top - lc.seat_z)
+        m = marks.mesh_dots_top(lc.moved(ring, z=-lc.seat_z), i, top_r, lc.tube_top - lc.seat_z)
         placed[f"{i} dot{'s' * (i > 1)} - thread ring loose {loose:.2f}"] = lc.moved(m, (i - 2) * 72, 0)
-    placed["4 dots - LOCAL hub slice"] = lc.moved(engrave_dots(hub, 4, 35.0, hub.bounds[1, 2]), -40, 78)
-    placed["5 dots - LOCAL locking ring"] = lc.moved(engrave_dots(lock, 5, 33.45, lock.bounds[1, 2]), 40, 78)
+    placed["4 dots - LOCAL hub slice"] = lc.moved(marks.mesh_dots_side(hub, 4, lc.hub_cut_r, hub.bounds[1, 2] / 2), -40, 78)
+    placed["5 dots - LOCAL locking ring"] = lc.moved(marks.mesh_dots_top(lock, 5, 33.45, lock.bounds[1, 2], d=1.8), 40, 78)
 
     names = list(placed)
     for a in range(len(names)):

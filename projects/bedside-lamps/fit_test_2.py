@@ -1,6 +1,6 @@
 """Bedside lamps fit test 2: magnet pocket gauge + NeoRing-16 tray with a 46 mm pocket.
 
-ID dots engraved on top (match the README table):
+ID dots raised on top (match the README table):
   1 dot   magnet gauge, right edge
   2 dots  ring tray, top of the outer wall
 
@@ -15,16 +15,17 @@ import lamp_coupons as lc  # noqa: E402
 import magnet_gauge  # noqa: E402
 import ring_mount as rm  # noqa: E402
 from plate_3mf import write_plate  # noqa: E402
+import marks  # noqa: E402
 
 OUT = ROOT / "build" / "bedside-lamps"
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     g = magnet_gauge.make()
-    gx = g.val().BoundingBox().xmax - 1.9
-    g = g.cut(lc.dots(1, gx, 0, magnet_gauge.thick, d=1.2))
+    gx = g.val().BoundingBox().xmax - 2.2
+    g = g.union(marks.cq_dots(1, gx, 0, magnet_gauge.thick))
     tray_top = rm.floor_t + rm.wall_h
-    t = rm.make().cut(lc.dots(2, 0, -(rm.ro + rm.wall / 2), tray_top, d=1.2))
+    t = rm.make().union(marks.cq_dots(2, 0, -(rm.ro + rm.wall / 2), tray_top, d=1.8))
     gauge, tray = lc.to_mesh(g), lc.to_mesh(t)
     placed = {"1 dot - magnet gauge 4.3-5.2": lc.moved(gauge, 0, -42),
               "2 dots - ring tray 46": lc.moved(tray, 0, 0)}

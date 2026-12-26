@@ -27,7 +27,7 @@ Every project folder has a `README.md` (or a `HANDOFF.md` it links to) that lets
 - **Open measurements** still needed from the user.
 - **Next steps** once results are in.
 
-**Mark every fit-test piece with engraved ID dots** (1, 2, 3 ... per piece on the plate), and give the guide table a matching "Dots" column. Name the 3MF objects the same way (`1 dot - magnet gauge`). Put the dots on a top face where they don't touch the surfaces being tested.
+**Mark every fit-test piece with engraved ID dots** (1, 2, 3 ... per piece on the plate), and give the guide table a matching "Dots" column. Name the 3MF objects the same way (`1 dot - magnet gauge`). Put the dots on a top face where they don't touch the surfaces being tested. Make marks **raised, not engraved**, with `lib/marks.py`: dots 2 mm across, numbers 4 mm tall and bold, 0.6 mm high. Engraved 1.2 mm dots and 2.8 mm numbers were unreadable on the P2S.
 
 When results come back, write them into the doc (what fit, what didn't, values chosen) before changing the model. Keep any Notion tracker in step with it.
 
