@@ -2,7 +2,7 @@
 
 Three house-shaped modules side by side: a porch for salt and pepper, a tissue-box tower, and a low house for trivets and coasters. Our own parametric model, in the style of the MakerWorld model 小房子收纳纸巾盒 by 小奕是个大侠. That file is under the Standard Digital File License: keep it local, never commit it.
 
-## Status (2026-12-26): printing the house body; roof waits for the roof fit answer
+## Status (2026-12-26): fit test 1 passed, all house files ready to print
 
 Checked in CAD only. Rebuild (skill venv): `python projects/table-house/table_house.py`, then `decor.py`, then `render.py` for `build/table-house/draft.png`. STLs land in `build/table-house/` (`asm_*` and `item_*` are for viewing only).
 
@@ -49,9 +49,9 @@ Check: colours land on the right parts; blue doesn't show through the white fram
 | 3 | top with window pockets | Printed round and side window drop in and sit flat; bottom edge step printed cleanly | `recess_gap`, `recess` |
 | 4 | roof | Drops on, sits flat, lifts off easily, doesn't slide | `liner_gap` |
 
-**Results (user, 2026-12-26):** base 1 (0.15) very tight; base 2 (0.25) goes on and comes off easily; round and side windows both fit their pockets. Roof fit not reported yet. Printed windows and door: white frames and colours look fine; the knob overlaps the blue door glass and should sit lower.
+**Results (user, 2026-12-26):** base 1 (0.15) very tight; base 2 (0.25) goes on and comes off easily; round and side windows both fit their pockets. Roof fit good. Printed windows and door: white frames and colours look fine; the knob overlaps the blue door glass and should sit lower.
 
-**Chosen:** `lap_t` 1.0 with `lap_gap` 0.25 (exactly base 2 against the same top), `recess_gap` 0.3 kept, knob lowered to 1.5 mm below the glass (`KNOB` in `decor.py`). `liner_gap` 0.5 stays until the roof fit is reported; it only changes the roof part.
+**Chosen:** `lap_t` 1.0 with `lap_gap` 0.25 (exactly base 2 against the same top), `recess_gap` 0.3 kept, knob lowered to 1.5 mm below the glass (`KNOB` in `decor.py`). `liner_gap` 0.5 kept.
 
 Dry fit only, no glue. The mini parts can't show warping or shrinkage over the real 130 mm width.
 
@@ -66,7 +66,7 @@ Dry fit only, no glue. The mini parts can't show warping or shrinkage over the r
 
 ## Open questions
 
-None from the measurements (answered 2026-12-26; table space is not a limit). Roof fit still to be reported.
+None from the measurements (answered 2026-12-26; table space is not a limit). Fit test 1 is done.
 
 Two-tone tower approved (2026-12-26). Colours confirmed by the user (2026-12-26), with test-slice results. `python projects/table-house/house_plates.py [part]` writes `build/table-house/house_<n>_<part>_<colour>.3mf`; the tower top and roof get a 5 mm outer brim because they stand on thin edges:
 
@@ -80,6 +80,5 @@ Two-tone tower approved (2026-12-26). Colours confirmed by the user (2026-12-26)
 
 ## Next steps
 
-1. User reports the mini roof fit (tight / good / loose) -> `liner_gap` -> send `house_5_roof_red.3mf`.
-2. Print `house_1` and `house_2` first; dry fit them and check the tissue box before gluing. Check: brim comes off the seam cleanly, seam closes all round, walls not warped.
-3. Then `house_3`, `house_4`, the red parts, and glue on windows, door, awnings and trim.
+1. Print `house_1` and `house_2` first; dry fit them and check the tissue box before gluing. Check: brim comes off the seam cleanly, seam closes all round, walls not warped.
+2. Then `house_3`, `house_4`, `house_5`, the red parts, and glue on windows, door, awnings and trim.
