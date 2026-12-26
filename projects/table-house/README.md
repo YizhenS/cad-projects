@@ -27,10 +27,12 @@ Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
 
 | File in `build/table-house/` | Pieces | Filament |
 |---|---|---|
-| `windows_door_plate.3mf` | 2 round windows, 1 door, 3 side windows | slot 1 blue, 2 matte white, 3 matte wood brown, 4 red (knob; no black on hand) |
+| `windows_door_plate.3mf` | 2 round windows, 1 door, 3 side windows | slot 1 matte white, 2 matte wood brown, 3 red (knob), 4 blue |
 | `red_plate.3mf` | trim, 3 awnings | red |
 
 Heights: blue 0-1.6, white/brown 1.6-3.0, red knob 3.0-4.6. `windows_door_plate.3mf` is a full Bambu Studio project (P2S 0.4, PLA, textured plate) made by `lib/bambu_project.py`, which test-slices it: 9 filament changes, about 52 min, 23.2 g. The first version was a plain 3MF and opened in one colour for the user, because it carried no filaments. The fixed version opens in 4 colours on the user's computer (confirmed 2026-12-26). Not printed yet.
+
+The user's AMS (2026-12-26): A1 matte white, A2 matte wood brown, A3 red, A4 green. Syncing the AMS in Bambu Studio replaces the project colours slot by slot, which scrambled the first file, so `FILAMENT` in `decor.py` now follows the AMS order. Blue has to replace green in A4 for this plate; green goes back for `tower_lower`.
 
 Check: colours land on the right parts; blue doesn't show through the white frame (else thicken `THICK`); size looks right (`decor_scale`).
 

@@ -31,7 +31,7 @@ COLOUR = {"round_pane": "blue", "round_frame": "white", "door_pane": "blue", "do
 # thickness in whole 0.2 mm layers, so each colour starts on its own layer (originals are 1.5)
 THICK = {"round_pane": 1.6, "door_pane": 1.6, "side_pane": 1.6, "round_frame": 1.4, "door_frame": 1.4,
          "side_frame": 1.4, "knob": 1.6}
-FILAMENT = {"blue": 1, "white": 2, "brown": 3, "red": 4}      # AMS slots
+FILAMENT = {"white": 1, "brown": 2, "red": 3, "blue": 4}      # same order as the user's AMS, keys in slot order
 HEX = {"blue": "#2F6FB5", "white": "#FFFFFF", "brown": "#8A6242", "red": "#C12E1F"}
 BASIC, MATTE = "Bambu PLA Basic @BBL P2S", "Bambu PLA Matte @BBL P2S"
 PRESET = {"blue": BASIC, "white": MATTE, "brown": MATTE, "red": BASIC}       # the user's PLA
