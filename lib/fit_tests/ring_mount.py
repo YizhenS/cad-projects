@@ -28,7 +28,7 @@ wall = 2.0
 floor_t = 2.0
 wall_h = 2.4             # above the floor; LEDs stand proud, so light is not shaded
 ledge = 1.6              # ring rests on this much at each edge
-standoff = 2.5           # ledges raised this far above the floor: room for wires to bend off the back pads
+standoff = 3.5           # ledges raised this far above the floor: 1.5 mm wire + ~1 mm solder blob + 1 mm to bend
 n_spokes = 3
 spoke_w = 5.0
 
