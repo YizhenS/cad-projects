@@ -183,7 +183,7 @@ def make_tower():
                            (pcb_y - 0.2, board_z + esp.board_l - hold), (-cham_y - 0.5, board_z + esp.board_l - hold)])
                 .close().extrude(x1 - x0))
         t = t.union(stop)
-        # the header rows end about 3.7 mm from the board edge, so keep the ramp behind the pins
+        # the 19-pin header rows end about 3.1 mm from the board ends, so keep the ramp behind the pins
         t = t.union(ramp.intersect(box(-40, 40, -cham_y - 1, pcb_y - 9.2, 0, 300)))
     z = (board_z + cham_top) / 2
     for s in (1, -1):                                                          # door snap grooves
@@ -223,8 +223,10 @@ def make_board():
     t = b + esp.board_l
     y1 = pcb_y + esp.pcb_t
     m = box(-w, w, pcb_y, y1, b, t).union(box(-w + 3, w - 3, y1 - 0.1, pcb_y + esp.board_h - esp.pin_drop, b + 3, t - 3))
+    h0 = b + (esp.board_l - esp.header_l) / 2                                # 19-pin rows, centred
     for s in (1, -1):
-        m = m.union(box(s * 11.43 - 1.27, s * 11.43 + 1.27, pcb_y - esp.pin_drop, pcb_y + 0.1, b + 3.7, t - 3.7))
+        x = s * esp.row_pitch / 2
+        m = m.union(box(x - 1.27, x + 1.27, pcb_y - esp.pin_drop, pcb_y + 0.1, h0, h0 + esp.header_l))
     # USB-C socket shell sticks out past the board edge; the plug meets its face
     face = b - esp.usb_overhang
     m = m.union(box(-esp.usb_sock_w / 2, esp.usb_sock_w / 2, y1, y1 + esp.usb_sock_h,

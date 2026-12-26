@@ -22,6 +22,10 @@ pcb_t = 1.6
 # USB-C socket (user measured 2026-12-26): its shell sticks out 2 mm past the
 # board's short edge, and its top is level with the other components
 usb_overhang = 2.0
+# 38-pin board (user counted 19 per side, 2026-12-26); rows 0.9 in apart on this 25.6 wide board
+pins_per_side = 19
+row_pitch = 22.86
+header_l = pins_per_side * 2.54
 usb_sock_w, usb_sock_h, usb_sock_l = 8.94, 3.2, 7.35   # standard mid-mount USB-C socket
 pin_drop = 8.5           # header plastic + pins below the PCB (standard 2.54 header)
 clear = 0.5              # per side around the board
