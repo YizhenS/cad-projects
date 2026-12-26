@@ -39,7 +39,12 @@ Each piece has raised ID dots matching the table (the first print had engraved 1
 
 ## Fit test 3 (2026-12-26): thread clearance, waiting on print
 
-Rebuild: `python projects/bedside-lamps/fit_test_3_thread.py` (needs the local licensed `Tripod.3mf`) writes `build/bedside-lamps/fit_test_3_plate.3mf`: 5 objects, about 43 g. PLA 0.2 mm, no supports, no brim. In Bambu Studio set Quality → Elephant foot compensation to 0.15 mm, and set the seam to Back (a seam blob on a thread binds). The LOCAL pieces come from the licensed tripod file: print them, never commit them.
+Rebuild: `python projects/bedside-lamps/fit_test_3_thread.py` (needs the local licensed `Tripod.3mf`). The pieces are slimmed so they print faster: rings hollowed to a 2 mm wall, hub slice thinner and trimmed below the ring. Thread shape, clearances and seat are unchanged.
+
+- **Plate 3a, print first:** `build/bedside-lamps/fit_test_3a_plate.3mf`, holding ring 2 + hub slice + locking ring (16 cm3).
+- **Plate 3b, only if ring 2 is too tight or too loose:** `fit_test_3b_plate.3mf`, holding rings 1 and 3 (15 cm3).
+
+PLA 0.2 mm, no supports, no brim. In Bambu Studio set Quality → Elephant foot compensation to 0.15 mm and set the seam to Back. The LOCAL pieces come from the licensed tripod file: print them, never commit them.
 
 `loose` = extra clearance on every flank compared with fit test 1's ring (`thread_ring(loose)` in `lamp_coupons.py`). Dots are raised, 2 mm across, on the top face (hub slice: outside wall, because its top face takes the locking ring). Measured play is shown for each ring as total axial wiggle (up + down).
 
@@ -52,7 +57,7 @@ Rebuild: `python projects/bedside-lamps/fit_test_3_thread.py` (needs the local l
 | 4 | hub slice (LOCAL), dots on the outside wall | | |
 | 5 | locking ring (LOCAL) | | |
 
-How to test: start with ring 3 and work down to ring 1. Hold each ring dots up, lower its plain end into the hub slice (dots up), and screw it in clockwise until it seats; then put the locking ring on top (dots up) until it meets the hub. Never force it. For each ring, report hub and locking ring separately as smooth / firm / stuck / wobbly, and whether it comes back off by hand.
+How to test: start with ring 2 (plate 3a). If it's stuck or too firm, print 3b and try ring 3; if it wobbles, try ring 1. Hold each ring dots up, lower its plain end into the hub slice (dots up), and screw it in clockwise until it seats; then put the locking ring on top (dots up) until it meets the hub. Never force it. For each ring, report hub and locking ring separately as smooth / firm / stuck / wobbly, and whether it comes back off by hand.
 
 Choose the tightest ring that screws on all the way by fingers, comes off by hand, and doesn't wobble, then set `thread_ring()`'s default `loose` to it (this feeds `draft.py`'s adapter).
 
