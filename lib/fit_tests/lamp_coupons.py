@@ -66,7 +66,10 @@ hub_cut_z = 71.8
 RIDGE_W = 1.74            # thread ridge width at the root (screw_thread default)
 
 
-def thread_ring(loose=0.0):
+THREAD_LOOSE = 0.20       # fit test 3: ring 2 (0.20) works; 0.0 seized in fit test 1
+
+
+def thread_ring(loose=THREAD_LOOSE):
     """loose: extra clearance in mm. Crests come in by `loose` and each flank
     moves back by `loose` (ridge narrower by 2 x loose)."""
     return threaded_tube(

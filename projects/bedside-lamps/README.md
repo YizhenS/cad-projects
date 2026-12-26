@@ -37,7 +37,11 @@ Each piece has raised ID dots matching the table (the first print had engraved 1
 | 1 | magnet gauge 4.3-5.2 (through-holes, size engraved) | **Result: magnet fits the 4.3 hole. Set `magnet_fit = 0.3` (4.3 pocket).** Smallest hole the magnet presses into by thumb and stays in. Drops through = too loose. Push out with a pen from below. Also caliper the magnet's diameter and thickness if you can | `magnet_d`, `magnet_t`, `magnet_fit` in `magnet_clicker.py` (pocket = chosen size) |
 | 2 | ring tray 46 | **Result: fits perfectly. Keep `pocket_d = 46.0`.** Orientation: LEDs up (open end), back pads against the slotted floor. Solder the wires first, thread them down through the slots, then drop the ring in and turn it so no spoke covers a used pad | `pocket_d`, `clear` in `ring_mount.py` |
 
-## Fit test 3 (2026-12-26): thread clearance, waiting on print
+## Fit test 3 (2026-12-26): thread clearance, done
+
+**Result: ring 2 (loose 0.20) works** in the hub slice and with the locking ring. Plate 3b is not needed. `THREAD_LOOSE = 0.20` in `lamp_coupons.py` is now the default, so `draft.py`'s adapter uses it.
+Print quality: heavy stringing across the ring centres; it doesn't affect fit. Next time: dry the filament, nozzle 5-10 °C cooler, Process → Others → Avoid crossing walls, retraction +0.2 mm if needed. Clean strings out of the thread grooves before testing.
+
 
 Rebuild: `python projects/bedside-lamps/fit_test_3_thread.py` (needs the local licensed `Tripod.3mf`). The pieces are slimmed so they print faster: rings hollowed to a 2 mm wall, hub slice thinner and trimmed below the ring. Thread shape, clearances and seat are unchanged.
 
@@ -59,7 +63,7 @@ PLA 0.2 mm, no supports, no brim. In Bambu Studio set Quality → Elephant foot 
 
 How to test: start with ring 2 (plate 3a). If it's stuck or too firm, print 3b and try ring 3; if it wobbles, try ring 1. Hold each ring dots up, lower its plain end into the hub slice (dots up), and screw it in clockwise until it seats; then put the locking ring on top (dots up) until it meets the hub. Never force it. For each ring, report hub and locking ring separately as smooth / firm / stuck / wobbly, and whether it comes back off by hand.
 
-Choose the tightest ring that screws on all the way by fingers, comes off by hand, and doesn't wobble, then set `thread_ring()`'s default `loose` to it (this feeds `draft.py`'s adapter).
+(Done: ring 2.) Choose the tightest ring that screws on all the way by fingers, comes off by hand, and doesn't wobble, then set `thread_ring()`'s default `loose` to it (this feeds `draft.py`'s adapter).
 
 ## Clicker reprint (2026-12-26): waiting on print
 

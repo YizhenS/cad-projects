@@ -86,7 +86,7 @@ if __name__ == "__main__":
     top_r = (lc.bore_r + lc.base_r - 0.4) / 2   # middle of the ring's flat top
     rings = {}
     print("loose | play vs hub (up, down) | play vs lock | engagement hub/lock mm3")
-    for i, loose in enumerate([0.0, *LOOSE]):
+    for i, loose in enumerate([0.0, *LOOSE]):  # explicit values, independent of THREAD_LOOSE
         ring = slim_ring(lc.thread_ring(loose))
         ph, pl = play(ring, hub_back), play(ring, lock_in)
         eng = (lc.common(ring, lc.moved(hub_in, deg=180)), lc.common(ring, lc.moved(lock_in, deg=180)))
