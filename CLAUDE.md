@@ -27,6 +27,8 @@ Every project folder has a `README.md` (or a `HANDOFF.md` it links to) that lets
 - **Open measurements** still needed from the user.
 - **Next steps** once results are in.
 
+**Mark every fit-test piece with engraved ID dots** (1, 2, 3 ... per piece on the plate), and give the guide table a matching "Dots" column. Name the 3MF objects the same way (`1 dot - magnet gauge`). Put the dots on a top face where they don't touch the surfaces being tested.
+
 When results come back, write them into the doc (what fit, what didn't, values chosen) before changing the model. Keep any Notion tracker in step with it.
 
 ## Projects

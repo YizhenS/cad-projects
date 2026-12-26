@@ -1,5 +1,9 @@
 """Bedside lamps fit test 2: magnet pocket gauge + NeoRing-16 tray with a 46 mm pocket.
 
+ID dots engraved on top (match the README table):
+  1 dot   magnet gauge, right edge
+  2 dots  ring tray, top of the outer wall
+
 Run: python projects/bedside-lamps/fit_test_2.py   -> build/bedside-lamps/fit_test_2_plate.3mf
 """
 import sys
@@ -16,14 +20,18 @@ OUT = ROOT / "build" / "bedside-lamps"
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    gauge = lc.to_mesh(magnet_gauge.make())
-    tray = lc.to_mesh(rm.make())
-    placed = {"magnet gauge 4.3-5.2": lc.moved(gauge, 0, -42),
-              "ring tray 46": lc.moved(tray, 0, 0)}
+    g = magnet_gauge.make()
+    gx = g.val().BoundingBox().xmax - 1.9
+    g = g.cut(lc.dots(1, gx, 0, magnet_gauge.thick, d=1.2))
+    tray_top = rm.floor_t + rm.wall_h
+    t = rm.make().cut(lc.dots(2, 0, -(rm.ro + rm.wall / 2), tray_top, d=1.2))
+    gauge, tray = lc.to_mesh(g), lc.to_mesh(t)
+    placed = {"1 dot - magnet gauge 4.3-5.2": lc.moved(gauge, 0, -42),
+              "2 dots - ring tray 46": lc.moved(tray, 0, 0)}
     names = list(placed)
     for n, m in placed.items():
         assert m.is_watertight, n
-        m.export(OUT / f"fit2_{n.split()[0]}_{n.split()[1]}.stl")
+        m.export(OUT / f"fit2_{n.split(' - ')[1].split()[0]}_{n.split(' - ')[1].split()[1]}.stl")
         print(f"{n}: {m.extents.round(1)}  {m.volume / 1000:.2f} cm3")
     assert lc.common(*placed.values()) == 0, "parts overlap on the plate"
     print(f"ring pocket {2 * rm.ro:.1f} dia, inner post {2 * rm.ri:.2f}")

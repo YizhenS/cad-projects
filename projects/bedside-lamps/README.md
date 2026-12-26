@@ -30,12 +30,12 @@ _TODO: fill in from calipers (Notion task 4)._
 
 ## Status (2026-12-26): waiting on fit test 2
 
-Rebuild: `python projects/bedside-lamps/fit_test_2.py` (skill venv) writes `build/bedside-lamps/fit_test_2_plate.3mf`: 2 objects, about 7 g, PLA 0.2 mm, no supports, no brim.
+Each piece has engraved ID dots matching the table. Rebuild: `python projects/bedside-lamps/fit_test_2.py` (skill venv) writes `build/bedside-lamps/fit_test_2_plate.3mf`: 2 objects, about 7 g, PLA 0.2 mm, no supports, no brim.
 
-| Piece | What to check | Parameter it changes |
-|---|---|---|
-| magnet gauge 4.3-5.2 (through-holes, size engraved) | Smallest hole the magnet presses into by thumb and stays in. Drops through = too loose. Push out with a pen from below. Also caliper the magnet's diameter and thickness if you can | `magnet_d`, `magnet_t`, `magnet_fit` in `magnet_clicker.py` (pocket = chosen size) |
-| ring tray 46 | Ring drops in, notch included, without forcing; inner post doesn't bind | `pocket_d`, `clear` in `ring_mount.py` |
+| Dots | Piece | What to check | Parameter it changes |
+|---|---|---|---|
+| 1 | magnet gauge 4.3-5.2 (through-holes, size engraved) | Smallest hole the magnet presses into by thumb and stays in. Drops through = too loose. Push out with a pen from below. Also caliper the magnet's diameter and thickness if you can | `magnet_d`, `magnet_t`, `magnet_fit` in `magnet_clicker.py` (pocket = chosen size) |
+| 2 | ring tray 46 | Ring drops in, notch included, without forcing; inner post doesn't bind | `pocket_d`, `clear` in `ring_mount.py` |
 
 Still open from fit test 1: the coupon plate (`build/coupons/coupon_plate.3mf`) and the clicker plate (`build/clicker/clicker_plate.3mf`). The clicker needs the magnet fix first. Still to measure with calipers: the dimensions in Notion task 4.
 
