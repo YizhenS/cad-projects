@@ -23,6 +23,7 @@ EXTRA = 0.10                                   # added clearance per side on the
 # shrink the tower; everything that decides a fit stays as in table_house.py
 t.TW, t.D, t.z_split, t.z_eave = 60.0, 44.0, 12.0, 48.0
 t.z_peak = t.z_eave + t.tower_slope * t.TW / 2
+t.lap_t, t.lap_gap = 1.1, 0.15                 # as printed; the house now uses base 2's values
 t.slot_z = (-100.0, -70.0)                     # no tissue slot
 ROUND, SIDE = (t.TW / 2, 45.0), (t.D / 2, 33.0)
 

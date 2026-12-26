@@ -2,7 +2,7 @@
 
 Three house-shaped modules side by side: a porch for salt and pepper, a tissue-box tower, and a low house for trivets and coasters. Our own parametric model, in the style of the MakerWorld model 小房子收纳纸巾盒 by 小奕是个大侠. That file is under the Standard Digital File License: keep it local, never commit it.
 
-## Status (2026-12-26): waiting on fit test 1 and the window plate. Don't print the full house yet
+## Status (2026-12-26): printing the house body; roof waits for the roof fit answer
 
 Checked in CAD only. Rebuild (skill venv): `python projects/table-house/table_house.py`, then `decor.py`, then `render.py` for `build/table-house/draft.png`. STLs land in `build/table-house/` (`asm_*` and `item_*` are for viewing only).
 
@@ -34,6 +34,8 @@ Heights: blue 0-1.6, white/brown 1.6-3.0, red knob 3.0-4.6. `windows_door_plate.
 
 The user's AMS (2026-12-26): A1 matte white, A2 matte wood brown, A3 red, A4 green. Syncing the AMS in Bambu Studio replaces the project colours slot by slot, which scrambled the first file, so `FILAMENT` in `decor.py` now follows the AMS order. Blue has to replace green in A4 for this plate; green goes back for `tower_lower`.
 
+`door_plate.3mf`: door only, with the lowered knob, same AMS order (19 min, 5.9 g). Optional reprint.
+
 Check: colours land on the right parts; blue doesn't show through the white frame (else thicken `THICK`); size looks right (`decor_scale`).
 
 ## Fit test 1 (2026-12-26): mini house, waiting on print
@@ -46,6 +48,10 @@ Check: colours land on the right parts; blue doesn't show through the white fram
 | 2 | base, joint gap 0.25 | Same; pick the tightest that closes without force | `lap_gap` |
 | 3 | top with window pockets | Printed round and side window drop in and sit flat; bottom edge step printed cleanly | `recess_gap`, `recess` |
 | 4 | roof | Drops on, sits flat, lifts off easily, doesn't slide | `liner_gap` |
+
+**Results (user, 2026-12-26):** base 1 (0.15) very tight; base 2 (0.25) goes on and comes off easily; round and side windows both fit their pockets. Roof fit not reported yet. Printed windows and door: white frames and colours look fine; the knob overlaps the blue door glass and should sit lower.
+
+**Chosen:** `lap_t` 1.0 with `lap_gap` 0.25 (exactly base 2 against the same top), `recess_gap` 0.3 kept, knob lowered to 1.5 mm below the glass (`KNOB` in `decor.py`). `liner_gap` 0.5 stays until the roof fit is reported; it only changes the roof part.
 
 Dry fit only, no glue. The mini parts can't show warping or shrinkage over the real 130 mm width.
 
@@ -60,20 +66,20 @@ Dry fit only, no glue. The mini parts can't show warping or shrinkage over the r
 
 ## Open questions
 
-None from the measurements (answered 2026-12-26; table space is not a limit). Waiting on fit test 1.
+None from the measurements (answered 2026-12-26; table space is not a limit). Roof fit still to be reported.
 
-Two-tone tower approved (2026-12-26). Colours confirmed by the user (2026-12-26), with test-slice results (final files wait for fit test 1):
+Two-tone tower approved (2026-12-26). Colours confirmed by the user (2026-12-26), with test-slice results. `python projects/table-house/house_plates.py [part]` writes `build/table-house/house_<n>_<part>_<colour>.3mf`; the tower top and roof get a 5 mm outer brim because they stand on thin edges:
 
 | Part | Colour | Filament | Time |
 |---|---|---|---|
 | `tower_lower` | green | 194 g | 3 h 40 min |
-| `tower_upper` | matte white | 169 g | 3 h 07 min |
+| `tower_upper` | matte white | 170 g | 3 h 11 min |
 | `trivet_house` | matte white | 293 g | 5 h 15 min |
 | `porch` | matte wood brown | 55 g | 1 h 26 min |
-| `roof` | red | 84 g | 1 h 58 min |
+| `roof` | red | 85 g | 2 h 00 min |
 
 ## Next steps
 
-1. User approves the shape, windows and colours.
-2. Record fit test 1 results and set the clearances.
-3. Slice for real weight and time, then print.
+1. User reports the mini roof fit (tight / good / loose) -> `liner_gap` -> send `house_5_roof_red.3mf`.
+2. Print `house_1` and `house_2` first; dry fit them and check the tissue box before gluing. Check: brim comes off the seam cleanly, seam closes all round, walls not warped.
+3. Then `house_3`, `house_4`, the red parts, and glue on windows, door, awnings and trim.

@@ -50,8 +50,8 @@ def run(args, cwd):
 
 def make_project(src, dst, colours, filaments="Bambu PLA Basic @BBL P2S",
                  printer="Bambu Lab P2S 0.4 nozzle", process="0.20mm Standard @BBL P2S",
-                 bed="Textured PEI Plate", **process_overrides):
-    """colours: hex per AMS slot, in order; filaments: one preset name, or one per slot. Returns {time, grams, changes} from a test slice."""
+                 bed="Textured PEI Plate", unused=(), **process_overrides):
+    """colours: hex per AMS slot, in order; filaments: one preset name, or one per slot; unused: slots kept only to match the AMS order. Returns {time, grams, changes} from a test slice."""
     dst = Path(dst).resolve()
     names = [filaments] * len(colours) if isinstance(filaments, str) else list(filaments)
     assert len(names) == len(colours)
@@ -77,12 +77,12 @@ def make_project(src, dst, colours, filaments="Bambu PLA Basic @BBL P2S",
         parts = [(meta(q, "name"), meta(q, "extruder") or meta(o, "extruder")) for o in root.findall("object")
                  for q in o.findall("part")]
         assert conf["filament_colour"] == list(colours) and conf["filament_settings_id"] == names and conf["printer_settings_id"] == printer
-        assert {int(e) for _, e in parts} == set(range(1, len(colours) + 1)), f"colours lost: {parts}"
+        assert {int(e) for _, e in parts} == set(range(1, len(colours) + 1)) - set(unused), f"colours lost: {parts}"
         g = (tmp / "plate_1.gcode").read_text()
         tools = [int(t) for t in re.findall(r"^T(\d+)$", g, re.M) if int(t) < len(colours)]
         order = [t for i, t in enumerate(tools) if i == 0 or t != tools[i - 1]]
         grams = re.search(r"total filament weight \[g\] : ([\d.,]+)", g).group(1).split(",")
-        assert len(grams) == len(colours) and all(float(x) > 0 for x in grams), "a filament is unused"
+        assert sum(float(x) > 0 for x in grams) == len(colours) - len(unused), f"filament use is wrong: {grams}"
         os.replace(tmp / "project.3mf", dst) if dst.parent.stat().st_dev == tmp.stat().st_dev else \
             dst.write_bytes((tmp / "project.3mf").read_bytes())
         info = {"time": re.search(r"total estimated time: ([^\n;]+)", g).group(1).strip(),

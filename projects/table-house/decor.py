@@ -35,6 +35,7 @@ FILAMENT = {"white": 1, "brown": 2, "red": 3, "blue": 4}      # same order as th
 HEX = {"blue": "#2F6FB5", "white": "#FFFFFF", "brown": "#8A6242", "red": "#C12E1F"}
 BASIC, MATTE = "Bambu PLA Basic @BBL P2S", "Bambu PLA Matte @BBL P2S"
 PRESET = {"blue": BASIC, "white": MATTE, "brown": MATTE, "red": BASIC}       # the user's PLA
+KNOB = (9.0, -8.3)       # from the door's centre, before scaling; original -6.15 overlapped the glass
 MERGE = {"round window": ("round_pane", "round_frame"), "door": ("door_pane", "door_frame", "knob"),
          "side window": ("side_pane", "side_frame")}
 
@@ -80,7 +81,7 @@ def place():
     x, z = t.DOOR
     front("door_pane", x, z, d0)
     front("door_frame", x, z, d0 + T["door_pane"] + e)
-    front("knob", x + 9.0 * k, z - 6.15 * k, d0 + T["door_pane"] + T["door_frame"] + 2 * e)
+    front("knob", x + KNOB[0] * k, z + KNOB[1] * k, d0 + T["door_pane"] + T["door_frame"] + 2 * e)
     for sign, wx, (y, z) in [(-1, 0, c) for c in t.SIDE_LEFT] + [(1, t.TW + t.HW, t.SIDE_RIGHT)]:
         side("side_pane", sign, wx, y, z, d0)
         side("side_frame", sign, wx, y, z, d0 + T["side_pane"] + e)
@@ -94,6 +95,11 @@ def common(a, b):
 
 if __name__ == "__main__":
     P, placed = place()
+    # the knob must sit on solid door, below the glass opening
+    kn = P["knob"].copy()
+    kn.apply_translation((KNOB[0] * t.decor_scale, 0, KNOB[1] * t.decor_scale))
+    kn.apply_scale((1, 0.5, 1))
+    assert abs(common(kn, P["door_frame"]) / kn.volume - 1) < 0.01, "knob hangs over the glass"
     body = {n: trimesh.load(t.OUT / f"asm_{n}.stl") for n in
             ("tower_lower", "tower_upper", "roof", "trivet_house", "porch", "trim")}
     body |= {n: trimesh.load(t.OUT / f"item_{n}.stl") for n in ("tissue_box", "shaker_1", "shaker_2")}
@@ -123,7 +129,7 @@ if __name__ == "__main__":
             for n in pieces:
                 m, thin = P[n].copy(), PIECES[n][2]
                 if n == "knob":
-                    m.apply_translation((9.0 * k, 0, -6.15 * k))
+                    m.apply_translation((KNOB[0] * k, 0, KNOB[1] * k))
                 # outside face up
                 m.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, (1, 0, 0) if thin == 1 else (0, 1, 0)))
                 m.apply_translation((x, 0, z - m.bounds[0][2]))
@@ -145,6 +151,9 @@ if __name__ == "__main__":
     write_color_plate(raw, plate)
     make_project(raw, t.OUT / "windows_door_plate.3mf", [HEX[c] for c in FILAMENT],
                  [PRESET[c] for c in FILAMENT], initial_layer_print_height="0.2")
+    write_color_plate(raw, {"door": plate["door 1"]})         # reprint with the lowered knob; white stays as an empty slot
+    make_project(raw, t.OUT / "door_plate.3mf", [HEX[c] for c in FILAMENT], [PRESET[c] for c in FILAMENT],
+                 unused=(FILAMENT["white"],), initial_layer_print_height="0.2")
     raw.unlink()
     trimesh.util.concatenate([m for ps in plate.values() for _, m, _ in ps]).export(t.OUT / "windows_door_view.stl")
 
