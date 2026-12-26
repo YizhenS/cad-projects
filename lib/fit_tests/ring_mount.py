@@ -17,7 +17,10 @@ ROOT = Path(__file__).resolve().parents[2]
 ring_od = 44.5
 ring_id = 31.75
 ring_t = 3.2
-clear = 0.4              # per side
+clear = 0.4              # per side, on the inside edge
+# Fit test 1: a 45.3 pocket was too small, the ring has a small notch/tab on
+# its outer edge that takes it past 45. Pocket set generously instead.
+pocket_d = 46.0
 
 wall = 2.0
 floor_t = 2.0
@@ -26,7 +29,7 @@ ledge = 1.6              # ring rests on this much at each edge
 n_spokes = 3
 spoke_w = 5.0
 
-ro, ri = ring_od / 2 + clear, ring_id / 2 - clear
+ro, ri = pocket_d / 2, ring_id / 2 - clear
 
 
 def annulus(a, b, z0, z1):
