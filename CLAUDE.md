@@ -4,21 +4,36 @@ Parametric CAD for 3D-printed projects (Bambu P2S). Use the `parametric-3d-print
 
 ## Layout
 
-- `lib/` — shared, reusable functions (fasteners, snap fits, MX switch cutouts, cable channels, tolerances, etc.). Lives on `main`.
-- `projects/<project-name>/` — one folder per project: model source, a `README.md` with key dimensions, and exports.
+- `lib/` — shared, reusable functions (fasteners, snap fits, MX switch cutouts, cable channels, tolerances, 3MF plates, fit tests).
+- `projects/<project-name>/` — one folder per project: model source, a `README.md` with key dimensions and current status (see below), and exports.
 - `build/` — generated STL/3MF/STEP; ignored by git. Commit only final exports into `projects/<name>/exports/`.
 
-## Branching rules
+## Git workflow
 
-1. **Never commit project work directly to `main`.** Each project gets its own branch: `project/<project-name>` (e.g. `project/bedside-lamps`), created from the latest `main`.
-2. **Push regularly.** Commit in small, working steps and `git push -u origin project/<name>` at the end of every work session, and after any change that passes a fit test.
-3. **Common functions go to `main` early.** When a function is useful beyond one project, move it to `lib/` and land it on `main` through its own short branch `lib/<topic>` (branched from `main`, merged back as soon as it works). Then `git merge main` into active project branches so they pick it up. Don't wait for the project to finish.
-4. **Merge the project when it's done.** When the project's Notion tasks are done (final prints fit and assembled), merge `project/<name>` into `main` with `git merge --no-ff`, push `main`, and keep the branch around for history.
-5. Before starting work: `git fetch && git status`, make sure you're on the right branch, and merge `main` in if it moved.
+Everything lives on `main`; no project or lib branches. Working on several projects at once was painful with one branch each.
+
+1. Before starting: `git pull` on `main`.
+2. Commit in small, working steps, prefixed with the project (`apple-watch-housing: ...`, `lib: ...`). Stage only the files for that project; don't sweep in other projects' half-done changes.
+3. Push to `origin main` at the end of every work session and after any change that passes a fit test.
+4. Shared code goes straight into `lib/` as soon as a second project could use it.
+
+## Project docs: always leave a pickup point
+
+Every project folder has a `README.md` (or a `HANDOFF.md` it links to) that lets us resume cold, often weeks later, after a test print. **Whenever we produce an artifact or anything is ready to print (fit test or final), update that doc before committing**, with:
+
+- **Status line with date**, e.g. `## Status (2026-12-26): waiting on fit-test print`.
+- **What to print**: file path(s) in `build/` or `exports/`, the command that rebuilds them, and slicer notes (material, brim, colours).
+- **What to check on each piece** and **which parameter each result changes**, so the user can report back and we know what to edit.
+- **Open measurements** still needed from the user.
+- **Next steps** once results are in.
+
+When results come back, write them into the doc (what fit, what didn't, values chosen) before changing the model. Keep any Notion tracker in step with it.
 
 ## Projects
 
-| Project | Branch | Tracker |
+| Project | Folder | Tracker / pickup doc |
 |---|---|---|
-| Bedside lamps (JANBERRY tripod lamp + ESP32 + NeoRing-16 + MX switch) | `project/bedside-lamps` | Notion: Personal Projects → 3D-printed bedside lamps → Lamp build tasks |
-| Apple Watch housing (Series 7 45 mm pocket music player) | `project/apple-watch-housing` | `projects/apple-watch-housing/README.md` |
+| Bedside lamps (JANBERRY tripod lamp + ESP32 + NeoRing-16 + MX switch) | `projects/bedside-lamps` | `README.md` + Notion: Personal Projects → 3D-printed bedside lamps → Lamp build tasks |
+| Audi e-tron cupholder insert + phone/key pod | `projects/etron-phone-cupholder` | `README.md`, `HANDOFF.md` |
+| Travel towel hanger | `projects/travel-towel-hanger` | `README.md` |
+| Apple Watch housing (Series 7 45 mm pocket music player) | `projects/apple-watch-housing` | `README.md` |
