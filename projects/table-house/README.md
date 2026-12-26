@@ -51,17 +51,14 @@ Dry fit only, no glue. The mini parts can't show warping or shrinkage over the r
 
 | Item | Size | Parameter |
 |---|---|---|
-| Tissue box | 124 x 121 x 228, opening on the 228 x 124 side | `box_w`, `box_d`, `box_h` |
-| Trivets | round, up to about 180, stack about 50 | `trivet_d`, `trivet_stack` |
+| Tissue box | 124 x 121 x 228, opening on the 228 x 124 side, centred; 110 long slot is fine (width not given, slot is 18) | `box_w`, `box_d`, `box_h`, `slot_len`, `slot_w` |
+| Trivets | round, widest 180; 8 pieces of about 5 each; bay keeps the 50 given first | `trivet_d`, `trivet_stack` |
 | Coasters | about 120 x 120, stack about 70 | `coaster`, `coaster_stack` |
-| Salt and pepper | base about 60 round; two assumed | `shaker_d` |
+| Salt and pepper | two, widest base 60 round, left side confirmed | `shaker_d` |
 
 ## Open questions
 
-- Confirm two shakers, and that "the other side" means the left of the tower.
-- Tissue opening: size and position on the box, to match `slot_w` (18) and `slot_z` (45-205).
-- Measure the "about" sizes at their widest.
-- Is 389 mm wide OK on the table?
+None from the measurements (answered 2026-12-26; table space is not a limit). Waiting on fit test 1.
 
 ## Next steps
 

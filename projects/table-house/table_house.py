@@ -25,9 +25,9 @@ OUT = Path(__file__).resolve().parents[2] / "build" / "table-house"
 # ============================================================
 # Items (user, 2026-12-26)
 box_w, box_d, box_h = 124.0, 121.0, 228.0   # tissue box standing up, opening on the 228 x 124 side
-trivet_d, trivet_stack = 180.0, 50.0        # round, "about"
+trivet_d, trivet_stack = 180.0, 50.0        # round, widest one; 8 pieces of about 5 (user), 50 leaves room
 coaster, coaster_stack = 120.0, 70.0        # square, "about"
-shaker_d = 60.0                             # salt / pepper base, "around"; assumed 2 of them
+shaker_d = 60.0                             # salt / pepper base, widest; 2 of them
 
 clear = 3.0              # total, item in its bay
 wall = 2.4
@@ -41,7 +41,8 @@ lap_h = 5.0              # half-lap joint
 lap_t = 1.1
 lap_gap = 0.15
 slot_w = 18.0
-slot_z = (45.0, 205.0)
+slot_len = 110.0         # user; centred on the tissue box
+slot_z = (floor + box_h / 2 - slot_len / 2, floor + box_h / 2 + slot_len / 2)
 
 # Roof
 roof_t = 4.5
