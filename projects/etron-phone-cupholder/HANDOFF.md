@@ -1,0 +1,122 @@
+# Handoff: Audi e-tron cupholder
+
+Status on 2026-12-19: the v2 fit test was tried in the car. **The lower part fits perfectly;
+the upper part does not** (console trim notch, front left). Next: print the gauge and the coin
+test, measure, then redesign the top (v3) to fill the whole opening.
+Branch: `project/etron-phone-cupholder`. Read `README.md` for the v2 dimensions.
+
+## To do
+### 1. Print and measure (user)
+- [ ] Print `fit_gauge.stl` (from `fit_gauge.py`): 0.4 nozzle, 0.2 mm layers, no supports, as oriented.
+      The numbers are engraved on the face against the plate.
+- [ ] Plug it into the lower part (1-5 toward the dash, 5-8 driver's side) and measure the gap from
+      its edge to the nearest wall at 1-13; at 9 and 10, to the armrest. Photo from above.
+- [ ] Print `coin_test.stl` (from `coin_test.py`); pick the tightest quarter slot that still works
+      with one hand (1 = 1.9 mm ... 5 = 2.3 mm).
+- [ ] Measure the wallet with cards in it (length, height, thickness).
+- [ ] Measure how far the 12V charger sticks up with its cable plugged in, and which way the cable leaves.
+- [ ] Confirm: the phone pocket stays next to the wallet slot (assumed); the armrest lifts or slides;
+      the top height (171 mm, ~7 cm above the lower part's rim) is OK; phone at the armrest end is OK.
+
+### 2. Redesign the top, v3 (CAD)
+- [ ] New outline from the gauge measurements, with a small even gap all around and the notch cut in.
+- [ ] Move the front cup back a little: the trim comes very close to it at the top.
+- [ ] Room for the 12V plug under the top, and a cable channel + edge notch on the driver's side.
+- [ ] Wallet slot (~96 x 13 mm, wallet on its long edge, ~2 cm sticking out) beside the phone pocket.
+- [ ] Quarter holder along the armrest: one snug slot per coin, about 4 groups of 5 ($5), if it fits.
+- [ ] Check that key + AirPods still fit the tray after the notch.
+- [ ] Optional: felt or cork liners in the tray and cup bottoms.
+- [ ] Easier to print: avoid the flat ceiling at z = 70 and supports under the wing.
+
+### 3. Finish
+- [ ] Thin fit test of the v3 top in the car; adjust.
+- [ ] Final in ABS: shrink compensation, brim, closed chamber.
+- [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
+- [ ] Merge into `main` once the final fits.
+
+## Decisions (2026-12-19)
+- The top should fill the whole opening.
+- Covering the 12V socket is fine; its cable leaves on the driver's side.
+- No phone charging cable; a wallet holder instead.
+- A quarter holder instead of a card/pen slot; coins must not slide around.
+
+## What the LiDAR scan showed
+Scan aligned to the lower part: typically 3-4 mm off, up to ~9 mm, so use it for shape only.
+- The opening narrows toward the top; the tightest part is roughly z = 155-195.
+- The trim cuts diagonally across the front-left corner; the v2 top overlaps it by about 2 cm.
+- Extra room beyond v2: left near the front 1-1.5 cm, right 5-10 mm, toward the armrest 2-2.5 cm.
+- The scan and generated STLs are only in `build/etron-phone-cupholder/` (not in git).
+
+## Done so far
+1. Imported the MakerWorld base (CC BY-NC) and measured it: Ø88.9 bores, tapered plug.
+2. v1: Ø80 sleeves plus a 22 mm side pod on the original body. Replaced, because the user
+   wanted a soft, closed shape and the pod sat too low for the bin wall and charger.
+3. v2 (`model.py`): keeps only the original plug below z = 70; new rounded body with
+   enclosed cups and a 56 mm left wing (phone slot + key/AirPods tray).
+4. Full v2 with the hollow preset sliced at 523 g / 9 h: too much for a fit test.
+5. `fit_shell.py`: two thin shells with the same outside dimensions, no supports.
+
+## The v2 fit-test print (done, kept for reference)
+- Files: `exports/fit_lower.stl`, `exports/fit_upper.stl` (upside down, deck on the plate;
+  do not auto-orient). Both fit on one P2S plate.
+- Preset: `print/etron fit shells 0.24 P2S.json` (0.24 mm, 2 walls, no supports, outer +
+  inner brim 5 mm). It imports and slices correctly in Bambu Studio on the Mac.
+- Sliced on the user's Mac: about 159 g, 3 h 55 m, 417 layers, textured PEI plate.
+  Layer 1 was checked from a screenshot: brims present and not overlapping.
+- Afterward: trim all brim, including inside the openings (it makes them up to 5 mm
+  smaller per side) and along the bottom edge of the lower part.
+- Assembly (test part only; the final is one piece): try the lower part in the bin alone,
+  then flip the upper part and push its 8 tabs into the lower part. Tape the joint.
+  Wing on the driver's side, phone slot toward the armrest, tray toward the dash.
+
+## v2 check in the car (only the first two items were reported)
+- [x] Plug seats fully in the bin without wobble
+- [ ] FAILED: the top hits the trim notch, front left
+- [ ] Wing outline (z = 122) clears the left wall and the plugged-in charger. The wing
+      underside is open on the test part: tape paper across it, or look for anything
+      poking up past its edge
+- [ ] Fins (45° brace, 15 mm out from the body, down to z = 107) clear the wall
+- [ ] 4 mm ledge on the right side (z = 100) clears the console
+- [ ] 75–78 mm cups pass the Ø80 holes; cased phones fit the slot; key + AirPods fit the
+      tray opening (tray and cups have no floor on the test part)
+- [ ] Shifter and armrest still usable
+
+## What to report back (v2)
+- Pass/fail for each item above, with any gap or overlap in mm, plus photos.
+- The same for how it feels: wing height, phone position (rear or front), overall size.
+
+| If this is off | Change in `model.py` |
+|---|---|
+| Wing hits the wall or charger, or sits too high | `bin_depth`, `charger_clear`, `wing_margin` |
+| Wing too wide or narrow | `wing_w` |
+| Brace hits the wall | `gusset` |
+| Right ledge hits the console | `right_flare` |
+| Cups too loose or tight | `bore_d` |
+| Phone too loose or tight | `phone_slot_t`, `phone_slot_len` |
+| Phone should be at the front | `phone_at_rear = False` |
+| Tray too shallow or deep | `tray_depth` |
+| Overall too tall | `top_z` |
+
+`bin_depth` also sets the height where the body widens and where the two shells join.
+
+## Unconfirmed
+- Bin depth (~100 mm) and charger height (+20 mm) are the user's rough figures. The
+  122 mm wing height also assumes the plug bottoms out on the bin floor.
+- Key fob ~76 × 37 mm was estimated from photos. Caliper readings were 22.3 and 29.0 mm;
+  which dimension each one measures was not confirmed.
+- Phone at the rear was a default; the user has not confirmed it (`phone_at_rear`).
+- The original designer's name is missing from `base/ATTRIBUTION.md`.
+
+## User's preferences
+- Soft, Japandi look; not angular; cups fully enclosed.
+- Loose phone fit: iPhone Pro Max and regular, both in cases, screen facing sideways.
+- Key and AirPods Pro share one tray. No charging cable for now.
+- Fast, cheap fit test first; the final part will be ABS.
+
+## Rebuild
+Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:
+
+    python model.py       # full part + top band -> build/etron-phone-cupholder/
+    python fit_shell.py   # fit_lower.stl, fit_upper.stl (also reruns model.py)
+    python fit_gauge.py   # numbered gauge (CadQuery only)
+    python coin_test.py   # quarter slot test (CadQuery only)
