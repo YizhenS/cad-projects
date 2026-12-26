@@ -59,6 +59,15 @@ fence_h = 34.0
 rail_h = 14.0
 picket, picket_gap = 10.0, 4.0
 
+# Windows and door: the original pieces, enlarged in the wall plane only (decor.py)
+decor_scale = 1.35
+recess = 0.6             # pocket in the wall that locates each piece for gluing
+recess_gap = 0.3         # per side
+round_d = 28.97          # original sizes
+door_w, door_h, door_side = 28.0, 36.29, 24.75   # door_side: straight part below the arch
+side_w, side_h, side_r = 25.0, 20.0, 3.0
+trim_t, trim_h = 2.0, 5.0                         # red strip along the low house's gable
+
 # ============================================================
 # DERIVED
 # ============================================================
@@ -77,6 +86,11 @@ h_peak = eave + house_slope * HW / 2
 porch_in = shaker_d + clear + 1
 PW = porch_in + 2 * wall
 x_house, x_porch = TW, -PW
+# centres on the assembled house: (x or y, z)
+ROUND = [(TW / 2, 240.0), (x_house + HW / 2, 108.0)]          # front walls
+DOOR = (x_house + 40.0, door_h * decor_scale / 2)             # stands on the table line
+SIDE_LEFT = [(D / 2, 160.0), (D / 2, 205.0)]                  # tower, above the shakers
+SIDE_RIGHT = (D / 2, 50.0)                                    # low house
 
 
 def box(x0, x1, y0, y1, z0, z1):
@@ -159,6 +173,27 @@ def cyl_y(d, x, z, y0, y1):
     return cq.Workplane("XZ").center(x, z).circle(d / 2).extrude(-(y1 - y0)).translate((0, y0, 0))
 
 
+def cut_recesses(p):
+    """Shallow pockets for the windows and door, in assembled position."""
+    k, g = decor_scale, recess_gap
+    front = cq.Workplane("XZ")                       # normal is -Y, so extrude(-recess) goes into the wall
+    for x, z in ROUND:
+        p = p.cut(front.center(x, z).circle(round_d * k / 2 + g).extrude(-recess))
+    w, zs, zt = door_w * k / 2 + g, door_side * k, door_h * k + g
+    p = p.cut(front.center(DOOR[0], 0).moveTo(-w, -1).lineTo(w, -1).lineTo(w, zs)
+              .threePointArc((0, zt), (-w, zs)).close().extrude(-recess))
+    for x, y, z in [(0, *c) for c in SIDE_LEFT] + [(TW + HW, *SIDE_RIGHT)]:
+        p = p.cut(cq.Workplane("XY").box(2 * recess, side_w * k + 2 * g, side_h * k + 2 * g)
+                  .edges("|X").fillet(side_r * k).translate((x, y, z)))
+    return p
+
+
+def make_trim():
+    t = trim_h
+    return prism([(0, eave - t), (0, eave), (HW / 2, h_peak), (HW, eave), (HW, eave - t), (HW / 2, h_peak - t)],
+                 -trim_t, 0).translate((x_house, 0, 0))
+
+
 def make_items():
     yb = wall + bay_coaster + divider
     return {
@@ -184,6 +219,9 @@ if __name__ == "__main__":
     parts = {"tower_lower": lower, "tower_upper": upper, "roof": make_roof(),
              "trivet_house": make_house().translate((x_house, 0, 0)),
              "porch": make_porch().translate((x_porch, 0, 0))}
+    for n in ("tower_lower", "tower_upper", "trivet_house"):
+        parts[n] = cut_recesses(parts[n])
+    parts["trim"] = make_trim()
     items = make_items()
     names = list(parts)
     bad = {}
@@ -206,7 +244,7 @@ if __name__ == "__main__":
     for n, p in parts.items():
         assert p.solids().size() == 1 and p.val().isValid(), n
         cq.exporters.export(p, str(OUT / f"asm_{n}.stl"), tolerance=0.01, angularTolerance=0.1)
-        q = p.rotate((0, 0, 0), (1, 0, 0), 90) if n == "roof" else p
+        q = p.rotate((0, 0, 0), (1, 0, 0), 90) if n in ("roof", "trim") else p
         b = q.val().BoundingBox()
         assert max(b.xlen, b.ylen) < 246 and b.zlen < 250, f"{n} does not fit the P2S"
         cq.exporters.export(q.translate((-b.xmin, -b.ymin, -b.zmin)), str(OUT / f"{n}.stl"),

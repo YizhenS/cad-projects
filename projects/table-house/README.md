@@ -4,7 +4,7 @@ Three house-shaped modules side by side: a porch for salt and pepper, a tissue-b
 
 ## Status (2026-12-26): shape draft, waiting on approval. Don't print yet
 
-Checked in CAD only. Rebuild (skill venv): `python projects/table-house/table_house.py`, then `render.py` for `build/table-house/draft.png`. STLs land in `build/table-house/` (`asm_*` and `item_*` are for viewing only).
+Checked in CAD only. Rebuild (skill venv): `python projects/table-house/table_house.py`, then `decor.py`, then `render.py` for `build/table-house/draft.png`. STLs land in `build/table-house/` (`asm_*` and `item_*` are for viewing only).
 
 | Module | Holds | Outside size (mm) |
 |---|---|---|
@@ -16,6 +16,7 @@ Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
 
 - The tower is taller than the P2S (256), so it is two parts glued at z = 122 with a half-lap; that seam is also the colour change (user's idea).
 - The roof lifts off and is located by a step underneath; no magnets.
+- Windows, door, knob and awnings are the original pieces (user's choice), enlarged 1.35x in the wall plane at their original thickness (`decor_scale`). Panes glue into 0.6 mm wall pockets (`recess_gap` 0.3 per side), frames glue on top, awnings and knob on the frames. `decor.py` reads them from `build/table-house/source/original_house.3mf` (licensed: local only, download again if `build/` is wiped) and writes `decor_plate.3mf`: 16 pieces, named by colour. `trim.stl` is the red strip for the low house.
 - Modules touch on flat walls: glue them or leave them loose.
 - Print orientation: floor down; `tower_upper` joint edge down; `roof` on its front end. Designed for no supports; not sliced yet.
 
@@ -37,7 +38,6 @@ Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
 
 ## Next steps
 
-1. User approves the shape and colours.
-2. Add door, windows and red roof trim on the trivet house.
-3. Small fit test of the tower half-lap (`lap_gap` 0.15) and roof step (`liner_gap`), with raised ID dots, before the full print.
-4. Slice for real weight and time, then print.
+1. User approves the shape, windows and colours.
+2. Small fit test of the tower half-lap (`lap_gap` 0.15) and roof step (`liner_gap`), plus one window in its pocket (`recess_gap`), with raised ID dots, before the full print.
+3. Slice for real weight and time, then print.

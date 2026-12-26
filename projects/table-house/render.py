@@ -7,7 +7,9 @@ from PIL import Image
 
 OUT = Path(__file__).resolve().parents[2] / "build" / "table-house"
 COL = {"tower_lower": (.55, .70, .62), "tower_upper": (.95, .94, .90), "roof": (.72, .18, .18),
-       "trivet_house": (.95, .94, .90), "porch": (.55, .70, .62)}
+       "trivet_house": (.95, .94, .90), "porch": (.55, .70, .62), "trim": (.72, .18, .18)}
+DECOR = {"blue": (.25, .48, .75), "white": (.97, .97, .97), "brown": (.50, .33, .18), "black": (.1, .1, .1),
+         "red": (.72, .18, .18)}
 ITEM = {"tissue_box": (.45, .6, .85), "trivets": (.62, .43, .25), "coasters": (.85, .68, .35),
         "shaker_1": (.8, .8, .82), "shaker_2": (.3, .3, .32)}
 
@@ -38,6 +40,9 @@ def shot(files, eye, at):
 P = [(f"asm_{n}", c, 0) for n, c in COL.items()]
 I = [(f"item_{n}", c, 0) for n, c in ITEM.items()]
 ex = [(f, c, {"asm_roof": 110, "asm_tower_upper": 45}.get(f, 0)) for f, c, _ in P]
+P += [(f"decor_{n}", c, 0) for n, c in DECOR.items()]
+ex += [("decor_" + n + s, c, dz) for n, c in DECOR.items() for s, dz in (("_up", 45), ("_low", 0))
+       if (OUT / f"decor_{n}{s}.stl").exists()]
 ims = [shot(P + I, (-330, -950, 480), (125, 60, 135)), shot(P, (480, -850, 700), (125, 60, 110)),
        shot(ex, (-330, -1150, 560), (125, 60, 180))]
 W = Image.new("RGB", (3000, 900))
