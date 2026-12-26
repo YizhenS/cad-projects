@@ -25,7 +25,8 @@ _TODO: fill in from calipers (Notion task 4)._
 
 - **Magnet pockets: too small, magnets would not go in at all.** The pockets were 4.2 mm (assumed 4.0 mm magnet + 0.2), and the magnets were never measured. `magnet_fit` in `lib/fit_tests/magnet_clicker.py` still needs fixing.
 - **NeoRing-16 tray: too small.** The pocket was 45.3 mm (44.5 published OD + 0.4 per side), but the ring has a small notch/tab on its outer edge that takes it past 45 mm. The pocket is now set to a generous 46.0 mm (`pocket_d` in `lib/fit_tests/ring_mount.py`). Draft 1 only uses the ring's inner hole, so it is unaffected.
-- Other coupons (thread, board frame, clicker gaps): no results recorded yet.
+- **Thread ring: very hard to screw on, now stuck and won't unscrew.** Cause not settled yet (printer or design). Design check: axial play against the locking ring's thread is only about 0.15-0.2 mm per flank (against the hub about 0.25), and the radial clearance is 0.35-0.45 mm. That is tight for PLA on PLA, especially with elephant foot on the first layers. Still to ask: which part it was screwed into, where it starts binding, how it was printed. Likely fix: a thread clearance test with 2-3 looser variants (`crest_hub`, `crest_lock`, `ridge_w` in `screw_thread.py`).
+- Other coupons (board frame, clicker gaps): no results recorded yet.
 
 ## Status (2026-12-26): waiting on fit test 2
 
