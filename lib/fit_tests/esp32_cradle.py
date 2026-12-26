@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 # ============================================================
 # PARAMETERS (mm)
 # ============================================================
-board_l = 55.8           # measured
+board_l = 54.5           # measured 2026-12-26, PCB only (USB-C shell adds 2.0)
 board_w = 25.6           # measured
 board_h = 13.3           # measured 2026-12-26, pin tips to tallest part
 pcb_t = 1.6
