@@ -42,6 +42,17 @@ rim_gap = 0.6            # top cap above the shade rim
 cap_r = 48.5             # Hex Big rim corners reach 46.9; recheck for other shades
 cap_choice = 2           # index into mc.gaps: 2.2 mm, lightest click
 
+# 1000 uF capacitor (measured 2026-12-26: 10 dia x 16.9, leads bendable). Lies on
+# its side in the hollow adapter under the LED ring, off-centre so the USB cable
+# passes; leads bend up through the LED base slots to the ring's power pads.
+capacitor_d, capacitor_l = 10.0, 16.9
+capacitor_y = -13.0      # axis offset from the lamp axis (cable runs up the middle)
+# USB-C cable: sized for Apple's cables (about 4-4.5 mm) plus margin; plug at the
+# USB-C spec maximum overmold
+usb_cable_d = 5.0
+plug_w, plug_t = 12.35, 6.5
+plug_sweep_r = float(np.hypot(plug_w / 2, plug_t / 2))   # plug turned any way while threading it through
+
 pilot_d, screw_d, head_d = 2.7, 3.4, 6.4
 
 ledge_z = 16.0           # post flange rests here, inside the adapter
@@ -222,6 +233,13 @@ def make_board():
     return m, plug
 
 
+def make_capacitor():
+    """Stand-in for the capacitor can, lying along X inside the adapter."""
+    z = lc.seat_z + 0.5 + capacitor_d / 2
+    return (cq.Workplane("YZ").workplane(offset=-capacitor_l / 2).center(capacitor_y, z)
+            .circle(capacitor_d / 2).extrude(capacitor_l))
+
+
 def make_body():
     b = mc.make_body().translate((0, 0, click_z))
     for a in (90, 270):
@@ -268,7 +286,15 @@ def check(parts, lic):
             t = lc.moved(lic[k], z=-0.05, deg=-0.05 / lc.pitch * 360) if k == "tripod" else lic[k]
             if (v := lc.common(m, t)) > 0.3:
                 bad[f"{n}/{k}"] = round(v, 2)
-    for nm, dummy in zip(("ESP32 board", "USB plug"), make_board()):
+    capacitor = lc.to_mesh(make_capacitor())
+    for k in ("tripod", "lock"):
+        if (v := lc.common(capacitor, lic[k])) > 0.01:
+            bad[f"capacitor/{k}"] = round(v, 2)
+    assert np.hypot(abs(capacitor_y) + capacitor_d / 2, capacitor_l / 2) < adapter_bore_r - 0.5, "capacitor too big for the adapter"
+    assert lc.seat_z + 0.5 + capacitor_d < ledge_z - 0.5, "capacitor hits the LED base"
+    assert abs(capacitor_y) - capacitor_d / 2 > plug_sweep_r + 0.5, "capacitor blocks the USB plug path"
+    assert usb_cable_d / 2 + 1.0 < abs(capacitor_y) - capacitor_d / 2, "cable rubs the capacitor"
+    for nm, dummy in zip(("ESP32 board", "USB plug", "capacitor"), [*make_board(), make_capacitor()]):
         for n, m in parts.items():
             if (v := lc.common(m, lc.to_mesh(dummy))) > 0.01:
                 bad[f"{nm}/{n}"] = round(v, 2)

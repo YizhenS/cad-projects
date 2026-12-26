@@ -17,6 +17,9 @@ Notion task 4 (Component dimensions) is the master list; settled values:
 | ESP32 board width | 25.6 | calipers |
 | ESP32 total height (pin tips to tallest part) | 13.3 | calipers, 2026-12-26 |
 | ESP32 board length (PCB, without the USB-C shell) | 54.5 | calipers, 2026-12-26 |
+| 1000 uF capacitor | 10 dia x 16.9 (36 with leads, bendable). Lies on its side in the hollow adapter under the LED ring, 13 mm off-centre; leads up through the LED base slots to the ring's power pads | calipers, 2026-12-26 (stand-in checked in `draft.py`) |
+| USB-C cable | 5.0 design value (Apple cables about 4-4.5) | design choice |
+| USB-C plug overmold | 12.35 x 6.5 (spec maximum) | USB-C spec |
 | ESP32 USB-C socket | sticks out 2 mm past the short edge, centred; top level with the other components | user, 2026-12-26 (modelled in `draft.py`) |
 | NeoRing-16 pocket | 46.0 (ring OD > 45 with an edge notch) | fit test 2 |
 | NeoRing-16 ID / thickness | 31.75 / 3.2 | published / calipers |
@@ -24,7 +27,7 @@ Notion task 4 (Component dimensions) is the master list; settled values:
 | Magnet pocket | 4.3 | fit test 2 gauge |
 | Thread clearance | `THREAD_LOOSE = 0.20` | fit test 3 |
 
-Still to measure: ESP32 mounting holes, switch heights and body width, capacitor can, USB-C cable and plug.
+Still to measure: ESP32 mounting holes, switch heights and body width (the clicker print checks the switch too).
 
 ## Draft 1 (not printed yet)
 
