@@ -60,6 +60,8 @@ Dry fit only, no glue. The mini parts can't show warping or shrinkage over the r
 
 None from the measurements (answered 2026-12-26; table space is not a limit). Waiting on fit test 1.
 
+Colours: two-tone tower approved (2026-12-26). The user picks the exact colours later from the filament on hand; the render colours are placeholders.
+
 ## Next steps
 
 1. User approves the shape, windows and colours.
