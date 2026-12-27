@@ -30,7 +30,7 @@ if __name__ == "__main__":
         colour, rgb, filament, extra = PARTS[part]
         raw = t.OUT / f"{part}_parts.3mf"
         plate = {part: [(part, trimesh.load(t.OUT / f"{part}.stl"), 1)]}
-        if part == "tower_lower":
+        if part == "tower_lower" and t.connectors:
             for i in (1, 2):
                 plate[part].append((f"break-away post {i}", trimesh.load(t.OUT / f"post_{i}.stl"), 1))
         write_color_plate(raw, plate)

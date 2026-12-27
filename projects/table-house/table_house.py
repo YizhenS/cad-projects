@@ -60,6 +60,7 @@ fence_h = 34.0
 rail_h = 14.0
 picket, picket_gap = 10.0, 4.0
 
+connectors = False       # the user superglues the modules together (2026-12-27); True brings back the parts below
 # Connectors, all on tower_lower. Right: dovetail rails, the low house slides down onto them; only its
 # slots carry the clearance. Left: hooks that drop over the wall of the porch, which was printed plain.
 rail_y = 12.8            # centre, from the front and from the back
@@ -164,7 +165,7 @@ def make_house():
     h = h.cut(box(wall, HW - wall, wall, D - wall, floor, h_peak + 1))
     yd = wall + bay_coaster
     h = h.union(box(wall - 0.1, HW - wall + 0.1, yd, yd + divider, 0, eave))
-    xc = wall + boss_t + coaster + clear                          # coasters left, spare pocket right
+    xc = wall + (boss_t if connectors else 0) + coaster + clear                          # coasters left, spare pocket right
     return h.union(box(xc, xc + divider, wall - 0.1, yd + 0.1, 0, eave))
 
 
@@ -269,7 +270,7 @@ def make_items():
         "tissue_box": box(0, box_w, 0, box_d, 0, box_h).translate((wall + clear / 2, wall + clear / 2, floor + .01)),
         "trivets": cyl_y(trivet_d, x_house + HW / 2, floor + trivet_d / 2 + .01, yb + 1, yb + 1 + trivet_stack),
         "coasters": box(0, coaster, 0, coaster_stack, 0, coaster)
-        .translate((x_house + wall + boss_t + clear / 2, wall + clear / 2, floor + .01)),
+        .translate((x_house + wall + (boss_t if connectors else 0) + clear / 2, wall + clear / 2, floor + .01)),
         "shaker_1": cq.Workplane("XY").circle(shaker_d / 2).extrude(110)
         .translate((x_porch + PW / 2, D / 4 + wall / 2, floor + .01)),
         "shaker_2": cq.Workplane("XY").circle(shaker_d / 2).extrude(110)
@@ -290,8 +291,9 @@ if __name__ == "__main__":
              "porch": make_porch().translate((x_porch, 0, 0))}
     for n in ("tower_lower", "tower_upper", "trivet_house"):
         parts[n] = cut_recesses(parts[n])
-    parts["tower_lower"] = lower = add_hooks(add_rails(parts["tower_lower"]))
-    parts["trivet_house"] = add_slots(parts["trivet_house"], x_house, 1)
+    if connectors:
+        parts["tower_lower"] = lower = add_hooks(add_rails(parts["tower_lower"]))
+        parts["trivet_house"] = add_slots(parts["trivet_house"], x_house, 1)
     parts["trim"] = make_trim()
     items = make_items()
     names = list(parts)
@@ -310,7 +312,7 @@ if __name__ == "__main__":
     # joints must really locate
     assert overlap(upper.translate((0.4, 0, 0)), lower) > 1 and overlap(upper.translate((0, 0.4, 0)), lower) > 1
     assert overlap(parts["roof"].translate((0, 1, 0)), upper) > 1 and overlap(parts["roof"].translate((1, 0, 0)), upper) > 1
-    for n, out in (("trivet_house", 1), ("porch", -1)):
+    for n, out in (("trivet_house", 1), ("porch", -1)) if connectors else ():
         m = parts[n]
         for dz in (5, 15, 30):
             assert overlap(m.translate((0, 0, dz * out)), lower) < 0.01, f"{n} does not come off"   # the tower lifts off the porch
@@ -324,7 +326,7 @@ if __name__ == "__main__":
         q = p.rotate((0, 0, 0), (1, 0, 0), 90) if n in ("roof", "trim") else p
         b = q.val().BoundingBox()
         assert max(b.xlen, b.ylen) < 246 and b.zlen < 250, f"{n} does not fit the P2S"
-        if n == "tower_lower":
+        if n == "tower_lower" and connectors:
             posts = make_posts()
             assert all(overlap(o, p) < 0.01 and o.solids().size() == 1 for o in posts)
             for i, o in enumerate(posts):

@@ -16,6 +16,7 @@ import marks  # noqa: E402
 from bambu_project import make_project  # noqa: E402
 from plate_3mf import write_color_plate  # noqa: E402
 
+t.connectors = True
 L, Y = 18.0, 24.0                                     # corner size
 tower = t.add_hooks(t.add_rails(t.make_tower()[0]))
 rail = tower.intersect(t.box(t.TW - L, t.TW + 9, -1, Y, -1, 34))
