@@ -60,6 +60,19 @@ fence_h = 34.0
 rail_h = 14.0
 picket, picket_gap = 10.0, 4.0
 
+# Connectors, all on tower_lower. Right: dovetail rails, the low house slides down onto them; only its
+# slots carry the clearance. Left: hooks that drop over the wall of the porch, which was printed plain.
+rail_y = 12.8            # centre, from the front and from the back
+rail_neck, rail_depth, rail_h_z = 8.0, 3.0, 26.0
+rail_gap = 0.25          # per side, square to the faces
+boss_t = 3.0             # extra wall thickness inside, behind a slot
+boss_w = 20.8
+hook_w, hook_t = 12.0, 2.4
+hook_drop = 6.0          # reach down inside the porch wall
+hook_gap = 0.5           # total, porch wall inside the hook
+hook_end = 0.4           # to the porch's front and back walls, which stop it sliding
+post_gap = 0.2           # one layer of air on the break-away post under each hook
+
 # Windows and door: the original pieces, enlarged in the wall plane only (decor.py)
 decor_scale = 1.35
 recess = 0.6             # pocket in the wall that locates each piece for gluing
@@ -151,7 +164,7 @@ def make_house():
     h = h.cut(box(wall, HW - wall, wall, D - wall, floor, h_peak + 1))
     yd = wall + bay_coaster
     h = h.union(box(wall - 0.1, HW - wall + 0.1, yd, yd + divider, 0, eave))
-    xc = wall + coaster + clear                          # coasters left, spare pocket right
+    xc = wall + boss_t + coaster + clear                          # coasters left, spare pocket right
     return h.union(box(xc, xc + divider, wall - 0.1, yd + 0.1, 0, eave))
 
 
@@ -172,6 +185,61 @@ def make_porch():
 
 def cyl_y(d, x, z, y0, y1):
     return cq.Workplane("XZ").center(x, z).circle(d / 2).extrude(-(y1 - y0)).translate((0, y0, 0))
+
+
+def dovetail(x, sign, y, z0, z1, g=0.0):
+    """Rail outline growing from the wall plane x towards sign; g enlarges it into its slot."""
+    n, d = rail_neck / 2 + g * math.sqrt(2), rail_depth + g
+    tip = n + rail_depth - 0.5                       # blunt tips
+    e = 0.01 if g else 0.3                           # slot: just through the face; rail: rooted in the wall
+    pts = [(-e, n), (0, n), (rail_depth - 0.5, tip), (d, tip)]
+    pts += [(a, -b) for a, b in reversed(pts)]
+    return (cq.Workplane("XY").polyline([(x + sign * a, y + b) for a, b in pts]).close()
+            .extrude(z1 - z0).translate((0, 0, z0)))
+
+
+def add_rails(p):
+    for y in (rail_y, D - rail_y):
+        p = p.union(dovetail(TW, 1, y, 0, rail_h_z))
+    return p
+
+
+def hook_ys():
+    return wall + hook_end, D - wall - hook_end - hook_w
+
+
+def add_hooks(p):
+    xi = -(wall + hook_gap)                          # inner face of the hook
+    xo, zu = xi - hook_t, fence_h + 0.6              # clear of the wall top, so both stand on the table
+    for y in hook_ys():
+        p = p.union(prism([(0.3, zu), (xi, zu), (xi, zu - hook_drop), (xo, zu - hook_drop), (xo, zu + 2.5),
+                           (0, zu + 2.5 - xo), (0.3, zu + 2.5 - xo)], y, y + hook_w))
+    return p
+
+
+def make_posts():
+    """Print-only posts under the hook tips; they snap off."""
+    xi = -(wall + hook_gap)
+    zt = fence_h + 0.6 - hook_drop - post_gap
+    out = []
+    for y in hook_ys():
+        out.append(box(xi - hook_t, xi, y, y + hook_w, 0, zt).union(box(xi - hook_t - 5, xi + 1.2, y, y + hook_w, 0, 0.6)))
+    return out
+
+
+def add_slots(p, x, sign, ys=None, g=None):
+    """p's wall face is at x, its inside lies towards sign. Assembled position."""
+    g = rail_gap if g is None else g
+    top = rail_h_z + 1.0                             # 1 mm spare, so everything stands on the table
+    for y in ys or (rail_y, D - rail_y):
+        a, b = x + sign * (wall - 0.1), x + sign * (wall + boss_t)
+        z = top + 2.0
+        # 45 degree top, so coasters slide past it
+        p = p.union(cq.Workplane("XZ").polyline([(a, 0), (b, 0), (b, z), (a, z + boss_t + 0.1)]).close()
+                    .extrude(-boss_w).translate((0, y - boss_w / 2, 0)))
+        p = p.cut(dovetail(x, sign, y, -1, top, g))
+        p = p.cut(dovetail(x, sign, y, -1, 0.6, g + 0.3))     # room for the squashed first layers
+    return p
 
 
 def cut_recesses(p):
@@ -201,7 +269,7 @@ def make_items():
         "tissue_box": box(0, box_w, 0, box_d, 0, box_h).translate((wall + clear / 2, wall + clear / 2, floor + .01)),
         "trivets": cyl_y(trivet_d, x_house + HW / 2, floor + trivet_d / 2 + .01, yb + 1, yb + 1 + trivet_stack),
         "coasters": box(0, coaster, 0, coaster_stack, 0, coaster)
-        .translate((x_house + wall + clear / 2, wall + clear / 2, floor + .01)),
+        .translate((x_house + wall + boss_t + clear / 2, wall + clear / 2, floor + .01)),
         "shaker_1": cq.Workplane("XY").circle(shaker_d / 2).extrude(110)
         .translate((x_porch + PW / 2, D / 4 + wall / 2, floor + .01)),
         "shaker_2": cq.Workplane("XY").circle(shaker_d / 2).extrude(110)
@@ -222,6 +290,8 @@ if __name__ == "__main__":
              "porch": make_porch().translate((x_porch, 0, 0))}
     for n in ("tower_lower", "tower_upper", "trivet_house"):
         parts[n] = cut_recesses(parts[n])
+    parts["tower_lower"] = lower = add_hooks(add_rails(parts["tower_lower"]))
+    parts["trivet_house"] = add_slots(parts["trivet_house"], x_house, 1)
     parts["trim"] = make_trim()
     items = make_items()
     names = list(parts)
@@ -240,6 +310,12 @@ if __name__ == "__main__":
     # joints must really locate
     assert overlap(upper.translate((0.4, 0, 0)), lower) > 1 and overlap(upper.translate((0, 0.4, 0)), lower) > 1
     assert overlap(parts["roof"].translate((0, 1, 0)), upper) > 1 and overlap(parts["roof"].translate((1, 0, 0)), upper) > 1
+    for n, out in (("trivet_house", 1), ("porch", -1)):
+        m = parts[n]
+        for dz in (5, 15, 30):
+            assert overlap(m.translate((0, 0, dz * out)), lower) < 0.01, f"{n} does not come off"   # the tower lifts off the porch
+        assert overlap(m.translate((out * 0.7, 0, 0)), lower) > 1, f"{n} can be pulled away"
+        assert min(overlap(m.translate((0, dy, 0)), lower) for dy in (-0.6, 0.6)) > 1, f"{n} slides front to back"
     print("fit checks passed")
     total = 0
     for n, p in parts.items():
@@ -248,6 +324,11 @@ if __name__ == "__main__":
         q = p.rotate((0, 0, 0), (1, 0, 0), 90) if n in ("roof", "trim") else p
         b = q.val().BoundingBox()
         assert max(b.xlen, b.ylen) < 246 and b.zlen < 250, f"{n} does not fit the P2S"
+        if n == "tower_lower":
+            posts = make_posts()
+            assert all(overlap(o, p) < 0.01 and o.solids().size() == 1 for o in posts)
+            for i, o in enumerate(posts):
+                cq.exporters.export(o.translate((-b.xmin, -b.ymin, -b.zmin)), str(OUT / f"post_{i + 1}.stl"))
         cq.exporters.export(q.translate((-b.xmin, -b.ymin, -b.zmin)), str(OUT / f"{n}.stl"),
                             tolerance=0.01, angularTolerance=0.1)
         v = p.val().Volume() / 1000

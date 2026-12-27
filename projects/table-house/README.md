@@ -2,7 +2,7 @@
 
 Three house-shaped modules side by side: a porch for salt and pepper, a tissue-box tower, and a low house for trivets and coasters. Our own parametric model, in the style of the MakerWorld model 小房子收纳纸巾盒 by 小奕是个大侠. That file is under the Standard Digital File License: keep it local, never commit it.
 
-## Status (2026-12-26): fit test 1 passed, all house files ready to print
+## Status (2026-12-27): waiting on fit test 2 (connectors). Porch printed; green tower bottom not printed yet
 
 Checked in CAD only. Rebuild (skill venv): `python projects/table-house/table_house.py`, then `decor.py`, then `render.py` for `build/table-house/draft.png`. STLs land in `build/table-house/` (`asm_*` and `item_*` are for viewing only).
 
@@ -18,7 +18,7 @@ Assembled: about 389 wide x 139 deep x 299 tall, 818 cm3 (1015 g if solid PLA).
 - The roof lifts off and is located by a step underneath; no magnets.
 - Windows, door, knob and awnings are the original pieces (user's choice), enlarged 1.35x in the wall plane (`decor_scale`). Each pane + frame (+ knob) is merged into **one multicolour AMS piece** (user's choice over printing them into the walls), printed flat and glued into a 0.6 mm wall pocket (`recess_gap` 0.3 per side). Awnings and trim stay separate, in red.
 - `decor.py` reads the pieces from `build/table-house/source/original_house.3mf` (licensed: local only, download again if `build/` is wiped).
-- Modules touch on flat walls: glue them or leave them loose.
+- Connectors (user's request, 2026-12-27) are on `tower_lower`: two hooks on the left drop over the wall of the porch (already printed plain, so it stays unchanged), two dovetail rails on the right for slots in `trivet_house`. Order: porch down, tower onto it, low house down onto the rails. No glue. The hooks print on break-away posts (`make_posts`).
 - Print orientation: floor down; `tower_upper` joint edge down; `roof` on its front end. Designed for no supports; not sliced yet.
 
 ## Small-parts plates (ready to try, don't depend on the open questions)
@@ -55,6 +55,19 @@ Check: colours land on the right parts; blue doesn't show through the white fram
 
 Dry fit only, no glue. The mini parts can't show warping or shrinkage over the real 130 mm width.
 
+## Fit test 2 (2026-12-27): connectors, waiting on print
+
+`python projects/table-house/connector_test.py` writes `build/table-house/fit_test_2_connectors.3mf`: 4 real corners, green PLA Basic, test-sliced at 50 min, 20.8 g, no supports.
+
+| Dots | Piece | What to check | Parameter it changes |
+|---|---|---|---|
+| 1 | low house slot, gap 0.15 | Slides down onto piece 3 to the table, little wobble | `rail_gap` |
+| 2 | low house slot, gap 0.25 (current) | Same | `rail_gap` |
+| 3 | tower rail | Clean edges | |
+| 4 | tower hook | Post snaps off; drops over the right wall of the printed porch at its front corner, both flat on the table | `hook_gap`, `hook_end`, `post_gap` |
+
+Don't print `tower_lower` or `trivet_house` before this; versions sent on 2026-12-26 have no connectors.
+
 ## Item sizes (user, 2026-12-26)
 
 | Item | Size | Parameter |
@@ -72,13 +85,14 @@ Two-tone tower approved (2026-12-26). Colours confirmed by the user (2026-12-26)
 
 | Part | Colour | Filament | Time |
 |---|---|---|---|
-| `tower_lower` | green | 194 g | 3 h 40 min |
+| `tower_lower` | green | 198 g | 3 h 52 min |
 | `tower_upper` | matte white | 170 g | 3 h 11 min |
-| `trivet_house` | matte white | 293 g | 5 h 15 min |
-| `porch` | matte wood brown | 55 g | 1 h 26 min |
+| `trivet_house` | matte white | 294 g | 5 h 18 min |
+| `porch` (printed) | matte wood brown | 55 g | 1 h 26 min |
 | `roof` | red | 85 g | 2 h 00 min |
 
 ## Next steps
 
-1. Print `house_1` and `house_2` first; dry fit them and check the tissue box before gluing. Check: brim comes off the seam cleanly, seam closes all round, walls not warped.
-2. Then `house_3`, `house_4`, `house_5`, the red parts, and glue on windows, door, awnings and trim.
+1. Fit test 2 results -> set the gaps, send the new `house_1` and `house_3`. Ask whether the low house was already printed (then it needs another way to connect).
+2. Dry fit `house_1` and `house_2` and check the tissue box before gluing. Check: brim comes off cleanly, seam closes all round, walls not warped.
+3. Print the rest; glue on windows, door, awnings and trim.

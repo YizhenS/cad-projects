@@ -29,6 +29,10 @@ if __name__ == "__main__":
     for part in sys.argv[1:] or PARTS:
         colour, rgb, filament, extra = PARTS[part]
         raw = t.OUT / f"{part}_parts.3mf"
-        write_color_plate(raw, {part: [(part, trimesh.load(t.OUT / f"{part}.stl"), 1)]})
+        plate = {part: [(part, trimesh.load(t.OUT / f"{part}.stl"), 1)]}
+        if part == "tower_lower":
+            for i in (1, 2):
+                plate[part].append((f"break-away post {i}", trimesh.load(t.OUT / f"post_{i}.stl"), 1))
+        write_color_plate(raw, plate)
         make_project(raw, t.OUT / f"house_{list(PARTS).index(part) + 1}_{part}_{colour}.3mf", [rgb], filament, **extra)
         raw.unlink()
