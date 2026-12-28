@@ -45,14 +45,23 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - [ ] Room for the 12V plug under the top, and a cable channel + edge notch on the driver's side.
 - [ ] Check that key + AirPods still fit the tray after the notch.
 - [ ] Optional: felt or cork liners in the tray and cup bottoms.
-- [ ] Easier to print: avoid the flat ceiling at z = 70 and supports under the wing.
+- [ ] Smooth top, no supports (proposed, user has not confirmed the two-piece split): print the top right side up
+      so its visible face is never on the textured plate, and iron it. Split the part at the wing underside
+      (z ~ 124): the top piece has a flat underside and the cups and passenger slot run through it; the lower piece
+      carries the cup and slot bottoms, flaring out at 45 deg. Join hidden under the top.
 
 ### 3. Finish
 - [ ] Thin fit test of the v3 top in the car; adjust.
-- [ ] Final in ABS: shrink compensation, brim, closed chamber.
+- [ ] Final in PETG Matte Baby Blue (see Decisions). Check the spool has enough first; the hollow v2 was 523 g.
+- [ ] Try ironing on a small PETG Matte swatch before the final.
+- [ ] Later, for summer: a separate version in ABS (shrink compensation, brim, closed chamber).
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
 
 ## Decisions (2026-12-28)
+- Material for this version: Bambu PETG Matte, Baby Blue. It is for winter use; a summer version may be a
+  different design in ABS. PETG softens around 70-80 C, so don't leave it in a hot parked car.
+- The visible top surface must be smooth, without the build plate's texture. Applies to the final part;
+  the fit tests stay deck-down.
 - No coin holder (`coin_test.py` is no longer needed).
 - Two cups in the middle, on the passenger side of the driver-side pockets; one small-item tray (key, AirPods);
   one larger pocket (phone, wallet).
@@ -141,7 +150,7 @@ Scan aligned to the lower part: typically 3-4 mm off, up to ~9 mm, so use it for
 - Soft, Japandi look; not angular; cups fully enclosed.
 - Loose phone fit: iPhone Pro Max and regular, both in cases, screen facing sideways.
 - Key and AirPods Pro share one tray. No charging cable for now.
-- Fast, cheap fit test first; the final part will be ABS.
+- Fast, cheap fit test first; final in PETG for winter, maybe ABS for summer.
 
 ## Rebuild
 Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:

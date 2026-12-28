@@ -49,7 +49,7 @@ windows) with a wing on the left that sits above the console.
 1. Fit-test shells from `fit_shell.py` (`exports/fit_lower.stl`, `fit_upper.stl`): 159 g PLA,
    3 h 55 m sliced, no supports.
 2. Adjust `model.py`.
-3. Final in ABS (enclosure, brim; scale for shrink).
+3. Final in PETG Matte Baby Blue, visible top smooth (see `HANDOFF.md`). A summer version in ABS may follow.
 
 `exports/` currently holds the v2 prototype for testing, not a final, fit-tested part.
 
