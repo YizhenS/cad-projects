@@ -6,6 +6,7 @@ Parametric CAD for 3D-printed projects (Bambu P2S). Use the `parametric-3d-print
 
 - `lib/` — shared, reusable functions (fasteners, snap fits, MX switch cutouts, cable channels, tolerances, 3MF plates, fit tests).
 - `projects/<project-name>/` — one folder per project: model source, a `README.md` with key dimensions and current status (see below), and exports.
+- `FILAMENT.md` — filament at home. Check it before choosing a material or colour; update it when a spool is bought or finished.
 - `build/` — generated STL/3MF/STEP; ignored by git. Commit only final exports into `projects/<name>/exports/`.
 
 ## Git workflow
