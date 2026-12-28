@@ -63,6 +63,12 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - [ ] Later, for summer: a separate version in ABS (shrink compensation, brim, closed chamber).
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
 
+## Car test results (2026-12-28)
+- Charger, depth hook: about 60 mm from the plate top down, so its top is at z ~111 (scan said ~109).
+  The test tray's underside (47.4 down, z 124) should clear it by ~12 mm. To confirm: was the cable plugged in
+  and the gauge fully down? If yes, the v3 tray may go to ~55 mm below the top there (`under_z` ~116).
+- Printed ruler: reads right within ~0.5 mm (the difference was the line width).
+
 ## Decisions (2026-12-28)
 - Material for this version: Bambu PETG Matte, Baby Blue. It is for winter use; a summer version may be a
   different design in ABS. PETG softens around 70-80 C, so don't leave it in a hot parked car.
