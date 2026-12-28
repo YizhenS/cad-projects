@@ -69,6 +69,12 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - Driver's side, armrest end (phone/wallet pocket): user measured it too; 60 mm below the plate top is safe.
 - Plan for v3: one flat underside for the whole driver's side at ~55 mm below the top (z ~116, was 124), 5 mm spare;
   pockets ~53 mm deep inside with a 2 mm floor.
+- Outline, user's verdict with the one-piece gauge in place: left and right gaps are good enough, keep that width;
+  armrest side is good enough and the armrest opens and closes freely, keep `rear_x` = -108.
+  Shifter (dash) side, taken as points 1-5: the gap is large and the edge doesn't follow the trim's shape -> reshape for v3.
+  Waiting for the user's photos with the ruler readings (taken, not received yet); 1-5 are the ones needed.
+- Check when they arrive: `layout_v3.py` was drawn on an outline 3 mm from the scan, the gauge is 5 mm from it, so
+  keeping the gauge's width costs ~4 mm across. The layout had no spare width, so the pockets/slot must be refitted.
 - Printed ruler: reads right within ~0.5 mm (the difference was the line width).
 
 ## Decisions (2026-12-28)
