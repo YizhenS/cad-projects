@@ -19,20 +19,19 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
       way down, note where it touches. Measure horizontally from the plate edge to the nearest wall
       or trim at 1-13; at 9 and 10, to the armrest. Photo from straight above.
       Gaps feed the v3 outline: plate edge = `scan` outline set back by `inset`, rear at `rear_x` = -108.
-- [ ] Print `coin_test.stl` (from `coin_test.py`); pick the tightest quarter slot that still works
-      with one hand (1 = 1.9 mm ... 5 = 2.3 mm).
 - [ ] Measure the wallet with cards in it (length, height, thickness).
 - [ ] Measure how far the 12V charger sticks up with its cable plugged in, and which way the cable leaves.
       The socket is right by gauge points 4 and 5, so v3 needs plug clearance there.
-- [ ] Confirm: the phone pocket stays next to the wallet slot (assumed); the armrest lifts or slides;
-      the top height (171 mm, ~7 cm above the lower part's rim) is OK; phone at the armrest end is OK.
+- [ ] Confirm: the armrest lifts or slides; the top height (171 mm, ~7 cm above the lower part's rim) is OK;
+      phone/wallet at the armrest end and key/AirPods at the dash end is OK.
 
 ### 2. Redesign the top, v3 (CAD)
 - [ ] New outline from the gauge measurements, with a small even gap all around and the notch cut in.
-- [ ] Move the front cup back a little: the trim comes very close to it at the top.
+- [ ] Layout per "Decisions (2026-12-28)"; sketch: `layout_v3.py` -> `build/etron-phone-cupholder/layout_v3.png`.
+      Update its outline from the gaps first; points 11-13 decide whether the passenger slot fits.
+- [ ] Cups move ~11 mm toward the driver and to x = +/-41.5, so they overhang the lower part. The scan shows
+      a ridge between the two bins up to about z = 110: keep the cup undersides above it (check in the car).
 - [ ] Room for the 12V plug under the top, and a cable channel + edge notch on the driver's side.
-- [ ] Wallet slot (~96 x 13 mm, wallet on its long edge, ~2 cm sticking out) beside the phone pocket.
-- [ ] Quarter holder along the armrest: one snug slot per coin, about 4 groups of 5 ($5), if it fits.
 - [ ] Check that key + AirPods still fit the tray after the notch.
 - [ ] Optional: felt or cork liners in the tray and cup bottoms.
 - [ ] Easier to print: avoid the flat ceiling at z = 70 and supports under the wing.
@@ -42,7 +41,16 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - [ ] Final in ABS: shrink compensation, brim, closed chamber.
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
 
-## Decisions (2026-12-19)
+## Decisions (2026-12-28)
+- No coin holder (`coin_test.py` is no longer needed).
+- Two cups in the middle, on the passenger side of the driver-side pockets; one small-item tray (key, AirPods);
+  one larger pocket (phone, wallet).
+- If it fits: a long slot along the passenger side for a phone or similar.
+- Scan-based estimate (3 mm gap, 2 mm walls): it just fits. Slot 172 x 14, cups 80, phone/wallet pocket
+  86 x 36-46, tray about 90 x 47-53 with a slanted front corner. No width to spare.
+- Photo estimate of the opening (rough): trim and armrest are clear of the one-piece gauge.
+
+## Decisions (2026-12-19, coin and separate wallet slot superseded above)
 - The top should fill the whole opening.
 - Covering the 12V socket is fine; its cable leaves on the driver's side.
 - No phone charging cable; a wallet holder instead.
