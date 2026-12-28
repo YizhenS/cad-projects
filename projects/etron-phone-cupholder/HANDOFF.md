@@ -1,7 +1,7 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **thin top plate printed and in the car; the outline looks right in the photo (`layout_v4.py`).
-Waiting on the user's hands-on checks (below).
+Status on 2026-12-28: **thin top plate fits; phone slot was too tight, so slot and passenger edge are 2 mm wider
+(`layout_v4.py`). Rebuilt plate is ready to print, not printed yet.
 The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
 
 ## Story so far
@@ -15,7 +15,8 @@ The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.
 
 ## To do
 ### 1. Thin top plate (user)
-- [x] Printed, see "Thin top plate result". Print `build/etron-phone-cupholder/fit_top_plate.3mf` (rebuild: `python fit_top_plate.py`): white PLA, 0.20 mm,
+- [x] First print (14 mm slot), see "Thin top plate result".
+- [ ] Optional reprint with the 16 mm slot: `build/etron-phone-cupholder/fit_top_plate.3mf` (rebuild: `python fit_top_plate.py`): white PLA, 0.20 mm,
       3 walls, visible face on the bed, tabs up, no supports. Test-sliced: 56 min, 33 g. Single piece, so no ID dots.
       It sits on the black gauge (tray clip off); tabs drop into the gauge's windows, 0.4 mm play.
 
@@ -26,7 +27,7 @@ The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.
       | Sides and armrest edge still clear | `side_inset`, `rear_x` |
       | Shifter, parking brake and armrest usable | `front_gap`, top height |
       It is 2.4 mm higher than the final top and does not test pocket depth (the gauge's bars are under the openings).
-- [ ] Still to measure: phone in its case (thickness, for the 14 mm slot); wallet with cards (length, height, thickness).
+- [ ] Still to measure: phone in its case (thickness, to confirm the 16 mm slot); wallet with cards (length, height, thickness).
 - [ ] Optional: `tray_clip.3mf` (`fit_tray_clip.py`; 48 min, 32 g) checks tray sides and cable around the charger.
       Goes on from below, see `tray_guide.png`. Not needed for the outline.
 
@@ -51,10 +52,12 @@ Photo flattened to the plate's plane using the plate itself as scale (outline ma
 - Shifter side: follows the trim's shape; the photo's trim edge lies on the measured `lip`. Even gap, ~6 mm to the lip
   (`ruler_stop` 3 + `front_gap` 3). No contact visible.
 - Sides and armrest edge: clear, no contact visible.
-- Not shown by the photo, ask the user: drops in from straight above, shifter / parking brake / armrest move freely,
-  cups, cased phone, wallet, key and AirPods pass the openings.
+- User: plate fits the black gauge perfectly; shifter works.
+- User: passenger-side phone slot a little too tight -> `slot_w` 14 to 16, and `passenger_extra` = 2 moves the
+  passenger edge out by the same amount. Cups, driver-side pockets, shifter edge and gauge tabs unchanged.
+- Not reported yet: armrest and parking brake with the plate in; cups, wallet, key and AirPods through the openings.
 - A white USB cable runs from the rear port under the plate's armrest edge (y about -5). The final lower piece
-  would sit in its way: ask if it stays, and if so add a cable channel at the armrest end.
+  must leave it room. User: the cable has enough space.
 
 ## Car test results (2026-12-28)
 - Charger, depth hook: about 60 mm from the plate top down, so its top is at z ~111 (scan said ~109).
@@ -71,7 +74,7 @@ Photo flattened to the plate's plane using the plate itself as scale (outline ma
   11: 10, 12: 11, 13: 14. At 9 and 10 only the trim behind the armrest was measured (~60, ~57).
 - The LiDAR outline was 13-27 mm too tight at the front, and it shows the trim narrowing above z 160. The photos show the
   trim lip at z ~167-174 with nothing overhanging it, so the top drops in from above. Trust the photos.
-- `layout_v4.py` at the gauge's width: cups 80, slot 178 x 14, phone/wallet 86 x 31-40, tray 117 x 43-50. All fit.
+- `layout_v4.py` at the gauge's width: cups 80, slot 178 x 14 (now 16), phone/wallet 86 x 31-40, tray 117 x 43-50. All fit.
   Pictures: `build/etron-phone-cupholder/layout_v4.png`, `layout_v4_in_car.png`. Replaces `layout_v3.py`.
 - For future gauges: light matte colour (black was hard to see), raised numbers, numbers repeated where a ruler
   won't cover them. Photos from different angles are fine, even useful, if the whole gauge is in view.

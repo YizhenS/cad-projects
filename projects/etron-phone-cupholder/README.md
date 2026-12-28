@@ -33,12 +33,12 @@ The two-piece part itself is not modeled yet.
 
 | | mm |
 |---|---|
-| Top outline | 221 x 159, follows the shifter-side trim with about 3 mm gap |
+| Top outline | 221 x 161, follows the shifter-side trim with about 3 mm gap |
 | Top height | z = 171.4 |
 | Cups (2) | Ø80, centers x = ±41.5, y = 13.6 |
 | Key/AirPods tray (dash end, driver side) | 117 x 43-50 |
 | Phone/wallet pocket (armrest end, driver side) | 86 x 31-40 |
-| Passenger-side slot | 178 x 14 |
+| Passenger-side slot | 178 x 16 (14 was too tight for the phone) |
 | Driver-side underside | z ~116, about 55 below the top; pockets ~53 deep |
 | Part in the bin | same as `exports/fit_lower.stl`, which fit |
 | Construction | two pieces, joint hidden under the top |

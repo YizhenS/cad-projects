@@ -7,7 +7,7 @@ from console_outline import gauge, top
 # ===== PARAMETERS (mm) =====
 wall = 2.0
 cup_d, cup_x = 80.0, (-41.5, 41.5)
-slot_w, slot_x = 14.0, (-92.0, 86.0)      # passenger-side slot
+slot_w, slot_x = 16.0, (-92.0, 86.0)      # passenger-side slot; 14 was too tight for the phone
 phone_x = (-104.0, -18.0)                 # phone/wallet pocket; the tray takes the rest toward the dash
 corner = 4.0                              # pocket corner rounding
 
