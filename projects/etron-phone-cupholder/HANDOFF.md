@@ -45,7 +45,7 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - [ ] Room for the 12V plug under the top, and a cable channel + edge notch on the driver's side.
 - [ ] Check that key + AirPods still fit the tray after the notch.
 - [ ] Optional: felt or cork liners in the tray and cup bottoms.
-- [ ] Smooth top, no supports (proposed, user has not confirmed the two-piece split): print the top right side up
+- [ ] Smooth top, no supports, two pieces (decided 2026-12-28): print the top right side up
       so its visible face is never on the textured plate, and iron it. Split the part at the wing underside
       (z ~ 124): the top piece has a flat underside and the cups and passenger slot run through it; the lower piece
       carries the cup and slot bottoms, flaring out at 45 deg. Join hidden under the top.
@@ -60,6 +60,7 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 ## Decisions (2026-12-28)
 - Material for this version: Bambu PETG Matte, Baby Blue. It is for winter use; a summer version may be a
   different design in ABS. PETG softens around 70-80 C, so don't leave it in a hot parked car.
+- The final is two pieces, top and lower part, with the joint hidden under the top.
 - The visible top surface must be smooth, without the build plate's texture. Applies to the final part;
   the fit tests stay deck-down.
 - No coin holder (`coin_test.py` is no longer needed).
