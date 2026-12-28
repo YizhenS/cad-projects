@@ -1,7 +1,7 @@
 # Handoff: Audi e-tron cupholder
 
 Status on 2026-12-28: **final two-piece part modeled (`final.py`) and test-sliced; nothing of it printed yet.
-Waiting on the small joint test and one depth check in the car.** Pictures: `exports/preview_final.png`,
+Depth check in the car passed; waiting on the small joint test.** Pictures: `exports/preview_final.png`,
 `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
 
 ## Story so far
@@ -19,7 +19,7 @@ Fits the gauge, shifter, armrest, parking brake, cups, wallet, key and AirPods a
 the cased phone is 14.8 mm, so `slot_w` 14 -> 17 and `passenger_extra` = 3. No reprint needed.
 
 ### 2. Before the big print (user)
-- [ ] Depth check: black gauge and white plate in the car. From the white plate's top (z 173.8) straight down to the hard
+- [x] Passed 2026-12-28 (user: above 60 mm). Depth check: black gauge and white plate in the car. From the white plate's top (z 173.8) straight down to the hard
       surface at the rear passenger corner, the passenger side and the rear edge: **at least 60 mm** everywhere.
       The scan says 63-66 but can be 4 mm off. Less than 60 -> raise `under_z` (pockets get shallower by the same amount).
 - [ ] Joint test, `build/etron-phone-cupholder/final_joint.3mf`: PETG Matte Baby Blue, 38 min, 13 g.
