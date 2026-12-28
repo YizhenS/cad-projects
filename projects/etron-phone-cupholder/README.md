@@ -39,7 +39,7 @@ The part itself: `final.py`; picture: `exports/preview_final.png`.
 | Key/AirPods tray (dash end, driver side) | 117 x 43-50 |
 | Phone/wallet pocket (armrest end, driver side) | 86 x 31-40 |
 | Passenger-side slot | 178 x 17 (phone in its case is 14.8) |
-| Underside of the top | z = 116; all five pockets 53 deep, closed floors |
+| Underside of the top | z = 116; all five pockets 52 deep, closed 3 mm floors |
 | Part in the bin | same as `exports/fit_lower.stl`, which fit |
 | Construction | two pieces; two tongues lock the top on, joint hidden under it |
 | Material, finish | Bambu PETG Matte Baby Blue; top printed right side up and ironed |

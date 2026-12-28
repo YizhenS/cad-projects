@@ -32,17 +32,20 @@ the cased phone is 14.8 mm, so `slot_w` 14 -> 17 and `passenger_extra` = 3. No r
 ### 3. Print the final
 | File in `build/etron-phone-cupholder/` | Time | Weight | Notes |
 |---|---|---|---|
-| `final_top.3mf` | 9 h 23 | 359 g | right side up, ironed top, 4 walls, 10% gyroid, no supports |
-| `final_lower.3mf` | 4 h 03 | 175 g | as opened, 4 mm outer brim (trim it), no supports |
+| `final_top.3mf` | 10 h 00 | 406 g | right side up, ironed top, 4 walls, 10% gyroid, 10 bottom layers (makes the 3 mm floors solid), no supports |
+| `final_lower.3mf` | 5 h 30 | 237 g | as opened, 4 mm outer brim (trim it), no supports |
 
 Rebuild: `python final.py`, then `python final.py slice top` (also `lower`, `joint`; can run at the same time).
-534 g together: weigh the Baby Blue spool. The lower piece is hidden, so black or gray PETG Basic also works.
+643 g together, plus 13 g for the joint test: weigh the Baby Blue spool. The lower piece is hidden, so black or gray PETG Basic also works.
 Assembly: lower piece into the bin, then the top straight down over the two tongues. Lift straight up to remove.
 
 How it's built, and why it differs from the earlier plan:
-- All five pockets are in the top with closed floors, 53 mm deep. The scan shows the ridge between the bins and the
+- All five pockets are in the top with closed floors, 52 mm deep. The scan shows the ridge between the bins and the
   passenger ledge at z 108-113, so nothing could go deeper there; closed floors keep spills off the 12V socket.
 - The lower piece is a hollow plug with the in-bin shape of `exports/fit_lower.stl`, extended straight up to z 116.
+- Cup support (user asked, full cups are the heaviest load): floors 3 mm instead of 2, two cross ribs under each cup and a
+  lengthwise rib under both cup centers (`rib_x`, `spine_y`). Estimated sag, 1.5 kg cup at 3 g: 0.07 -> under 0.01 mm.
+- Two prints, not one: the ironed top must print right side up, and then a one-piece driver side would need tall supports.
 - Scan gaps under the top: driver 5.6, ridge 3.6, passenger 5.8, rear 7.9 mm; `corner_relief` trims the rear passenger corner.
 
 ### 4. Finish

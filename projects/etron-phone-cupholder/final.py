@@ -21,13 +21,14 @@ sys.path.insert(0, str(HERE.parents[1] / "lib"))
 
 # ===== PARAMETERS (mm) =====
 top_z, under_z = 171.4, 116.0     # charger top ~111, ridge and passenger ledge 108-113 (scan)
-floor_t = 2.0
+floor_t = 3.0                     # was 2; full cups are the heaviest load
 edge_r, rim_r = 2.0, 0.8          # rounding: outside top edge, pocket rims (walls are only 2 mm)
 floor_r = 3.0                     # pocket floor to wall
 foot = 0.6                        # 45 deg chamfer on the bed edge
 step = 0.1                        # slice pitch of the roundings
 wall = 1.6                        # lower piece
-rib_x, rib_t = (-33.0, 33.0), 1.3
+rib_x, rib_t = (-62.0, -20.0, 20.0, 62.0), 1.3    # two cross ribs under each cup
+spine_y = 13.6                    # lengthwise rib under both cup centers
 tongue_w, tongue_t, tongue_h = 56.0, 2.6, 28.0
 tongue_x = 98.6                   # outer face, just inside the end wall's outer face
 clear, crush = 0.2, 0.25          # joint gap per side; small ribs that take it up (no rattle)
@@ -118,7 +119,7 @@ def make_lower():
     st = lambda q: add([MF.batch_hull([ext(q[i], zs[i], zs[i] + .002), ext(q[i + 1], zs[i + 1], zs[i + 1] + .002)]) for i in range(len(zs) - 1)])
     solid = st(outer) + ext(outer[-1], rim_z - .01, under_z)
     cavity = st(cav) + ext(cav[0], -1, .01) + ext(cav[-1], rim_z - .01, under_z + 1)
-    ribs = add([MF.cube((rib_t, 200, under_z)).translate((x - rib_t / 2, -100, 0)) for x in rib_x])
+    ribs = add([MF.cube((rib_t, 200, under_z)).translate((x - rib_t / 2, -100, 0)) for x in rib_x] + [MF.cube((400, rib_t, under_z)).translate((-200, spine_y - rib_t / 2, 0))])
     m = (solid - cavity) + (ribs ^ solid)
     for s in (-1, 1):
         x0, xo = tongue_x - tongue_t, tongue_x + .1                  # thicker root, 45 deg ramp below it
@@ -158,6 +159,7 @@ def slice_file(which):
     write_plate(raw, parts)
     opt = dict(wall_loops="4", sparse_infill_density="10%", sparse_infill_pattern="gyroid", enable_support="0")
     if which != "lower": opt["ironing_type"] = "topmost"
+    if which == "top": opt |= dict(bottom_shell_layers="10", top_shell_layers="5")     # 15 layers = the 3 mm floors print solid
     if which == "lower": opt |= dict(brim_type="outer_only", brim_width="4")
     make_project(raw, BUILD / f"final_{which}.3mf", [colour], filaments=filament, **opt)
     raw.unlink()
@@ -171,6 +173,25 @@ if __name__ == "__main__":
     for z in (1, 20, 40, 60, 66, 80, 98):
         a, b = lower.slice(z).hull(), fit.slice(z).hull()
         assert (a - b).area() + (b - a).area() < 1, z
+    assert abs(L.cup_y - spine_y) < .1
+    # ---- cup floors: thin plate resting on the lower piece, 1.5 kg cup at 3 g (pothole); worst cup ----
+    from scipy.sparse import lil_matrix
+    from scipy.sparse.linalg import spsolve
+    def sag(t, seat, h=1.0, E=1500., nu=.38, F=1.5 * 9.81 * 3):      # finite differences, floor edge held by the cup wall
+        n = int(L.cup_d / h) + 5; c = (n - 1) / 2; worst = 0
+        for cx in L.cup_x:
+            X = cx + (np.arange(n) - c) * h; Y = L.cup_y + (np.arange(n) - c) * h
+            free = np.array([[np.hypot(x - cx, y - L.cup_y) < L.cup_d / 2 - .5 and not seat(x, y) for y in Y] for x in X])
+            idx = -np.ones((n, n), int); idx[free] = np.arange(free.sum()); A = lil_matrix((free.sum(),) * 2)
+            for i, j in np.argwhere(free):
+                for di, dj, w in ((0, 0, 20), (1, 0, -8), (-1, 0, -8), (0, 1, -8), (0, -1, -8), (1, 1, 2), (1, -1, 2), (-1, 1, 2), (-1, -1, 2), (2, 0, 1), (-2, 0, 1), (0, 2, 1), (0, -2, 1)):
+                    k = idx[i + di, j + dj]
+                    if k >= 0: A[idx[i, j], k] += w
+            q = F / (np.pi * (L.cup_d / 2) ** 2) * h ** 4 / (E * t ** 3 / 12 / (1 - nu ** 2))
+            worst = max(worst, spsolve(A.tocsr(), np.full(free.sum(), q)).max())
+        return worst
+    near = lambda xs, ys: lambda x, y: any(abs(x - a) <= .7 for a in xs) or any(abs(y - b) <= .7 for b in ys)
+    print("cup floor sag, mm: before (2 mm, ribs at 33)", round(sag(2., near((-33, 33), (41.1,))), 3), "| now", round(sag(floor_t, near(rib_x, (spine_y, 41.1))), 3))
     # ---- joint ----
     crushv = (top ^ lower).volume()
     plain = lambda *d: (top.translate(d) ^ lower).volume() - crushv
