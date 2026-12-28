@@ -1,8 +1,8 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **thin top plate fits; phone slot was too tight, so slot and passenger edge are 2 mm wider
-(`layout_v4.py`). Rebuilt plate is ready to print, not printed yet.
-The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
+Status on 2026-12-28: **final two-piece part modeled (`final.py`) and test-sliced; nothing of it printed yet.
+Waiting on the small joint test and one depth check in the car.** Pictures: `exports/preview_final.png`,
+`exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
 
 ## Story so far
 1. v2 fit test: the lower part fits the car perfectly; the top hit the trim notch, front left.
@@ -14,36 +14,39 @@ The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.
 6. Thin top plate (`fit_top_plate.py`): sits on the black gauge to prove the outline and openings.
 
 ## To do
-### 1. Thin top plate (user)
-- [x] First print (14 mm slot), see "Thin top plate result".
-- [ ] Optional reprint with the 16 mm slot: `build/etron-phone-cupholder/fit_top_plate.3mf` (rebuild: `python fit_top_plate.py`): white PLA, 0.20 mm,
-      3 walls, visible face on the bed, tabs up, no supports. Test-sliced: 56 min, 33 g. Single piece, so no ID dots.
-      It sits on the black gauge (tray clip off); tabs drop into the gauge's windows, 0.4 mm play.
+### 1. Thin top plate: done
+Fits the gauge, shifter, armrest, parking brake, cups, wallet, key and AirPods all work (user). The phone slot was tight:
+the cased phone is 14.8 mm, so `slot_w` 14 -> 17 and `passenger_extra` = 3. No reprint needed.
 
-      | Check | Changes |
-      |---|---|
-      | Before the car: cups, phone in case, wallet, key + AirPods pass the openings (plate alone, off the gauge) | `layout_v4.py`: `cup_d`, `slot_w`, `slot_x`, `phone_x` |
-      | Shifter-side edge: even gap, nothing touches, goes in from straight above | `console_outline.py`: `lip`, `front_gap` |
-      | Sides and armrest edge still clear | `side_inset`, `rear_x` |
-      | Shifter, parking brake and armrest usable | `front_gap`, top height |
-      It is 2.4 mm higher than the final top and does not test pocket depth (the gauge's bars are under the openings).
-- [ ] Still to measure: phone in its case (thickness, to confirm the 16 mm slot); wallet with cards (length, height, thickness).
-- [ ] Optional: `tray_clip.3mf` (`fit_tray_clip.py`; 48 min, 32 g) checks tray sides and cable around the charger.
-      Goes on from below, see `tray_guide.png`. Not needed for the outline.
+### 2. Before the big print (user)
+- [ ] Depth check: black gauge and white plate in the car. From the white plate's top (z 173.8) straight down to the hard
+      surface at the rear passenger corner, the passenger side and the rear edge: **at least 60 mm** everywhere.
+      The scan says 63-66 but can be 4 mm off. Less than 60 -> raise `under_z` (pockets get shallower by the same amount).
+- [ ] Joint test, `build/etron-phone-cupholder/final_joint.3mf`: PETG Matte Baby Blue, 38 min, 13 g.
 
-### 2. Model the final two-piece part (CAD)
-- [ ] Top piece: outline and openings from `layout_v4.py`, flat underside at z ~116, soft rounded edges. Printed right
-      side up and ironed, no supports.
-- [ ] Lower piece: the in-bin shape of `exports/fit_lower.stl` unchanged; carries the cup and slot bottoms, 45 deg flare.
-      Joint hidden under the top.
-- [ ] Cups overhang the lower part (center y 13.6): keep their undersides above the ridge between the bins, z ~110.
-- [ ] Clear the 12V plug (top at z ~111) and leave a cable path on the driver's side.
-- [ ] Decide the pocket floors: about 53 mm deep on the driver's side; cup and slot depths are open.
+      | Dots | Piece | Check | Changes in `final.py` |
+      |---|---|---|---|
+      | 1 | block with ironed top | top smooth, colour and rounded edge OK | ironing settings, `edge_r` |
+      | 2 | base with tongue | goes in by hand all the way, no wobble | too tight: `clear` up 0.05-0.1; loose: `crush` up 0.05 |
+
+### 3. Print the final
+| File in `build/etron-phone-cupholder/` | Time | Weight | Notes |
+|---|---|---|---|
+| `final_top.3mf` | 9 h 23 | 359 g | right side up, ironed top, 4 walls, 10% gyroid, no supports |
+| `final_lower.3mf` | 4 h 03 | 175 g | as opened, 4 mm outer brim (trim it), no supports |
+
+Rebuild: `python final.py`, then `python final.py slice top` (also `lower`, `joint`; can run at the same time).
+534 g together: weigh the Baby Blue spool. The lower piece is hidden, so black or gray PETG Basic also works.
+Assembly: lower piece into the bin, then the top straight down over the two tongues. Lift straight up to remove.
+
+How it's built, and why it differs from the earlier plan:
+- All five pockets are in the top with closed floors, 53 mm deep. The scan shows the ridge between the bins and the
+  passenger ledge at z 108-113, so nothing could go deeper there; closed floors keep spills off the 12V socket.
+- The lower piece is a hollow plug with the in-bin shape of `exports/fit_lower.stl`, extended straight up to z 116.
+- Scan gaps under the top: driver 5.6, ridge 3.6, passenger 5.8, rear 7.9 mm; `corner_relief` trims the rear passenger corner.
+
+### 4. Finish
 - [ ] Optional: felt or cork liners in the tray and cup bottoms.
-
-### 3. Finish
-- [ ] Ironing swatch in PETG Matte before the final.
-- [ ] Final in PETG Matte Baby Blue. Check the spool has enough first; the hollow v2 was 523 g.
 - [ ] Later, for summer: a separate version in ABS (shrink compensation, brim, closed chamber).
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
 
@@ -53,9 +56,9 @@ Photo flattened to the plate's plane using the plate itself as scale (outline ma
   (`ruler_stop` 3 + `front_gap` 3). No contact visible.
 - Sides and armrest edge: clear, no contact visible.
 - User: plate fits the black gauge perfectly; shifter works.
-- User: passenger-side phone slot a little too tight -> `slot_w` 14 to 16, and `passenger_extra` = 2 moves the
-  passenger edge out by the same amount. Cups, driver-side pockets, shifter edge and gauge tabs unchanged.
-- Not reported yet: armrest and parking brake with the plate in; cups, wallet, key and AirPods through the openings.
+- User: passenger-side phone slot too tight; cased phone measures 14.8 mm -> `slot_w` 17, passenger edge 3 mm further out
+  (`passenger_extra`). Cups, driver-side pockets and shifter edge unchanged.
+- User: armrest, parking brake, cups, wallet, key and AirPods all work.
 - A white USB cable runs from the rear port under the plate's armrest edge (y about -5). The final lower piece
   must leave it room. User: the cable has enough space.
 
@@ -74,7 +77,7 @@ Photo flattened to the plate's plane using the plate itself as scale (outline ma
   11: 10, 12: 11, 13: 14. At 9 and 10 only the trim behind the armrest was measured (~60, ~57).
 - The LiDAR outline was 13-27 mm too tight at the front, and it shows the trim narrowing above z 160. The photos show the
   trim lip at z ~167-174 with nothing overhanging it, so the top drops in from above. Trust the photos.
-- `layout_v4.py` at the gauge's width: cups 80, slot 178 x 14 (now 16), phone/wallet 86 x 31-40, tray 117 x 43-50. All fit.
+- `layout_v4.py` at the gauge's width: cups 80, slot 178 x 14 (now 17), phone/wallet 86 x 31-40, tray 117 x 43-50. All fit.
   Pictures: `build/etron-phone-cupholder/layout_v4.png`, `layout_v4_in_car.png`. Replaces `layout_v3.py`.
 - For future gauges: light matte colour (black was hard to see), raised numbers, numbers repeated where a ruler
   won't cover them. Photos from different angles are fine, even useful, if the whole gauge is in view.
@@ -184,4 +187,5 @@ Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:
     python fit_tray_clip.py        # tray that clips under it
     python fit_ruler.py            # gap ruler + depth hook
     python fit_top_plate.py        # thin plate of the new top, sits on the gauge
+    python final.py                # final two-piece part
     python coin_test.py   # quarter slot test (CadQuery only)

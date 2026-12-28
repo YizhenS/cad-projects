@@ -27,21 +27,21 @@ part 180° in the bin, the pod moves to the right and the phone to the front.
 | Cup floors | z = 78.74 (−X), 74.93 (+X) |
 | Side handle windows | x = cup ± 20, from z = 88.84 |
 
-## Final design (layout locked 2026-12-28, pending the thin top plate test)
+## Final design (2026-12-28, modeled, not printed yet)
 Drawing: `exports/layout_v4.png`. Source: `console_outline.py` (outline measured in the car), `layout_v4.py` (openings).
-The two-piece part itself is not modeled yet.
+The part itself: `final.py`; picture: `exports/preview_final.png`.
 
 | | mm |
 |---|---|
-| Top outline | 221 x 161, follows the shifter-side trim with about 3 mm gap |
+| Top outline | 221 x 162, follows the shifter-side trim with about 3 mm gap |
 | Top height | z = 171.4 |
 | Cups (2) | Ø80, centers x = ±41.5, y = 13.6 |
 | Key/AirPods tray (dash end, driver side) | 117 x 43-50 |
 | Phone/wallet pocket (armrest end, driver side) | 86 x 31-40 |
-| Passenger-side slot | 178 x 16 (14 was too tight for the phone) |
-| Driver-side underside | z ~116, about 55 below the top; pockets ~53 deep |
+| Passenger-side slot | 178 x 17 (phone in its case is 14.8) |
+| Underside of the top | z = 116; all five pockets 53 deep, closed floors |
 | Part in the bin | same as `exports/fit_lower.stl`, which fit |
-| Construction | two pieces, joint hidden under the top |
+| Construction | two pieces; two tongues lock the top on, joint hidden under it |
 | Material, finish | Bambu PETG Matte Baby Blue; top printed right side up and ironed |
 
 ## v2 design (superseded; its in-bin part is kept)
@@ -64,8 +64,9 @@ windows) with a wing on the left that sits above the console.
 
 ## Print plan
 1. Done: v2 shells, one-piece gauge, ruler and depth hook.
-2. Now: thin top plate on the gauge (`fit_top_plate.py`).
-3. Then: model the two-piece part, ironing swatch, final in PETG Matte Baby Blue.
+2. Done: thin top plate on the gauge.
+3. Now: joint test (`final_joint.3mf`) and the depth check, see `HANDOFF.md`.
+4. Then: `final_top.3mf` and `final_lower.3mf` in PETG Matte Baby Blue.
 
 The STL files in `exports/` are v2 test shells, not a final part.
 

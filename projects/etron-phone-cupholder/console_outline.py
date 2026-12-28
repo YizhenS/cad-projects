@@ -16,7 +16,7 @@ lip = [(107.3, -46), (109.8, -30), (112.2, -14), (114.4, 2), (116.7, 18), (118.2
        (99.8, 78), (95.0, 86), (92.9, 90), (91.8, 94), (91.1, 98), (90.1, 106)]                         # (x, y) mm, passenger to driver
 ruler_stop, front_gap = 3.0, 3.0  # mm
 side_inset, rear_x = 5.0, -108.0  # as printed on the gauge
-passenger_extra = 2.0             # passenger edge moved out past the gauge, for the wider phone slot (car test 2026-12-28)
+passenger_extra = 3.0             # passenger edge moved out past the gauge, for the wider phone slot (car test 2026-12-28)
 front_r = 6.0                     # corner rounding
 # room from the gauge's edge to the wall at each point, read from the photos (mm); 5 and 1 front / side
 gaps = {1: (18, 16), 2: 22, 3: 30, 4: 19, 5: (19, 12), 6: 10, 7: 11, 8: 13, 11: 10, 12: 11, 13: 14}
