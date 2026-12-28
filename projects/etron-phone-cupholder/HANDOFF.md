@@ -1,20 +1,29 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-19: the v2 fit test was tried in the car. **The lower part fits perfectly;
-the upper part does not** (console trim notch, front left). Next: print the gauge and the coin
-test, measure, then redesign the top (v3) to fill the whole opening.
-Branch: `project/etron-phone-cupholder`. Read `README.md` for the v2 dimensions.
+Status on 2026-12-28: **waiting on the one-piece gauge print, then gaps 1-13.**
+The v2 lower part fits the car perfectly; the v2 top hits the console trim notch, front left.
+The two-piece gauge could slide front/back in the lower part (about 5-10 mm off in the photo),
+so its position was uncertain and no gaps were recorded. `fit_gauge_onepiece.py` replaces it: the same
+in-bin shape with the numbered plate fused on. After the gaps: redesign the top (v3).
+Files are on `main`. Read `README.md` for the v2 dimensions.
 
 ## To do
 ### 1. Print and measure (user)
-- [ ] Print `fit_gauge.stl` (from `fit_gauge.py`): 0.4 nozzle, 0.2 mm layers, no supports, as oriented.
-      The numbers are engraved on the face against the plate.
-- [ ] Plug it into the lower part (1-5 toward the dash, 5-8 driver's side) and measure the gap from
-      its edge to the nearest wall at 1-13; at 9 and 10, to the armrest. Photo from above.
+- [x] Print `fit_gauge.stl` (from `fit_gauge.py`).
+- [x] Reprint `exports/fit_lower.stl`, unchanged: preset `print/etron fit shells 0.24 P2S.json`, PLA,
+      as oriented (narrow end down), no supports, about 75 g plus brim. Trim all brim, inside and out.
+- [ ] Print `build/etron-phone-cupholder/fit_gauge_onepiece.stl` (rebuild: `python fit_gauge_onepiece.py`):
+      preset `print/etron fit shells 0.24 P2S.json`, PLA, as exported (numbered plate on the bed),
+      no supports. 207 x 158 x 171 mm, about 149 g. Not sliced yet. Trim all brim, inside and out.
+- [ ] In the car: push it fully down, 1-5 toward the dash, 5-8 driver's side. If it won't go all the
+      way down, note where it touches. Measure horizontally from the plate edge to the nearest wall
+      or trim at 1-13; at 9 and 10, to the armrest. Photo from straight above.
+      Gaps feed the v3 outline: plate edge = `scan` outline set back by `inset`, rear at `rear_x` = -108.
 - [ ] Print `coin_test.stl` (from `coin_test.py`); pick the tightest quarter slot that still works
       with one hand (1 = 1.9 mm ... 5 = 2.3 mm).
 - [ ] Measure the wallet with cards in it (length, height, thickness).
 - [ ] Measure how far the 12V charger sticks up with its cable plugged in, and which way the cable leaves.
+      The socket is right by gauge points 4 and 5, so v3 needs plug clearance there.
 - [ ] Confirm: the phone pocket stays next to the wallet slot (assumed); the armrest lifts or slides;
       the top height (171 mm, ~7 cm above the lower part's rim) is OK; phone at the armrest end is OK.
 
@@ -32,7 +41,6 @@ Branch: `project/etron-phone-cupholder`. Read `README.md` for the v2 dimensions.
 - [ ] Thin fit test of the v3 top in the car; adjust.
 - [ ] Final in ABS: shrink compensation, brim, closed chamber.
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
-- [ ] Merge into `main` once the final fits.
 
 ## Decisions (2026-12-19)
 - The top should fill the whole opening.
@@ -118,5 +126,6 @@ Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:
 
     python model.py       # full part + top band -> build/etron-phone-cupholder/
     python fit_shell.py   # fit_lower.stl, fit_upper.stl (also reruns model.py)
-    python fit_gauge.py   # numbered gauge (CadQuery only)
+    python fit_gauge.py   # old two-piece gauge (superseded)
+    python fit_gauge_onepiece.py   # one-piece gauge; uses exports/fit_lower.stl
     python coin_test.py   # quarter slot test (CadQuery only)
