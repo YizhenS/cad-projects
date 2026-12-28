@@ -1,6 +1,7 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **final layout chosen (`layout_v4.py`), assuming the thin top plate fits; waiting on that print.
+Status on 2026-12-28: **thin top plate printed and in the car; the outline looks right in the photo (`layout_v4.py`).
+Waiting on the user's hands-on checks (below).
 The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
 
 ## Story so far
@@ -14,7 +15,7 @@ The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.
 
 ## To do
 ### 1. Thin top plate (user)
-- [ ] Print `build/etron-phone-cupholder/fit_top_plate.3mf` (rebuild: `python fit_top_plate.py`): white PLA, 0.20 mm,
+- [x] Printed, see "Thin top plate result". Print `build/etron-phone-cupholder/fit_top_plate.3mf` (rebuild: `python fit_top_plate.py`): white PLA, 0.20 mm,
       3 walls, visible face on the bed, tabs up, no supports. Test-sliced: 56 min, 33 g. Single piece, so no ID dots.
       It sits on the black gauge (tray clip off); tabs drop into the gauge's windows, 0.4 mm play.
 
@@ -44,6 +45,16 @@ The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.
 - [ ] Final in PETG Matte Baby Blue. Check the spool has enough first; the hollow v2 was 523 g.
 - [ ] Later, for summer: a separate version in ABS (shrink compensation, brim, closed chamber).
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
+
+## Thin top plate result (2026-12-28, from one photo)
+Photo flattened to the plate's plane using the plate itself as scale (outline matches the design within ~0.3 mm).
+- Shifter side: follows the trim's shape; the photo's trim edge lies on the measured `lip`. Even gap, ~6 mm to the lip
+  (`ruler_stop` 3 + `front_gap` 3). No contact visible.
+- Sides and armrest edge: clear, no contact visible.
+- Not shown by the photo, ask the user: drops in from straight above, shifter / parking brake / armrest move freely,
+  cups, cased phone, wallet, key and AirPods pass the openings.
+- A white USB cable runs from the rear port under the plate's armrest edge (y about -5). The final lower piece
+  would sit in its way: ask if it stays, and if so add a cable channel at the armrest end.
 
 ## Car test results (2026-12-28)
 - Charger, depth hook: about 60 mm from the plate top down, so its top is at z ~111 (scan said ~109).
