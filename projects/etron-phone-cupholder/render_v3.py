@@ -33,7 +33,7 @@ lower = trimesh.load(HERE / "exports/fit_lower.stl")
 lm = MF(mf.Mesh(np.asarray(lower.vertices, np.float32), np.asarray(lower.faces, np.uint32)))
 rim = lm.slice(99.9).hull()
 mid = body2.intersection(box(-200, -200, 200, L.left))
-body += MF.batch_hull([rim.extrude(1).translate((0, 0, 99)), ext(soft(mid, 8), WING, WING + 1)])
+body += MF.batch_hull([rim.extrude(1).translate((0, 0, 99)), ext(soft(mid, 8), 103, WING + 1)])
 zs = np.append(np.arange(0.1, 99.9, 1.5), 99.9)
 for a, b in zip(zs[:-1], zs[1:]): body += lm.slice((a + b) / 2).hull().extrude(b - a + .01).translate((0, 0, a))
 for p, floor, r in ((L.slot, 106, 5), (L.cups[0], 113, 0), (L.cups[1], 113, 0), (L.phone, 125, 7), (L.tray, 128, 9)):
