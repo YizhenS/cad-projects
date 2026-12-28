@@ -1,7 +1,8 @@
 """Key/AirPods tray that clips under fit_gauge_onepiece.stl exactly as printed on 2026-12-28.
 
-Goes on from below, before the gauge goes in the car: the inner lips hook over the middle strip,
-then two springy posts click over the outer frame. A slot clears the gauge's front brace.
+Goes on straight up from below, before the gauge goes in the car, held toward the driver's side with the
+two springy posts bent ~3 mm inward; then slide it to the middle strip (inner lips hook) and let the posts go. A slot clears the gauge's front brace.
+Front/back: both hooks and both posts, plus two tall fins, sit tight against the gauge's front crossbar.
 PRINTS RIGHT SIDE UP, floor on the bed, no supports.
 """
 from pathlib import Path
@@ -18,8 +19,11 @@ wall, clear = 1.28, 0.3
 floor_x = 56.0                    # floor stops here, open toward the dash
 rim_gap = 0.2                     # tray rim to the underside of the plate
 lip, lip_h, post_t = 1.3, 2.4, 2.4
-posts_x = ((8.0, 22.0), (42.0, 54.0))     # outer spring posts, one per window
-hooks_x = ((-5.0, 27.5), (38.5, 60.0))    # inner hooks, either side of the front bar
+bar_gap = 0.25                    # front/back play per side against the front crossbar
+bar_a, bar_b = G.rib_x[1] - G.bar_w / 2 - bar_gap, G.rib_x[1] + G.bar_w / 2 + bar_gap
+posts_x = ((bar_a - 14, bar_a), (bar_b, bar_b + 12))     # outer spring posts, one per window
+hooks_x = ((-5.0, bar_a), (bar_b, 60.0))                 # inner hooks, either side of the crossbar
+fin_t, fin_l = 2.0, 16.0          # stop fins along the crossbar, floor to plate top
 slot_w = 2.6                      # for the brace at x = 33
 
 HERE = Path(__file__).resolve().parent
@@ -54,6 +58,9 @@ for a, b in posts_x:
     clip = lambda o0, o1: frame_in.buffer(o0, join_style=2).difference(frame_in.buffer(o1, join_style=2)).intersection(box(a, 70, b, 200))
     stem = clip(-clear, -clear - post_t)
     tray += hook(stem, clip(lip, -clear - post_t), clip(-clear - post_t + .8, -clear - post_t))
+for x, d in ((bar_a, -1), (bar_b, 1)):    # stop fins, tops sloped so they find the gap
+    a, b = sorted((x, x + d * fin_t)); c, e = sorted((x + d * .8, x + d * fin_t))
+    tray += MF.batch_hull([ext(box(a, y0 + .1, b, y0 + fin_l), under_z + .1, top), ext(box(c, y0 + .1, e, y0 + fin_l - 2), lip_z + lip_h - .1, lip_z + lip_h)])
 tray -= MF.cube((slot_w, 48, 80)).translate((G.rib_x[1] - slot_w / 2, 40, under_z + floor_t + 2))
 
 if __name__ == "__main__":
@@ -76,7 +83,7 @@ if __name__ == "__main__":
         for r in s.decompose():
             if (r ^ prev).area() < .01 and r.area() > .05: print("  UNSUPPORTED", round(z, 2), r.bounds())
         prev = s
-    L_ = plate_z - under_z; print("post strain when clicking in: %.2f %%" % (100 * 3 * post_t * (lip + clear) / (2 * L_**2)))
+    L_ = plate_z - under_z; print("post strain when clicking in: %.2f %%" % (100 * 3 * post_t * (2 * lip + 2 * clear) / (2 * L_**2)))
     print("size", tm.extents.round(1), "g solid", round(tm.volume * 1.24e-3), "| rim to underside", round(top - under_z, 1), "from plate top")
     tm.export(BUILD / "tray_clip.stl")
     both = [tm.copy()]; both[0].apply_translation((0, 0, under_z)); q = gauge.to_mesh(); both.append(trimesh.Trimesh(q.vert_properties[:, :3], q.tri_verts))

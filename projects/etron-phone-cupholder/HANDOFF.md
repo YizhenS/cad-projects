@@ -15,7 +15,8 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - [ ] `fit_gauge_onepiece.stl` (rebuild: `python fit_gauge_onepiece.py`): user started this print 2026-12-28.
       Trim all brim, inside and out. Don't change this geometry; the tray below is made for it.
 - [ ] Print `build/etron-phone-cupholder/tray_clip.3mf` (Bambu Studio project, P2S, PLA, 0.20 mm, 3 walls, 4 mm brim,
-      floor on the bed, no supports). Test-sliced: 42 min, 28 g. Rebuild the part: `python fit_tray_clip.py`.
+      floor on the bed, no supports). Test-sliced: 48 min, 32 g.
+      Changed 2026-12-28 before printing: stops against the gauge's front crossbar, ~0.3 mm front/back play -> `bar_gap`. Rebuild the part: `python fit_tray_clip.py`.
 - [ ] Print `build/etron-phone-cupholder/fit_ruler.3mf`: two measuring tools, PLA, 0.20 mm, flat, no supports, white + black
       (any light/dark pair). Test-sliced: 31 min, 12 g. Rebuild: `python fit_ruler.py`. How-to: `ruler_guide.png` there.
 
@@ -28,8 +29,8 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
       Measure horizontally from the plate edge to the nearest wall or trim at 1-13; at 9 and 10 to the armrest.
       Picture: `build/etron-phone-cupholder/measuring_guide.png`. Photo from straight above.
       Plate edge = `scan` outline set back by `inset`, rear at `rear_x` = -108.
-- [ ] Take the gauge out, clip the tray on from below (inner lips over the middle strip, then click the two posts over
-      the outer frame), plug in the 12V charger and cable, and put it back:
+- [ ] Take the gauge out, clip the tray on from below (straight up, held toward the driver's side, two posts bent
+      ~3 mm inward; slide to the middle strip, let the posts click; picture `tray_guide.png`), plug in the 12V charger and cable, and put it back:
       - does the gauge still go fully down? If not, what does the tray hit -> `under_z` or the outline
       - with the tray OFF: plate top straight down to the highest point of plug/cable. The plug is under the plate's
         front corner, so use the depth hook: put it through the window by 4 and 5 before lowering the gauge. Tray underside is 47.4 below the plate top;
