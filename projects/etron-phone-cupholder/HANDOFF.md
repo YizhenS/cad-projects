@@ -1,6 +1,6 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **car measured from 18 photos; new outline and layout drawn (`layout_v4.py`). Waiting for the user's OK on the layout, then a thin fit test of the new top.**
+Status on 2026-12-28: **car measured from 18 photos; new outline and layout drawn (`layout_v4.py`). Next print: the thin top plate that sits on the black gauge.**
 The v2 lower part fits the car perfectly; the v2 top hits the console trim notch, front left.
 The two-piece gauge could slide front/back in the lower part (about 5-10 mm off in the photo),
 so its position was uncertain and no gaps were recorded. `fit_gauge_onepiece.py` replaces it: the same
@@ -41,6 +41,18 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
       The socket is right by gauge points 4 and 5, so v3 needs plug clearance there.
 - [ ] Confirm: the armrest lifts or slides; the top height (171 mm, ~7 cm above the lower part's rim) is OK;
       phone/wallet at the armrest end and key/AirPods at the dash end is OK.
+
+- [ ] Print `build/etron-phone-cupholder/fit_top_plate.3mf` (rebuild: `python fit_top_plate.py`): white PLA, 0.20 mm,
+      3 walls, visible face on the bed, tabs up, no supports. Test-sliced: 56 min, 33 g. Single piece, so no ID dots.
+      It sits on the black gauge (tray clip off); tabs drop into the gauge's windows, 0.4 mm play.
+
+      | Check | Changes |
+      |---|---|
+      | Before the car: cups, phone in case, wallet, key + AirPods pass the openings (plate alone, off the gauge) | `layout_v4.py`: `cup_d`, `slot_w`, `slot_x`, `phone_x` |
+      | Shifter-side edge: even gap, nothing touches, goes in from straight above | `console_outline.py`: `lip`, `front_gap` |
+      | Sides and armrest edge still clear | `side_inset`, `rear_x` |
+      | Shifter, parking brake and armrest usable | `front_gap`, top height |
+      It is 2.4 mm higher than the final top and does not test pocket depth (the gauge's bars are under the openings).
 
 ### 2. Redesign the top, v3 (CAD)
 - [ ] New outline from the gauge measurements, with a small even gap all around and the notch cut in.
@@ -189,4 +201,5 @@ Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:
     python fit_gauge_onepiece.py   # one-piece gauge; uses exports/fit_lower.stl
     python fit_tray_clip.py        # tray that clips under it
     python fit_ruler.py            # gap ruler + depth hook
+    python fit_top_plate.py        # thin plate of the new top, sits on the gauge
     python coin_test.py   # quarter slot test (CadQuery only)
