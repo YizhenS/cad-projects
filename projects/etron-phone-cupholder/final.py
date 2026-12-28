@@ -11,7 +11,7 @@ import sys
 import manifold3d as mf
 import numpy as np
 import trimesh
-from shapely.geometry import box
+from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
 import layout_v4 as L
 
@@ -62,7 +62,7 @@ def to_tm(m):
 def soft_block(outline, z0, z1, pockets=()):
     """Block with rounded top edge and rims, chamfered bed edge, pockets with rounded floors."""
     outline, zr = outline.simplify(.01), z1 - edge_r
-    holes = unary_union(pockets) if pockets else box(0, 0, 0, 0)
+    holes = unary_union(pockets) if pockets else Polygon()
     ms = [ext(outline.buffer(-(foot - h)), z0 + h, z0 + h + step + .001) for h in np.arange(0, foot, step)]
     ms.append(ext(outline, z0 + foot, zr + .001))
     for h in np.arange(0, edge_r - 1e-6, step):
