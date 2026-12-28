@@ -65,8 +65,10 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 
 ## Car test results (2026-12-28)
 - Charger, depth hook: about 60 mm from the plate top down, so its top is at z ~111 (scan said ~109).
-  The test tray's underside (47.4 down, z 124) should clear it by ~12 mm. To confirm: was the cable plugged in
-  and the gauge fully down? If yes, the v3 tray may go to ~55 mm below the top there (`under_z` ~116).
+  User confirmed the charger was plugged in. The test tray's underside (47.4 down, z 124) should clear it by ~12 mm.
+- Driver's side, armrest end (phone/wallet pocket): user measured it too; 60 mm below the plate top is safe.
+- Plan for v3: one flat underside for the whole driver's side at ~55 mm below the top (z ~116, was 124), 5 mm spare;
+  pockets ~53 mm deep inside with a 2 mm floor.
 - Printed ruler: reads right within ~0.5 mm (the difference was the line width).
 
 ## Decisions (2026-12-28)
