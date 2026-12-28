@@ -1,6 +1,6 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **one-piece gauge is printing; clip-on tray is next, then the car test (charger, gaps 1-13).**
+Status on 2026-12-28: **one-piece gauge is printing; clip-on tray and measuring tools are next, then the car test (charger, gaps 1-13).**
 The v2 lower part fits the car perfectly; the v2 top hits the console trim notch, front left.
 The two-piece gauge could slide front/back in the lower part (about 5-10 mm off in the photo),
 so its position was uncertain and no gaps were recorded. `fit_gauge_onepiece.py` replaces it: the same
@@ -16,6 +16,14 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
       Trim all brim, inside and out. Don't change this geometry; the tray below is made for it.
 - [ ] Print `build/etron-phone-cupholder/tray_clip.3mf` (Bambu Studio project, P2S, PLA, 0.20 mm, 3 walls, 4 mm brim,
       floor on the bed, no supports). Test-sliced: 42 min, 28 g. Rebuild the part: `python fit_tray_clip.py`.
+- [ ] Print `build/etron-phone-cupholder/fit_ruler.3mf`: two measuring tools, PLA, 0.20 mm, flat, no supports, white + black
+      (any light/dark pair). Test-sliced: 31 min, 12 g. Rebuild: `python fit_ruler.py`. How-to: `ruler_guide.png` there.
+
+      | Dots | Tool | Use |
+      |---|---|---|
+      | 1 | gap ruler | flat on the plate, narrow tip to the wall, read at the plate's edge -> v3 outline |
+      | 2 | depth hook | foot on the plug/cable, read at the plate top -> `under_z` |
+      Compare both with a normal ruler or calipers once before use.
 - [ ] In the car, gauge only: push it fully down, 1-5 toward the dash, 5-8 driver's side. Note any contact.
       Measure horizontally from the plate edge to the nearest wall or trim at 1-13; at 9 and 10 to the armrest.
       Picture: `build/etron-phone-cupholder/measuring_guide.png`. Photo from straight above.
@@ -23,7 +31,8 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - [ ] Take the gauge out, clip the tray on from below (inner lips over the middle strip, then click the two posts over
       the outer frame), plug in the 12V charger and cable, and put it back:
       - does the gauge still go fully down? If not, what does the tray hit -> `under_z` or the outline
-      - plate top straight down to the highest point of plug/cable. Tray underside is 47.4 below the plate top;
+      - with the tray OFF: plate top straight down to the highest point of plug/cable. The plug is under the plate's
+        front corner, so use the depth hook: put it through the window by 4 and 5 before lowering the gauge. Tray underside is 47.4 below the plate top;
         want at least ~50 -> `under_z`
       The clip posts stand inside the tray, so it does not test the key/AirPods fit; do that on the v3 thin print.
 - [ ] Measure the wallet with cards in it (length, height, thickness).
@@ -157,4 +166,5 @@ Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:
     python fit_gauge.py   # old two-piece gauge (superseded)
     python fit_gauge_onepiece.py   # one-piece gauge; uses exports/fit_lower.stl
     python fit_tray_clip.py        # tray that clips under it
+    python fit_ruler.py            # gap ruler + depth hook
     python coin_test.py   # quarter slot test (CadQuery only)
