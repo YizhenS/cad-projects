@@ -1,47 +1,19 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **car measured from 18 photos; new outline and layout drawn (`layout_v4.py`). Next print: the thin top plate that sits on the black gauge.**
-The v2 lower part fits the car perfectly; the v2 top hits the console trim notch, front left.
-The two-piece gauge could slide front/back in the lower part (about 5-10 mm off in the photo),
-so its position was uncertain and no gaps were recorded. `fit_gauge_onepiece.py` replaces it: the same
-in-bin shape with the numbered plate fused on. After the gaps: redesign the top (v3).
-Files are on `main`. Read `README.md` for the v2 dimensions.
+Status on 2026-12-28: **final layout chosen (`layout_v4.py`), assuming the thin top plate fits; waiting on that print.
+The final two-piece part is not modeled yet.** Plan drawing: `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
+
+## Story so far
+1. v2 fit test: the lower part fits the car perfectly; the top hit the trim notch, front left.
+2. Two-piece numbered gauge: could slide front/back, so its readings were no use.
+3. One-piece gauge (`fit_gauge_onepiece.py`, black): fits, armrest opens and closes. Sides and armrest edge good;
+   the shifter side was far from the trim and the wrong shape.
+4. Ruler and depth hook (`fit_ruler.py`): 60 mm free below the plate top on the driver's side, charger plugged in.
+5. 18 photos with the ruler -> real trim line (`console_outline.py`) -> new layout (`layout_v4.py`).
+6. Thin top plate (`fit_top_plate.py`): sits on the black gauge to prove the outline and openings.
 
 ## To do
-### 1. Print and measure (user)
-- [x] Print `fit_gauge.stl` (from `fit_gauge.py`).
-- [x] Reprint `exports/fit_lower.stl`, unchanged: preset `print/etron fit shells 0.24 P2S.json`, PLA,
-      as oriented (narrow end down), no supports, about 75 g plus brim. Trim all brim, inside and out.
-- [ ] `fit_gauge_onepiece.stl` (rebuild: `python fit_gauge_onepiece.py`): user started this print 2026-12-28.
-      Trim all brim, inside and out. Don't change this geometry; the tray below is made for it.
-- [ ] Print `build/etron-phone-cupholder/tray_clip.3mf` (Bambu Studio project, P2S, PLA, 0.20 mm, 3 walls, 4 mm brim,
-      floor on the bed, no supports). Test-sliced: 48 min, 32 g.
-      Changed 2026-12-28 before printing: stops against the gauge's front crossbar, ~0.3 mm front/back play -> `bar_gap`. Rebuild the part: `python fit_tray_clip.py`.
-- [ ] Print `build/etron-phone-cupholder/fit_ruler.3mf`: two measuring tools, PLA, 0.20 mm, flat, no supports, white + black
-      (any light/dark pair). Test-sliced: 31 min, 12 g. Rebuild: `python fit_ruler.py`. How-to: `ruler_guide.png` there.
-
-      | Dots | Tool | Use |
-      |---|---|---|
-      | 1 | gap ruler | flat on the plate, narrow tip to the wall, read at the plate's edge -> v3 outline |
-      | 2 | depth hook | foot on the plug/cable, read at the plate top -> `under_z` |
-      Compare both with a normal ruler or calipers once before use.
-- [ ] In the car, gauge only: push it fully down, 1-5 toward the dash, 5-8 driver's side. Note any contact.
-      Measure horizontally from the plate edge to the nearest wall or trim at 1-13; at 9 and 10 to the armrest.
-      Picture: `build/etron-phone-cupholder/measuring_guide.png`. Photo from straight above.
-      Plate edge = `scan` outline set back by `inset`, rear at `rear_x` = -108.
-- [ ] Take the gauge out, clip the tray on from below (straight up, held toward the driver's side, two posts bent
-      ~3 mm inward; slide to the middle strip, let the posts click; picture `tray_guide.png`), plug in the 12V charger and cable, and put it back:
-      - does the gauge still go fully down? If not, what does the tray hit -> `under_z` or the outline
-      - with the tray OFF: plate top straight down to the highest point of plug/cable. The plug is under the plate's
-        front corner, so use the depth hook: put it through the window by 4 and 5 before lowering the gauge. Tray underside is 47.4 below the plate top;
-        want at least ~50 -> `under_z`
-      The clip posts stand inside the tray, so it does not test the key/AirPods fit; do that on the v3 thin print.
-- [ ] Measure the wallet with cards in it (length, height, thickness).
-- [ ] Measure how far the 12V charger sticks up with its cable plugged in, and which way the cable leaves.
-      The socket is right by gauge points 4 and 5, so v3 needs plug clearance there.
-- [ ] Confirm: the armrest lifts or slides; the top height (171 mm, ~7 cm above the lower part's rim) is OK;
-      phone/wallet at the armrest end and key/AirPods at the dash end is OK.
-
+### 1. Thin top plate (user)
 - [ ] Print `build/etron-phone-cupholder/fit_top_plate.3mf` (rebuild: `python fit_top_plate.py`): white PLA, 0.20 mm,
       3 walls, visible face on the bed, tabs up, no supports. Test-sliced: 56 min, 33 g. Single piece, so no ID dots.
       It sits on the black gauge (tray clip off); tabs drop into the gauge's windows, 0.4 mm play.
@@ -53,25 +25,23 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
       | Sides and armrest edge still clear | `side_inset`, `rear_x` |
       | Shifter, parking brake and armrest usable | `front_gap`, top height |
       It is 2.4 mm higher than the final top and does not test pocket depth (the gauge's bars are under the openings).
+- [ ] Still to measure: phone in its case (thickness, for the 14 mm slot); wallet with cards (length, height, thickness).
+- [ ] Optional: `tray_clip.3mf` (`fit_tray_clip.py`; 48 min, 32 g) checks tray sides and cable around the charger.
+      Goes on from below, see `tray_guide.png`. Not needed for the outline.
 
-### 2. Redesign the top, v3 (CAD)
-- [ ] New outline from the gauge measurements, with a small even gap all around and the notch cut in.
-- [ ] Layout per "Decisions (2026-12-28)"; sketch: `layout_v3.py` -> `build/etron-phone-cupholder/layout_v3.png`.
-      Update its outline from the gaps first; points 11-13 decide whether the passenger slot fits.
-- [ ] Cups move ~11 mm toward the driver and to x = +/-41.5, so they overhang the lower part. The scan shows
-      a ridge between the two bins up to about z = 110: keep the cup undersides above it (check in the car).
-- [ ] Room for the 12V plug under the top, and a cable channel + edge notch on the driver's side.
-- [ ] Check that key + AirPods still fit the tray after the notch.
+### 2. Model the final two-piece part (CAD)
+- [ ] Top piece: outline and openings from `layout_v4.py`, flat underside at z ~116, soft rounded edges. Printed right
+      side up and ironed, no supports.
+- [ ] Lower piece: the in-bin shape of `exports/fit_lower.stl` unchanged; carries the cup and slot bottoms, 45 deg flare.
+      Joint hidden under the top.
+- [ ] Cups overhang the lower part (center y 13.6): keep their undersides above the ridge between the bins, z ~110.
+- [ ] Clear the 12V plug (top at z ~111) and leave a cable path on the driver's side.
+- [ ] Decide the pocket floors: about 53 mm deep on the driver's side; cup and slot depths are open.
 - [ ] Optional: felt or cork liners in the tray and cup bottoms.
-- [ ] Smooth top, no supports, two pieces (decided 2026-12-28): print the top right side up
-      so its visible face is never on the textured plate, and iron it. Split the part at the wing underside
-      (z ~ 124): the top piece has a flat underside and the cups and passenger slot run through it; the lower piece
-      carries the cup and slot bottoms, flaring out at 45 deg. Join hidden under the top.
 
 ### 3. Finish
-- [ ] Thin fit test of the v3 top in the car; adjust.
-- [ ] Final in PETG Matte Baby Blue (see Decisions). Check the spool has enough first; the hollow v2 was 523 g.
-- [ ] Try ironing on a small PETG Matte swatch before the final.
+- [ ] Ironing swatch in PETG Matte before the final.
+- [ ] Final in PETG Matte Baby Blue. Check the spool has enough first; the hollow v2 was 523 g.
 - [ ] Later, for summer: a separate version in ABS (shrink compensation, brim, closed chamber).
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
 
@@ -97,6 +67,7 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - Printed ruler: reads right within ~0.5 mm (the difference was the line width).
 
 ## Decisions (2026-12-28)
+- `layout_v4.py` is the final layout unless the thin top plate shows a problem (user, 2026-12-28).
 - Material for this version: Bambu PETG Matte, Baby Blue. It is for winter use; a summer version may be a
   different design in ABS. PETG softens around 70-80 C, so don't leave it in a hot parked car.
 - The final is two pieces, top and lower part, with the joint hidden under the top.
@@ -105,13 +76,10 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - No coin holder (`coin_test.py` is no longer needed).
 - Two cups in the middle, on the passenger side of the driver-side pockets; one small-item tray (key, AirPods);
   one larger pocket (phone, wallet).
-- If it fits: a long slot along the passenger side for a phone or similar.
-- Scan-based estimate (3 mm gap, 2 mm walls): it just fits. Slot 172 x 14, cups 80, phone/wallet pocket
-  86 x 36-46, tray about 90 x 47-53 with a slanted front corner. No width to spare.
+- A long slot along the passenger side for a phone or similar. It fits.
 - Charger in the scan (rough): x 74-98, y 84-102, top z ~109; user's estimate with cable ~120. Behind it
   (x below ~62) the driver-side space is open down to z ~25, so the tray could be deeper there.
 - Concept picture: `render_v3.py` -> `build/etron-phone-cupholder/v3_concept.png` (looks only, not for printing).
-- Photo estimate of the opening (rough): trim and armrest are clear of the one-piece gauge.
 
 ## Decisions (2026-12-19, coin and separate wallet slot superseded above)
 - The top should fill the whole opening.
@@ -121,7 +89,7 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 
 ## What the LiDAR scan showed
 Scan aligned to the lower part: typically 3-4 mm off, up to ~9 mm, so use it for shape only.
-- The opening narrows toward the top; the tightest part is roughly z = 155-195.
+- It showed the opening narrowing toward the top (z = 155-195). Wrong at the shifter side, see the car test results.
 - The trim cuts diagonally across the front-left corner; the v2 top overlaps it by about 2 cm.
 - Extra room beyond v2: left near the front 1-1.5 cm, right 5-10 mm, toward the armrest 2-2.5 cm.
 - The scan and generated STLs are only in `build/etron-phone-cupholder/` (not in git).

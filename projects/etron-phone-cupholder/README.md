@@ -27,7 +27,24 @@ part 180° in the bin, the pod moves to the right and the phone to the front.
 | Cup floors | z = 78.74 (−X), 74.93 (+X) |
 | Side handle windows | x = cup ± 20, from z = 88.84 |
 
-## v2 design (current)
+## Final design (layout locked 2026-12-28, pending the thin top plate test)
+Drawing: `exports/layout_v4.png`. Source: `console_outline.py` (outline measured in the car), `layout_v4.py` (openings).
+The two-piece part itself is not modeled yet.
+
+| | mm |
+|---|---|
+| Top outline | 221 x 159, follows the shifter-side trim with about 3 mm gap |
+| Top height | z = 171.4 |
+| Cups (2) | Ø80, centers x = ±41.5, y = 13.6 |
+| Key/AirPods tray (dash end, driver side) | 117 x 43-50 |
+| Phone/wallet pocket (armrest end, driver side) | 86 x 31-40 |
+| Passenger-side slot | 178 x 14 |
+| Driver-side underside | z ~116, about 55 below the top; pockets ~53 deep |
+| Part in the bin | same as `exports/fit_lower.stl`, which fit |
+| Construction | two pieces, joint hidden under the top |
+| Material, finish | Bambu PETG Matte Baby Blue; top printed right side up and ironed |
+
+## v2 design (superseded; its in-bin part is kept)
 Only the original's tapered plug (below z = 70, hidden in the bin) is kept. Everything
 above is rebuilt as one soft, closed body (Japandi: R14 corners, rounded rims, no side
 windows) with a wing on the left that sits above the console.
@@ -46,12 +63,11 @@ windows) with a wing on the left that sits above the console.
 - Free width incl. the bin > 150.
 
 ## Print plan
-1. Fit-test shells from `fit_shell.py` (`exports/fit_lower.stl`, `fit_upper.stl`): 159 g PLA,
-   3 h 55 m sliced, no supports.
-2. Adjust `model.py`.
-3. Final in PETG Matte Baby Blue, visible top smooth (see `HANDOFF.md`). A summer version in ABS may follow.
+1. Done: v2 shells, one-piece gauge, ruler and depth hook.
+2. Now: thin top plate on the gauge (`fit_top_plate.py`).
+3. Then: model the two-piece part, ironing swatch, final in PETG Matte Baby Blue.
 
-`exports/` currently holds the v2 prototype for testing, not a final, fit-tested part.
+The STL files in `exports/` are v2 test shells, not a final part.
 
 ## Bambu Studio presets (P2S, 0.4 mm nozzle)
 File → Import → Import Configs.
