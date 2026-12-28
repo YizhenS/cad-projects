@@ -1,6 +1,6 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **one-piece gauge is printing; clip-on tray and measuring tools are next, then the car test (charger, gaps 1-13).**
+Status on 2026-12-28: **car measured from 18 photos; new outline and layout drawn (`layout_v4.py`). Waiting for the user's OK on the layout, then a thin fit test of the new top.**
 The v2 lower part fits the car perfectly; the v2 top hits the console trim notch, front left.
 The two-piece gauge could slide front/back in the lower part (about 5-10 mm off in the photo),
 so its position was uncertain and no gaps were recorded. `fit_gauge_onepiece.py` replaces it: the same
@@ -72,9 +72,16 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - Outline, user's verdict with the one-piece gauge in place: left and right gaps are good enough, keep that width;
   armrest side is good enough and the armrest opens and closes freely, keep `rear_x` = -108.
   Shifter (dash) side, taken as points 1-5: the gap is large and the edge doesn't follow the trim's shape -> reshape for v3.
-  Waiting for the user's photos with the ruler readings (taken, not received yet); 1-5 are the ones needed.
-- Check when they arrive: `layout_v3.py` was drawn on an outline 3 mm from the scan, the gauge is 5 mm from it, so
-  keeping the gauge's width costs ~4 mm across. The layout had no spare width, so the pockets/slot must be refitted.
+  Photos received. `console_outline.py` holds the measured trim line (gauge used as scale in each photo; 0.1-0.35 mm
+  spread between photos) and the new top outline, 3 mm off the point where the ruler stopped.
+- Gaps gauge edge to wall, mm: 1: 18 front / 16 side, 2: 22, 3: 30, 4: 19, 5: 19 front / 12 side, 6: 10, 7: 11, 8: 13,
+  11: 10, 12: 11, 13: 14. At 9 and 10 only the trim behind the armrest was measured (~60, ~57).
+- The LiDAR outline was 13-27 mm too tight at the front, and it shows the trim narrowing above z 160. The photos show the
+  trim lip at z ~167-174 with nothing overhanging it, so the top drops in from above. Trust the photos.
+- `layout_v4.py` at the gauge's width: cups 80, slot 178 x 14, phone/wallet 86 x 31-40, tray 117 x 43-50. All fit.
+  Pictures: `build/etron-phone-cupholder/layout_v4.png`, `layout_v4_in_car.png`. Replaces `layout_v3.py`.
+- For future gauges: light matte colour (black was hard to see), raised numbers, numbers repeated where a ruler
+  won't cover them. Photos from different angles are fine, even useful, if the whole gauge is in view.
 - Printed ruler: reads right within ~0.5 mm (the difference was the line width).
 
 ## Decisions (2026-12-28)
