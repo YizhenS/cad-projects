@@ -1,7 +1,6 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **waiting on two prints: the corner fit test (3-6, over the charger) and the
-one-piece gauge (gaps 1-13).**
+Status on 2026-12-28: **waiting on one print plate: gauge + plug-in tray (charger check and gaps 1-13).**
 The v2 lower part fits the car perfectly; the v2 top hits the console trim notch, front left.
 The two-piece gauge could slide front/back in the lower part (about 5-10 mm off in the photo),
 so its position was uncertain and no gaps were recorded. `fit_gauge_onepiece.py` replaces it: the same
@@ -13,23 +12,19 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - [x] Print `fit_gauge.stl` (from `fit_gauge.py`).
 - [x] Reprint `exports/fit_lower.stl`, unchanged: preset `print/etron fit shells 0.24 P2S.json`, PLA,
       as oriented (narrow end down), no supports, about 75 g plus brim. Trim all brim, inside and out.
-- [ ] Print `build/etron-phone-cupholder/fit_gauge_onepiece.stl` (rebuild: `python fit_gauge_onepiece.py`):
-      preset `print/etron fit shells 0.24 P2S.json`, PLA, as exported (numbered plate on the bed),
-      no supports. 207 x 158 x 171 mm, about 149 g. Not sliced yet. Trim all brim, inside and out.
-- [ ] In the car: push it fully down, 1-5 toward the dash, 5-8 driver's side. If it won't go all the
-      way down, note where it touches. Measure horizontally from the plate edge to the nearest wall
-      or trim at 1-13; at 9 and 10, to the armrest. Photo from straight above.
-      Gaps feed the v3 outline: plate edge = `scan` outline set back by `inset`, rear at `rear_x` = -108.
-- [ ] Print `build/etron-phone-cupholder/fit_corner.stl` (rebuild: `python fit_corner.py`): same preset, PLA,
-      as exported (deck on the bed), no supports, 108 x 159 x 89 mm, about 66 g. Not sliced yet. Trim all brim.
-      Plugs into the white `fit_lower`: four legs inside its rim, the slotted leg over the front cross rib.
-      The tray floor covers only the rear part; the front is open to see the charger.
-- [ ] With the corner test in the car, 12V plug and cable connected:
-      - all legs seated? If not, what stops it: charger, ridge, wall or trim -> `under_z` or the outline
-      - deck top straight down to the highest point of plug/cable. Tray underside is 47.4 below the deck
-        top; want at least ~50 -> `under_z`
-      - gap to the trim/wall along 3-6 -> outline (`gap` in `layout_v3.py`)
-      - key + AirPods fit the tray opening -> `split_x`; 75-78 mm cup passes the hole -> `cup_d`
+- [ ] Print `build/etron-phone-cupholder/gauge_and_tray.3mf` (Bambu Studio project, both pieces on one plate, P2S,
+      settings of `etron fit shells 0.24 P2S`, PLA, no supports). Test-sliced: 3 h 55 m, 151 g. Trim all brim.
+      Rebuild the parts: `python fit_gauge_tray.py` -> `gauge_open_corner.stl`, `tray_plug.stl`.
+      These replace `fit_gauge_onepiece.stl` and `fit_corner.stl`; the tray does not fit the older gauges.
+- [ ] In the car, gauge only: push it fully down, 1-5 toward the dash, 5-8 driver's side. Note any contact.
+- [ ] Plug in the 12V charger and cable, then drop in the tray (flange over the strip, feet through the notches):
+      - does it go fully down? If not, what stops it -> `under_z` or the outline
+      - tray rim straight down to the highest point of plug/cable, through the open front. The tray underside is
+        49.8 below the rim; want at least ~52 -> `under_z`
+      - key + AirPods fit (tray is ~2 mm narrower per outer side than the v3 layout) -> `split_x`
+- [ ] With the tray in, measure horizontally from the edge to the nearest wall or trim at 1-13; at 9 and 10 to the
+      armrest. Picture: `build/etron-phone-cupholder/measuring_guide.png`. Photo from straight above.
+      If the tray won't go in, skip 4-6. Plate edge = `scan` outline set back by `inset`, rear at `rear_x` = -108.
 - [ ] Measure the wallet with cards in it (length, height, thickness).
 - [ ] Measure how far the 12V charger sticks up with its cable plugged in, and which way the cable leaves.
       The socket is right by gauge points 4 and 5, so v3 needs plug clearance there.
@@ -159,5 +154,6 @@ Needs the `parametric-3d-printing` skill's Python environment plus `manifold3d`:
     python model.py       # full part + top band -> build/etron-phone-cupholder/
     python fit_shell.py   # fit_lower.stl, fit_upper.stl (also reruns model.py)
     python fit_gauge.py   # old two-piece gauge (superseded)
-    python fit_gauge_onepiece.py   # one-piece gauge; uses exports/fit_lower.stl
+    python fit_gauge_onepiece.py   # base geometry for the gauge below; no longer printed itself
+    python fit_gauge_tray.py       # CURRENT: gauge with open corner + plug-in tray
     python coin_test.py   # quarter slot test (CadQuery only)
