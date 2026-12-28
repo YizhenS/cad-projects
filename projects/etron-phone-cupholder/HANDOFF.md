@@ -1,6 +1,7 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **waiting on the one-piece gauge print, then gaps 1-13.**
+Status on 2026-12-28: **waiting on two prints: the corner fit test (3-6, over the charger) and the
+one-piece gauge (gaps 1-13).**
 The v2 lower part fits the car perfectly; the v2 top hits the console trim notch, front left.
 The two-piece gauge could slide front/back in the lower part (about 5-10 mm off in the photo),
 so its position was uncertain and no gaps were recorded. `fit_gauge_onepiece.py` replaces it: the same
@@ -19,6 +20,16 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
       way down, note where it touches. Measure horizontally from the plate edge to the nearest wall
       or trim at 1-13; at 9 and 10, to the armrest. Photo from straight above.
       Gaps feed the v3 outline: plate edge = `scan` outline set back by `inset`, rear at `rear_x` = -108.
+- [ ] Print `build/etron-phone-cupholder/fit_corner.stl` (rebuild: `python fit_corner.py`): same preset, PLA,
+      as exported (deck on the bed), no supports, 108 x 159 x 89 mm, about 66 g. Not sliced yet. Trim all brim.
+      Plugs into the white `fit_lower`: four legs inside its rim, the slotted leg over the front cross rib.
+      The tray floor covers only the rear part; the front is open to see the charger.
+- [ ] With the corner test in the car, 12V plug and cable connected:
+      - all legs seated? If not, what stops it: charger, ridge, wall or trim -> `under_z` or the outline
+      - deck top straight down to the highest point of plug/cable. Tray underside is 47.4 below the deck
+        top; want at least ~50 -> `under_z`
+      - gap to the trim/wall along 3-6 -> outline (`gap` in `layout_v3.py`)
+      - key + AirPods fit the tray opening -> `split_x`; 75-78 mm cup passes the hole -> `cup_d`
 - [ ] Measure the wallet with cards in it (length, height, thickness).
 - [ ] Measure how far the 12V charger sticks up with its cable plugged in, and which way the cable leaves.
       The socket is right by gauge points 4 and 5, so v3 needs plug clearance there.
@@ -48,6 +59,9 @@ Files are on `main`. Read `README.md` for the v2 dimensions.
 - If it fits: a long slot along the passenger side for a phone or similar.
 - Scan-based estimate (3 mm gap, 2 mm walls): it just fits. Slot 172 x 14, cups 80, phone/wallet pocket
   86 x 36-46, tray about 90 x 47-53 with a slanted front corner. No width to spare.
+- Charger in the scan (rough): x 74-98, y 84-102, top z ~109; user's estimate with cable ~120. Behind it
+  (x below ~62) the driver-side space is open down to z ~25, so the tray could be deeper there.
+- Concept picture: `render_v3.py` -> `build/etron-phone-cupholder/v3_concept.png` (looks only, not for printing).
 - Photo estimate of the opening (rough): trim and armrest are clear of the one-piece gauge.
 
 ## Decisions (2026-12-19, coin and separate wallet slot superseded above)
