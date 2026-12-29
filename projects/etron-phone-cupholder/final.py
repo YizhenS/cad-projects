@@ -1,7 +1,7 @@
 """Final two-piece cupholder: `top` (all five pockets, closed floors) on `lower` (hollow plug, same in-bin shape as fit_lower.stl).
 
 Two tongues on the lower piece's end walls go up into slots under the top. They are tall and snug, so the
-driver-side overhang can't tip the top; lift straight up to take it off. The joint is hidden under the top.
+driver-side overhang can't tip the top; the joint is glued with two-part epoxy. The joint is hidden under the top.
 Frame: +X dash, +Y driver side, Z=0 plug bottom. Both pieces PRINT AS MODELED (right side up), no supports.
 Run: python final.py          geometry checks, STLs, assembly
      python final.py slice X  X = top | lower | joint: Bambu project + test slice (run these in parallel)
@@ -31,7 +31,7 @@ rib_x, rib_t = (-62.0, -20.0, 20.0, 62.0), 1.3    # two cross ribs under each cu
 spine_y = 13.6                    # lengthwise rib under both cup centers
 tongue_w, tongue_t, tongue_h = 56.0, 2.6, 28.0
 tongue_x = 98.6                   # outer face, just inside the end wall's outer face
-clear, crush = 0.2, 0.25          # joint gap per side; small ribs that take it up (no rattle)
+clear, crush = 0.2, 0.30          # joint gap per side; small ribs that take it up (0.30 was the better one in the test; the final is also glued with epoxy)
 lead, lead_gap = 0.8, 0.25        # 45 deg slope at the slot's mouth; matching slope at the tongue's root stays this far off it, so the flat faces touch first
 corner_relief = 20.0
 rim_z = 100.0                     # fit_lower.stl ends here

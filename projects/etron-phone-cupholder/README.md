@@ -41,7 +41,7 @@ The part itself: `final.py`; picture: `exports/preview_final.png`.
 | Passenger-side slot | 178 x 17 (phone in its case is 14.8) |
 | Underside of the top | z = 116; all five pockets 52 deep, closed 3 mm floors |
 | Part in the bin | same as `exports/fit_lower.stl`, which fit |
-| Construction | two pieces; two tongues lock the top on, joint hidden under it |
+| Construction | two pieces; two tongues hold the top, glued with epoxy, joint hidden under it |
 | Material, finish | Bambu PETG Matte Baby Blue; top printed right side up and ironed |
 
 ## v2 design (superseded; its in-bin part is kept)
@@ -65,7 +65,7 @@ windows) with a wing on the left that sits above the console.
 ## Print plan
 1. Done: v2 shells, one-piece gauge, ruler and depth hook.
 2. Done: thin top plate on the gauge.
-3. Now: joint test 2 (`final_joint.3mf`, two new bases; the first base did not sit flush), see `HANDOFF.md`.
+3. Joint tests done; the joint gets glued with epoxy. Now: print `final_lower.3mf`, then `final_top.3mf`, see `HANDOFF.md`.
 4. Then: `final_top.3mf` and `final_lower.3mf` in PETG Matte Baby Blue.
 
 The STL files in `exports/` are v2 test shells, not a final part.

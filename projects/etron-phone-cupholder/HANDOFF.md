@@ -1,7 +1,7 @@
 # Handoff: Audi e-tron cupholder
 
 Status on 2026-12-28: **final two-piece part modeled (`final.py`) and test-sliced; not printed yet.
-Depth check in the car passed; joint test 1 didn't sit flush, waiting on two new test bases (joint test 2).** Pictures: `exports/preview_final.png`,
+All tests done. The joint will be glued with two-part epoxy. Next: print the lower piece and try it in the bin.** Pictures: `exports/preview_final.png`,
 `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
 
 ## Story so far
@@ -22,18 +22,9 @@ the cased phone is 14.8 mm, so `slot_w` 14 -> 17 and `passenger_extra` = 3. No r
 - [x] Passed 2026-12-28 (user: above 60 mm). Depth check: black gauge and white plate in the car. From the white plate's top (z 173.8) straight down to the hard
       surface at the rear passenger corner, the passenger side and the rear edge: **at least 60 mm** everywhere.
       The scan says 63-66 but can be 4 mm off. Less than 60 -> raise `under_z` (pockets get shallower by the same amount).
-- [ ] Joint test 2, `build/etron-phone-cupholder/final_joint.3mf`: two new bases, PETG Matte Baby Blue, 33 min, 8 g.
-      Rebuild: `python final.py`, then `python final.py slice joint`. Reuse the ironed block (1 dot) from test 1.
-      Push the block all the way down on each base:
-
-      | Dots | Base | Check | If it's the best one, in `final.py` |
-      |---|---|---|---|
-      | 2 | ridges as before | flush all around, no rocking, goes in by hand | keep `crush` 0.25 |
-      | 3 | ridges 0.05 mm bigger per side | same | `crush` = 0.30 |
-
-      Both loose: `crush` 0.35. Not flush: raise `lead_gap`. Both too tight: `clear` up 0.05 (changes the top too).
-      Prefer the easier one if both are steady: the final's tongues are longer and there are two.
-      Also open: is the ironed top smooth, colour and rounded edge OK?
+- [x] Joint test 2, done: both bases still move a little, 3 dots (`crush` 0.30) is better. `crush` is now 0.30, and the
+      user chose to glue the final joint with two-part epoxy. No further joint test needed.
+- [ ] Optional: glue the test block to the 3-dot base first, to try the epoxy on this PETG.
 
 ### 3. Print the final
 | File in `build/etron-phone-cupholder/` | Time | Weight | Notes |
@@ -42,8 +33,10 @@ the cased phone is 14.8 mm, so `slot_w` 14 -> 17 and `passenger_extra` = 3. No r
 | `final_lower.3mf` | 5 h 30 | 237 g | as opened, 4 mm outer brim (trim it), no supports |
 
 Rebuild: `python final.py`, then `python final.py slice top` (also `lower`, `joint`; can run at the same time).
-643 g together, plus 8 g for joint test 2: weigh the Baby Blue spool. The lower piece is hidden, so black or gray PETG Basic also works.
-Assembly: lower piece into the bin, then the top straight down over the two tongues. Lift straight up to remove.
+643 g together: weigh the Baby Blue spool. The lower piece is hidden, so black or gray PETG Basic also works.
+Assembly: try both pieces dry in the car first (charger and cable in place, shifter, armrest). Then glue them outside the car:
+sand the tongues lightly, wipe with alcohol, thin two-part epoxy on the upper half of the tongues only (none on the flat
+faces), push the top all the way down, weight on it until cured. After that it goes in and out as one piece.
 
 How it's built, and why it differs from the earlier plan:
 - All five pockets are in the top with closed floors, 52 mm deep. The scan shows the ridge between the bins and the
@@ -64,6 +57,12 @@ How it's built, and why it differs from the earlier plan:
   on the mating face, under the block. The final has no dots there. Whether the ridges are also loose can't be told yet.
 - User's idea: a slope at the tongue's root to match the slot's mouth. Added (`lead`, `lead_gap`), 0.25 mm off the
   slot's slope so the flat faces touch first; it also makes the root stronger. The top and the test block are unchanged.
+
+## Joint test 2 result (2026-12-28)
+- User: 2 and 3 dots both move, 3 is better -> `crush` 0.30, and glue the final with two-part epoxy.
+- Whether they sat flush wasn't reported.
+- One-piece print compared (test slices with tree supports): upside down 19 h 41, 706 g; right side up 26 h 22, 841 g;
+  two pieces 15 h 32, 643 g, no supports. Staying with two pieces.
 
 ## Thin top plate result (2026-12-28, from one photo)
 Photo flattened to the plate's plane using the plate itself as scale (outline matches the design within ~0.3 mm).
