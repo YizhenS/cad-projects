@@ -1,7 +1,8 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **final two-piece part modeled (`final.py`) and test-sliced; not printed yet.
-All tests done. The joint will be glued with two-part epoxy. Next: print the lower piece and try it in the bin.** Pictures: `exports/preview_final.png`,
+Status on 2026-12-28: **final two-piece part modeled (`final.py`) and test-sliced; printing
+in progress, no results from the final pieces yet. The joint will be glued with two-part epoxy.
+Next: when the lower piece is done, try it in the bin.** Pictures: `exports/preview_final.png`,
 `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
 
 ## Story so far
@@ -63,6 +64,12 @@ How it's built, and why it differs from the earlier plan:
 - Whether they sat flush wasn't reported.
 - One-piece print compared (test slices with tree supports): upside down 19 h 41, 706 g; right side up 26 h 22, 841 g;
   two pieces 15 h 32, 643 g, no supports. Staying with two pieces.
+
+## Design questions settled (2026-12-28)
+- Empty space in the lower piece (about 1.5 L): left empty. Cups and phone slot can't go deeper (they overhang the ridge
+  and ledge); storage under a lift-out cup floor was considered, but the user finds it too hard to reach.
+- Phone slot depth, 52 mm: enough by calculation. A cased Pro Max on its side is ~82 mm tall (estimate), so ~30 mm sticks out
+  and its balance point is below the rim. If it rattles: felt up to 1 mm on one long wall (17 mm slot, 14.8 mm phone).
 
 ## Thin top plate result (2026-12-28, from one photo)
 Photo flattened to the plate's plane using the plate itself as scale (outline matches the design within ~0.3 mm).
