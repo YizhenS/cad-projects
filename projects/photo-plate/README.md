@@ -39,6 +39,40 @@ store card, or the blank side, so no card number is in the photo:
 | Markers not found | more light, less glare, closer; `MARK` bigger |
 | Orange item | doesn't work on this plate; print one with another plate colour |
 
+## Notes
+
+**Why this exists.** Fitting the e-tron cupholder took many ruler photos, and they were only usable because a part of known
+size was in the picture. This plate puts a known scale in every photo.
+
+**What is on the face** (`exports/face.png`)
+- 14 black squares: position markers (ArUco, 4x4, numbers 0-13, 18 mm). Each has its own pattern, so the script knows which
+  one it sees even if the photo is upside down or some are covered. Their known positions give the scale, straighten a
+  tilted photo and tell how far away the camera was. Four are enough; more, spread around, is better.
+- Lines with ticks: rulers for reading by eye, every 5 / 10 / 50 mm, counted from the middle. The script doesn't use them.
+
+**How `measure.py` works**
+1. Finds the markers and maps the photo to millimeters.
+2. Shifts that map up to the item's height, using the lens data in the photo.
+3. Straightens the clear area to 10 pixels per mm.
+4. Marks everything that isn't orange, judged by colour and not brightness, so shadows are ignored.
+5. Puts the edge halfway between the item's colour and the orange right beside it, then fits the smallest rectangle.
+
+**Design choices**
+- Orange and black: two filaments we have, both PLA. Most items are black, white, grey or metal. White would lose white items.
+- Printed face down with the pattern flush in the first 0.4 mm: even matte face, items lie flat, only 3 colour changes.
+- 200 mm deep, not the full bed: the prime tower needs the strip behind it. It must be the narrow, non-ribbed kind
+  (`prime_tower_rib_wall` 0); the default one collides with the plate or leaves the printable area.
+- No numbers on the rulers: no room between ruler and markers, and the script doesn't need them.
+
+**Limits**
+- It sees the outline from above. Undercuts, depths and thickness need another photo (item on its side) or calipers.
+- Very rounded edges blur where the item ends; expect roughly 0.3 mm on real photos (a guess until tested).
+- Use calipers for press fits and anything tighter than about 0.5 mm.
+
+**Lessons from testing**
+- A plain colour cutoff read light items 0.7 mm too big; the halfway edge fixed it.
+- Counting whole pixels added about 0.1 mm on turned items; the outline is now traced finer than a pixel.
+
 ## Next steps
 - [ ] Print, then calibrate with a card and commit `calibration.json`.
 - [ ] Measure something with known sizes, such as the cased phone (14.8 mm thick), and note the error here.
