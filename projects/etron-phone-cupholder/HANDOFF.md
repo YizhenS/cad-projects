@@ -1,7 +1,7 @@
 # Handoff: Audi e-tron cupholder
 
-Status on 2026-12-28: **final two-piece part modeled (`final.py`) and test-sliced; nothing of it printed yet.
-Depth check in the car passed; waiting on the small joint test.** Pictures: `exports/preview_final.png`,
+Status on 2026-12-28: **final two-piece part modeled (`final.py`) and test-sliced; not printed yet.
+Depth check in the car passed; joint test 1 didn't sit flush, waiting on two new test bases (joint test 2).** Pictures: `exports/preview_final.png`,
 `exports/layout_v4.png`. Dimensions: `README.md`, "Final design".
 
 ## Story so far
@@ -22,12 +22,18 @@ the cased phone is 14.8 mm, so `slot_w` 14 -> 17 and `passenger_extra` = 3. No r
 - [x] Passed 2026-12-28 (user: above 60 mm). Depth check: black gauge and white plate in the car. From the white plate's top (z 173.8) straight down to the hard
       surface at the rear passenger corner, the passenger side and the rear edge: **at least 60 mm** everywhere.
       The scan says 63-66 but can be 4 mm off. Less than 60 -> raise `under_z` (pockets get shallower by the same amount).
-- [ ] Joint test, `build/etron-phone-cupholder/final_joint.3mf`: PETG Matte Baby Blue, 38 min, 13 g.
+- [ ] Joint test 2, `build/etron-phone-cupholder/final_joint.3mf`: two new bases, PETG Matte Baby Blue, 33 min, 8 g.
+      Rebuild: `python final.py`, then `python final.py slice joint`. Reuse the ironed block (1 dot) from test 1.
+      Push the block all the way down on each base:
 
-      | Dots | Piece | Check | Changes in `final.py` |
+      | Dots | Base | Check | If it's the best one, in `final.py` |
       |---|---|---|---|
-      | 1 | block with ironed top | top smooth, colour and rounded edge OK | ironing settings, `edge_r` |
-      | 2 | base with tongue | goes in by hand all the way, no wobble | too tight: `clear` up 0.05-0.1; loose: `crush` up 0.05 |
+      | 2 | ridges as before | flush all around, no rocking, goes in by hand | keep `crush` 0.25 |
+      | 3 | ridges 0.05 mm bigger per side | same | `crush` = 0.30 |
+
+      Both loose: `crush` 0.35. Not flush: raise `lead_gap`. Both too tight: `clear` up 0.05 (changes the top too).
+      Prefer the easier one if both are steady: the final's tongues are longer and there are two.
+      Also open: is the ironed top smooth, colour and rounded edge OK?
 
 ### 3. Print the final
 | File in `build/etron-phone-cupholder/` | Time | Weight | Notes |
@@ -36,7 +42,7 @@ the cased phone is 14.8 mm, so `slot_w` 14 -> 17 and `passenger_extra` = 3. No r
 | `final_lower.3mf` | 5 h 30 | 237 g | as opened, 4 mm outer brim (trim it), no supports |
 
 Rebuild: `python final.py`, then `python final.py slice top` (also `lower`, `joint`; can run at the same time).
-643 g together, plus 13 g for the joint test: weigh the Baby Blue spool. The lower piece is hidden, so black or gray PETG Basic also works.
+643 g together, plus 8 g for joint test 2: weigh the Baby Blue spool. The lower piece is hidden, so black or gray PETG Basic also works.
 Assembly: lower piece into the bin, then the top straight down over the two tongues. Lift straight up to remove.
 
 How it's built, and why it differs from the earlier plan:
@@ -52,6 +58,12 @@ How it's built, and why it differs from the earlier plan:
 - [ ] Optional: felt or cork liners in the tray and cup bottoms.
 - [ ] Later, for summer: a separate version in ABS (shrink compensation, brim, closed chamber).
 - [ ] Add the original designer's name to `base/ATTRIBUTION.md`.
+
+## Joint test 1 result (2026-12-28)
+- User: the two pieces don't sit flush, and the block rocks a little. Cause of the gap: the base's 0.6 mm ID dots were
+  on the mating face, under the block. The final has no dots there. Whether the ridges are also loose can't be told yet.
+- User's idea: a slope at the tongue's root to match the slot's mouth. Added (`lead`, `lead_gap`), 0.25 mm off the
+  slot's slope so the flat faces touch first; it also makes the root stronger. The top and the test block are unchanged.
 
 ## Thin top plate result (2026-12-28, from one photo)
 Photo flattened to the plate's plane using the plate itself as scale (outline matches the design within ~0.3 mm).

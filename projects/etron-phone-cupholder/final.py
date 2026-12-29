@@ -32,6 +32,7 @@ spine_y = 13.6                    # lengthwise rib under both cup centers
 tongue_w, tongue_t, tongue_h = 56.0, 2.6, 28.0
 tongue_x = 98.6                   # outer face, just inside the end wall's outer face
 clear, crush = 0.2, 0.25          # joint gap per side; small ribs that take it up (no rattle)
+lead, lead_gap = 0.8, 0.25        # 45 deg slope at the slot's mouth; matching slope at the tongue's root stays this far off it, so the flat faces touch first
 corner_relief = 20.0
 rim_z = 100.0                     # fit_lower.stl ends here
 filament, colour = "Bambu PETG Matte @BBL P2S 0.4 nozzle", "#A3D8E1"
@@ -80,10 +81,14 @@ def soft_block(outline, z0, z1, pockets=()):
     return m
 
 
-def tongue(w, h, x1, z, s=1):     # outer face at s*x1, crush ribs on both faces and both ends
+def tongue(w, h, x1, z, s=1, crush=crush):     # outer face at s*x1, crush ribs on both faces and both ends; crush=0: no ribs
     x0 = x1 - tongue_t
     m = xz([(x0, z - 1), (x1, z - 1), (x1, z + h - 1), (x1 - .8, z + h), (x0 + .8, z + h), (x0, z + h - 1)], -w / 2 + .5, w / 2 - .5)
     m += xz([(x0 + .5, z - 1), (x1 - .5, z - 1), (x1 - .5, z + h - 1), (x1 - 1, z + h), (x0 + 1, z + h), (x0 + .5, z + h - 1)], -w / 2, w / 2)
+    e = lead - lead_gap + clear                                      # sloped root, with the same slope mirrored below so it prints without supports
+    ring = lambda e, zz: ext(box(x0 - e, -w / 2 - e, x1 + e, w / 2 + e), zz, zz + .01)
+    m += MF.batch_hull([ring(e, z - .01), ring(0, z + e - .01)]) + MF.batch_hull([ring(0, z - e), ring(e, z - .01)])
+    if not crush: return m if s > 0 else m.mirror((1, 0, 0))
     r, d = .6, crush - .6
     pts = [(x, y) for y in (-w * .35, w * .35) for x in (x0 - d, x1 + d)] + [(x0 + tongue_t / 2, y) for y in (-w / 2 - d, w / 2 + d)]
     for x, y in pts:
@@ -94,8 +99,8 @@ def tongue(w, h, x1, z, s=1):     # outer face at s*x1, crush ribs on both faces
 def tongue_slot(w, h, x1, z, s=1):
     a, b, y = x1 - tongue_t - clear, x1 + clear, w / 2 + clear
     m = MF.cube((b - a, 2 * y, h + 1.6)).translate((a, -y, z - 1))
-    lead = lambda e, zz: ext(box(a - e, -y - e, b + e, y + e), zz, zz + .01)
-    m += MF.batch_hull([lead(.8, z - .01), lead(0, z + .8)])         # lead-in, also clears the squished first layer
+    ring = lambda e, zz: ext(box(a - e, -y - e, b + e, y + e), zz, zz + .01)
+    m += MF.batch_hull([ring(lead, z - .01), ring(0, z + lead)])         # lead-in, also clears the squished first layer
     return m if s > 0 else m.mirror((1, 0, 0))
 
 
@@ -107,7 +112,7 @@ def make_top():
     return m - MF.hull_points(np.array([(x - 1, y - 1, under_z - 1), (x + c, y - 1, under_z - 1), (x - 1, y + c, under_z - 1), (x - 1, y - 1, under_z + c)], float))
 
 
-def make_lower():
+def make_lower(crush=crush):
     fit = to_mf(trimesh.load(HERE / "exports/fit_lower.stl"))
     zs = np.append(np.arange(0, rim_z, .5), rim_z)
     outer = [fit.slice(float(np.clip(z, .01, rim_z - .01))).hull() for z in zs]
@@ -124,7 +129,7 @@ def make_lower():
     for s in (-1, 1):
         x0, xo = tongue_x - tongue_t, tongue_x + .1                  # thicker root, 45 deg ramp below it
         root = xz([(xo, 100), (x0, 104), (x0, under_z), (xo, under_z)], -tongue_w / 2, tongue_w / 2)
-        m += (root if s > 0 else root.mirror((1, 0, 0))) + tongue(tongue_w, tongue_h, tongue_x, under_z, s)
+        m += (root if s > 0 else root.mirror((1, 0, 0))) + tongue(tongue_w, tongue_h, tongue_x, under_z, s, crush)
     return m, fit, solid
 
 
@@ -135,8 +140,11 @@ def joint_test():
     w, h = 26.0, 16.0
     block = soft_block(box(-9, -19, 9, 19).buffer(-4).buffer(4), 0, 22) - tongue_slot(w, h, tongue_t / 2, 0)
     block += ext(box(7, -6, 18, 6), 0, 2) - tongue_slot(w, h, tongue_t / 2, 0)
-    base = ext(box(-9, -19, 9, 19).buffer(-4).buffer(4), 0, 4) + tongue(w, h, tongue_t / 2, 4)
-    return block + dots(1, 13.5, 0, 2), base + dots(2, 5.5, 0, 4, (0, 1))
+    def base(n, crush):                                              # dots on a low tab outside the block: nothing on the mating face
+        m = ext(box(-9, -19, 9, 19).buffer(-4).buffer(4), 0, 4) + ext(box(-18, -6, -7, 6), 0, 2)
+        m += tongue(w, h, tongue_t / 2, 4, 1, crush)
+        return m + dots(n, -13.5, 0, 2, (0, 1)) if n else m
+    return block + dots(1, 13.5, 0, 2), base
 
 
 def supported(m, z1):             # every new island must touch the layer below
@@ -152,13 +160,13 @@ def slice_file(which):
     from bambu_project import make_project
     from plate_3mf import write_plate
     if which == "joint":
-        parts = {n: trimesh.load(BUILD / f"joint_{k}.stl") for k, n in ((1, "1 dot - ironed block"), (2, "2 dots - tongue"))}
+        parts = {n: trimesh.load(BUILD / f"joint_{k}.stl") for k, n in ((2, "2 dots - ridges 0.25"), (3, "3 dots - ridges 0.30"))}
     else:
         parts = {f"cupholder {which}": trimesh.load(BUILD / f"final_{which}.stl")}
     raw = BUILD / f"_raw_{which}.3mf"
     write_plate(raw, parts)
     opt = dict(wall_loops="4", sparse_infill_density="10%", sparse_infill_pattern="gyroid", enable_support="0")
-    if which != "lower": opt["ironing_type"] = "topmost"
+    if which == "top": opt["ironing_type"] = "topmost"
     if which == "top": opt |= dict(bottom_shell_layers="10", top_shell_layers="5")     # 15 layers = the 3 mm floors print solid
     if which == "lower": opt |= dict(brim_type="outer_only", brim_width="4")
     make_project(raw, BUILD / f"final_{which}.3mf", [colour], filaments=filament, **opt)
@@ -199,6 +207,17 @@ if __name__ == "__main__":
     for deg in (.5, 1, 2):
         t = top.translate((0, -41.9, -under_z)).rotate((-deg, 0, 0)).translate((0, 41.9, under_z))
         print(f"  tipped {deg} deg to the driver side: blocked by {(t ^ lower).volume() - crushv:.1f} mm3")
+    block, base = joint_test()
+    # flat faces meet, nothing else touches (ribs left out); print squish allowance: also with the block 0.15 mm off to any side
+    for n, a, b, z in (("final", top, make_lower(0)[0], under_z), ("test", block.translate((0, 0, 4)), base(0, 0), 4)):
+        hit = max((a.translate((x, y, .001)) ^ b).volume() for x, y in ((0, 0), (.15, 0), (-.15, 0), (0, .15), (0, -.15)))
+        face = (a.slice(z + .005) ^ b.slice(z - .005)).area()
+        print(f"  {n}: overlap without ribs {hit:.3f} mm3, flat contact {face:.0f} mm2"); assert hit < .01 and face > 100
+    for n, c in ((2, .25), (3, .30)):
+        t0 = block.translate((0, 0, 4)); b = base(n, c); v0 = (t0 ^ b).volume()
+        # solid contact above the mating face must be the ribs only: dots and tab stay clear
+        assert ((t0 ^ b) - tongue(26., 16., tongue_t / 2, 4, 1, c)).volume() < .001
+        print(f"  test base, {n} dots, ridges {c}: ridge overlap {v0:.2f} mm3")
     # ---- car scan ----
     d = np.load(BUILD / "scan/al_scaled.npz")
     v = trimesh.sample.sample_surface(trimesh.Trimesh(d["v"], d["f"], process=False), 60000, seed=1)[0]
@@ -213,9 +232,8 @@ if __name__ == "__main__":
                 print("  gap under the top,", name, "min", round(g[s].min(), 1), "at", p[s][g[s].argmin()].round().tolist())
         else: print("scan", n, "| closest wall", round(dist.min(), 1), "at", q[dist.argmin()].round().tolist())
     # ---- export ----
-    block, base = joint_test()
     out = {"final_top": top.translate((0, 0, -under_z)), "final_lower": lower}
-    out |= {"joint_1": block, "joint_2": base}
+    out |= {"joint_1": block, "joint_2": base(2, .25), "joint_3": base(3, .30)}
     for n, m in out.items():
         tm = to_tm(m); assert tm.is_watertight and len(m.decompose()) == 1, (n, len(m.decompose()))
         tm.export(BUILD / f"{n}.stl")

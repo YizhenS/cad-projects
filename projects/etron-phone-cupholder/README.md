@@ -65,7 +65,7 @@ windows) with a wing on the left that sits above the console.
 ## Print plan
 1. Done: v2 shells, one-piece gauge, ruler and depth hook.
 2. Done: thin top plate on the gauge.
-3. Now: joint test (`final_joint.3mf`) and the depth check, see `HANDOFF.md`.
+3. Now: joint test 2 (`final_joint.3mf`, two new bases; the first base did not sit flush), see `HANDOFF.md`.
 4. Then: `final_top.3mf` and `final_lower.3mf` in PETG Matte Baby Blue.
 
 The STL files in `exports/` are v2 test shells, not a final part.
