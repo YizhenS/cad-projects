@@ -1,4 +1,4 @@
-"""Side-entry snap clip for a thin round cable, tape or screw mounted.
+"""Side-entry snap clip for a thin round cable, mounted with tape.
 
     python cable_clip.py     -> build/cable-clips/*.3mf and preview.png
 
@@ -34,10 +34,6 @@ TAB_DEG = 25.0       # tab angle away from the base
 ROOT_FILLET = 1.0
 FOOT = 0.3           # bottom-edge chamfer against elephant foot
 TAPE_X = (-8.0, 8.0)
-SCREW_X = (-11.5, 7.0)
-SCREW_D = 3.4        # M3 or a 3 mm wood screw, pan head
-SCREW_HEAD = 6.0
-SCREW_AT = -7.0
 
 BORE_R = (CABLE_D + PLAY) / 2
 MID_R = BORE_R + ARM_T / 2
@@ -53,8 +49,8 @@ def cyl(r, x, y):
     return cq.Workplane("XY").center(x, y).circle(r).extrude(WIDTH)
 
 
-def clip(mouth=MOUTH, screw=False, dots=0):
-    x0, x1 = SCREW_X if screw else TAPE_X
+def clip(mouth=MOUTH, dots=0):
+    x0, x1 = TAPE_X
     base = cq.Workplane("XY").box(x1 - x0, BASE_T, WIDTH, centered=False).translate((x0, -BASE_T, 0))
     a = lip_angle(mouth)
     far = 20.0
@@ -75,9 +71,6 @@ def clip(mouth=MOUTH, screw=False, dots=0):
     body = body.union(cyl(ARM_T / 2, lx, ly)).union(bar).union(cyl(ARM_T / 2, tx, ty))
     body = body.cut(cyl(BORE_R, 0, CY)).clean()
     body = body.faces("<Z").edges().chamfer(FOOT)
-    front = cq.Workplane("XZ", origin=(0, 0, 0))      # normal is -Y
-    if screw:
-        body = body.cut(front.center(SCREW_AT, WIDTH / 2).circle(SCREW_D / 2).extrude(BASE_T + 1))
     if dots:                                                    # on the room side, clear of tape and cable
         d = (cq.Workplane("XZ", origin=(0, MARK_H, 0))
              .pushPoints([(-5.6, WIDTH / 2 + (i - (dots - 1) / 2) * DOT_GAP) for i in range(dots)])
@@ -140,16 +133,13 @@ def main():
               f"arm strain <= {arm_strain(mouth) * 100:.1f} %")
         test[f"{i} dot{'s' * (i > 1)} - mouth {mouth}"] = mesh(b)
     write_plate(OUT / "fit_test.3mf", grid(test, 24, 14, 3))
-    tape, scr = clip(), clip(screw=True)
-    check(tape, MOUTH), check(scr, MOUTH)
-    head_gap = -(BORE_R + ARM_T + ROOT_FILLET) - (SCREW_AT + SCREW_HEAD / 2)
-    assert head_gap > -0.3, "screw head hits the clip"
+    tape = clip()
+    check(tape, MOUTH)
     write_plate(OUT / "tape_clips_x8.3mf", grid({f"tape clip {i}": mesh(tape) for i in range(1, 9)}, 24, 14, 4))
-    write_plate(OUT / "screw_clips_x8.3mf", grid({f"screw clip {i}": mesh(scr) for i in range(1, 9)}, 27, 14, 4))
-    preview(tape, scr, list(test.values()))
+    preview(tape, list(test.values()))
 
 
-def preview(tape, scr, tests):
+def preview(tape, tests):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -186,7 +176,7 @@ def preview(tape, scr, tests):
         a.add_collection(PolyCollection([tris[i] for i in o], facecolors=[col[i] for i in o],
                                         edgecolors=[col[i] for i in o], lw=.3))
         a.autoscale(); a.set_aspect("equal"); a.axis("off"); a.set_title(title)
-    shade(ax[1], [m, mesh(scr)], "Tape and screw versions")
+    shade(ax[1], [m], "Tape clip")
     shade(ax[2], tests, "Fit test: 1, 2, 3 dots")
     fig.tight_layout()
     fig.savefig(OUT / "preview.png")

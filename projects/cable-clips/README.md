@@ -1,6 +1,7 @@
 # Cable clips (2.5 mm cable)
 
-Side-entry snap clip: the cable slides in under a small tab and sits in a groove, tape or screw mounted.
+Side-entry snap clip: the cable slides in under a small tab and sits in a groove. Mounted with tape.
+Use: hold the dashcam cable up inside the car, so heat and staying put matter most.
 Drawn from scratch in the style of "Strong cable clips" by Andres (MakerWorld, Standard Digital File
 License: keep that file local, never commit it). That one is a 6 mm clip scaled to each size; at 2.5 mm
 its 1.5 mm walls would shrink to about 0.6 mm.
@@ -12,9 +13,11 @@ its 1.5 mm walls would shrink to about 0.6 mm.
 
     python projects/cable-clips/cable_clip.py
 
-- PETG (black, gray or baby blue at home, see `FILAMENT.md`). Not PLA: the arm flexes and PLA may snap.
+- ABS black (at home, see `FILAMENT.md`), door closed, brim on. A parked car in the sun can approach the
+  temperature where PETG softens; ABS has more margin. PLA would sag. Test in the final material: ABS is less
+  forgiving than PETG when the arm bends.
 - 0.4 nozzle, 0.2 mm layers, 4 walls, no supports. Print as oriented, standing on the side, so the arm
-  bends along the layers. Add a brim if one comes loose.
+  bends along the layers.
 
 ### What to check
 
@@ -27,10 +30,16 @@ its 1.5 mm walls would shrink to about 0.6 mm.
 
 ### Open measurements
 - Cable diameter with calipers (2.5 mm is the stated size, not checked).
-- Tape or screws, and how many clips. Screw size if not M3 / 3 mm pan head.
+- How many clips, and what surface they stick to (glass, hard plastic, fabric).
+
+### Mounting
+- Foam acrylic automotive tape (3M VHB type), 10 mm wide, on clean glass or hard plastic; press, then leave
+  it a day before loading. It won't hold on a fabric headliner: tuck the cable into the trim edge there.
+- Clip every 15-20 cm. Never point the mouth down.
+- Keep clips and cable off airbag covers and out of an airbag's path (often the A-pillar trim).
 
 ### Next steps
-Set `MOUTH` to the winner, rebuild, print `tape_clips_x8.3mf` or `screw_clips_x8.3mf`.
+Set `MOUTH` to the winner, rebuild, print `tape_clips_x8.3mf`.
 
 ## Key dimensions (mm)
 
@@ -39,5 +48,4 @@ Set `MOUTH` to the winner, rebuild, print `tape_clips_x8.3mf` or `screw_clips_x8
 | Bore | 2.8 (cable + 0.3), sunk 0.4 into the base |
 | Arm / base thickness | 1.2 / 2.0 |
 | Tape clip | 16 x 10 footprint |
-| Screw clip | 18.5 x 10, 3.4 hole, head up to 6 |
 | Arm strain when snapping | 2.9 / 3.8 / 4.6 % for 1 / 2 / 3 dots (beam estimate, assumes a rigid cable) |
