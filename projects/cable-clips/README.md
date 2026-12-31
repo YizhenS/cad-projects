@@ -6,10 +6,11 @@ Drawn from scratch in the style of "Strong cable clips" by Andres (MakerWorld, S
 License: keep that file local, never commit it). That one is a 6 mm clip scaled to each size; at 2.5 mm
 its 1.5 mm walls would shrink to about 0.6 mm.
 
-## Status (2026-12-31): waiting on fit-test print
+## Status (2026-12-31): ready to print, 1.7 mouth, fit test skipped
 
 ### What to print
-`build/cable-clips/fit_test.3mf` (3 tape clips). Rebuild everything with:
+`build/cable-clips/tape_clips_x8.3mf` (8 clips, no dots, 1.7 mouth: user's choice, untested). Try the cable in
+one clip before taping any up. `fit_test.3mf` (3 mouths, table below) is the fallback if 1.7 is too tight or cracks. Rebuild everything with:
 
     python projects/cable-clips/cable_clip.py
 
@@ -24,8 +25,8 @@ its 1.5 mm walls would shrink to about 0.6 mm.
 | Dots | Mouth (mm) | Check | Changes |
 |---|---|---|---|
 | 1 | 2.1 (easiest) | Snaps in by thumb, stays when the cable is tugged sideways | `MOUTH` |
-| 2 | 1.9 (current pick) | Same | `MOUTH` |
-| 3 | 1.7 (firmest) | Same, and the arm doesn't whiten or crack after ~10 snaps | `MOUTH`, `ARM_T` |
+| 2 | 1.9 | Same | `MOUTH` |
+| 3 | 1.7 (firmest, current pick) | Same, and the arm doesn't whiten or crack after ~10 snaps | `MOUTH`, `ARM_T` |
 | all | | Cable sits in the bore without being pinched or rattling | `PLAY` |
 
 ### Open measurements
@@ -39,7 +40,7 @@ its 1.5 mm walls would shrink to about 0.6 mm.
 - Keep clips and cable off airbag covers and out of an airbag's path (often the A-pillar trim).
 
 ### Next steps
-Set `MOUTH` to the winner, rebuild, print `tape_clips_x8.3mf`.
+If 1.7 is too tight or the arm cracks: set `MOUTH = 1.9`, rebuild, reprint.
 
 ## Key dimensions (mm)
 

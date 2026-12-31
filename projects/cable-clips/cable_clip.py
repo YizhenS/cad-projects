@@ -23,7 +23,7 @@ OUT = ROOT / "build" / "cable-clips"
 
 CABLE_D = 2.5        # mm, cable outside diameter
 PLAY = 0.3           # bore = cable + play (small bores print undersize)
-MOUTH = 1.9          # gap the cable snaps through; smaller = firmer
+MOUTH = 1.7          # gap the cable snaps through; smaller = firmer
 TEST_MOUTHS = (2.1, 1.9, 1.7)   # 1, 2, 3 dots
 ARM_T = 1.2          # arm thickness, 3 lines with a 0.4 nozzle
 BASE_T = 2.0
