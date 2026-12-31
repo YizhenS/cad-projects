@@ -1,7 +1,7 @@
 # Cable clips (2.5 mm cable)
 
 Side-entry snap clip: the cable slides in under a small tab and sits in a groove. Mounted with tape.
-Use: hold the dashcam cable up inside the car, so heat and staying put matter most.
+Use: hold the dashcam cable up inside the car, for this winter only.
 Drawn from scratch in the style of "Strong cable clips" by Andres (MakerWorld, Standard Digital File
 License: keep that file local, never commit it). That one is a 6 mm clip scaled to each size; at 2.5 mm
 its 1.5 mm walls would shrink to about 0.6 mm.
@@ -13,9 +13,9 @@ its 1.5 mm walls would shrink to about 0.6 mm.
 
     python projects/cable-clips/cable_clip.py
 
-- ABS black (at home, see `FILAMENT.md`), door closed, brim on. A parked car in the sun can approach the
-  temperature where PETG softens; ABS has more margin. PLA would sag. Test in the final material: ABS is less
-  forgiving than PETG when the arm bends.
+- PETG (black or gray at home, see `FILAMENT.md`). Temporary, winter use only: PETG softens around
+  70-80 C, which a parked car can approach in summer sun. Take the clips down before it gets warm, or
+  reprint in black ABS (door closed, brim) and repeat the fit test, since ABS bends less before cracking.
 - 0.4 nozzle, 0.2 mm layers, 4 walls, no supports. Print as oriented, standing on the side, so the arm
   bends along the layers.
 
